@@ -1,0 +1,55 @@
+
+ECE 2300 Lab Repository
+==========================================================================
+
+This is the code repository for your group ECE 2300 lab assignment. You
+will use this repository to develop your code, run continuous integration
+tests, and submit the remaining labs with your partner.
+
+### GitHub Actions Continuous Integration
+
+We will be using GitHub Actions as our continuous integration service.
+Continuous integration means all of the tests for your repository will
+be run automatically every time you push to this repository. The
+current status of these tests is shown with the badges below. If a
+badge says "failing" in red then your repository is currently failing
+one or more tests; if a badge says "passed" in green then your
+repository is passing all tests. You can click on the badge to find
+out more about which tests are passing or failing. If the badge is a
+broken link, then the corresponding lab part has not been released
+yet.
+
+[![Lab 1A](https://github.com/cornell-ece2300/group21/actions/workflows/lab1a-run-tests.yml/badge.svg)](https://github.com/cornell-ece2300/group21/actions/workflows/lab1a-run-tests.yml?query=branch%3Amain++)
+[![Lab 1C](https://github.com/cornell-ece2300/group21/actions/workflows/lab1c-run-tests.yml/badge.svg)](https://github.com/cornell-ece2300/group21/actions/workflows/lab1c-run-tests.yml?query=branch%3Amain++)
+
+[![Lab 2A](https://github.com/cornell-ece2300/group21/actions/workflows/lab2a-run-tests.yml/badge.svg)](https://github.com/cornell-ece2300/group21/actions/workflows/lab2a-run-tests.yml?query=branch%3Amain++)
+[![Lab 2C](https://github.com/cornell-ece2300/group21/actions/workflows/lab2c-run-tests.yml/badge.svg)](https://github.com/cornell-ece2300/group21/actions/workflows/lab2c-run-tests.yml?query=branch%3Amain++)
+
+[![Lab 3A](https://github.com/cornell-ece2300/group21/actions/workflows/lab3a-run-tests.yml/badge.svg)](https://github.com/cornell-ece2300/group21/actions/workflows/lab3a-run-tests.yml?query=branch%3Amain++)
+[![Lab 3C](https://github.com/cornell-ece2300/group21/actions/workflows/lab3c-run-tests.yml/badge.svg)](https://github.com/cornell-ece2300/group21/actions/workflows/lab3c-run-tests.yml?query=branch%3Amain++)
+
+[![Lab 4A](https://github.com/cornell-ece2300/group21/actions/workflows/lab4a-run-tests.yml/badge.svg)](https://github.com/cornell-ece2300/group21/actions/workflows/lab4a-run-tests.yml?query=branch%3Amain++)
+[![Lab 4B](https://github.com/cornell-ece2300/group21/actions/workflows/lab4b-run-tests.yml/badge.svg)](https://github.com/cornell-ece2300/group21/actions/workflows/lab4b-run-tests.yml?query=branch%3Amain++)
+[![Lab 4C](https://github.com/cornell-ece2300/group21/actions/workflows/lab4c-run-tests.yml/badge.svg)](https://github.com/cornell-ece2300/group21/actions/workflows/lab4c-run-tests.yml?query=branch%3Amain++)
+[![Lab 4E](https://github.com/cornell-ece2300/group21/actions/workflows/lab4e-run-tests.yml/badge.svg)](https://github.com/cornell-ece2300/group21/actions/workflows/lab4e-run-tests.yml?query=branch%3Amain++)
+
+### GitHub and Academic Integrity Violations
+
+Students are explicitly prohibited from sharing their code with anyone
+that is not on the course staff. This includes making public forks or
+duplicating this repository on a different repository hosting service.
+Students are also explicitly prohibited from manipulating the Git history
+or changing any of the tags that are created by the course staff. The
+course staff maintain a copy of all repositories, so we will easily
+discover if a student manipulates a repository in some inappropriate way.
+Normal users will never have an issue, but advanced users have been
+warned.
+
+Sharing code, manipulating the Git history, or changing staff tags will
+be considered a violation of the Code of Academic Integrity. A primary
+hearing will be held, and if found guilty, students will face a serious
+penalty on their grade for this course. More information about the Code
+of Academic Integrity can be found here:
+
+ * https://deanoffaculty.cornell.edu/faculty-and-academic-affairs/academic-integrity
+
