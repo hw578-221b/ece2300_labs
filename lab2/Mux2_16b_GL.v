@@ -16,15 +16,21 @@ module Mux2_16b_GL
   (* keep=1 *) output wire [15:0] out
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement the 16-bit 2-to-1 mux using two Mux2_8b_GL
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  Mux2_8b_GL mux2_0
+  (
+    .in0(in0[7:0]),
+    .in1(in1[7:0]),
+    .sel(sel),
+    .out(out[7:0])
+  );
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( in0 );
-  `ECE2300_UNUSED( in1 );
-  `ECE2300_UNUSED( sel );
-  `ECE2300_FLOATING( out );
+  Mux2_8b_GL mux2_1
+  (
+    .in0(in0[15:8]),
+    .in1(in1[15:8]),
+    .sel(sel),
+    .out(out[15:8])
+  );
 
 endmodule
 

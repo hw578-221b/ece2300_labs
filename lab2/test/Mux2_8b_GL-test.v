@@ -78,9 +78,58 @@ module Top();
     t.test_case_end();
   endtask
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Add directed, random, xprop test cases
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  //----------------------------------------------------------------------
+  // test_case_2_directed
+  //----------------------------------------------------------------------
+
+  task test_case_2_directed();
+    t.test_case_begin( "test_case_2_directed" );
+
+    //     in0           in1           sel   out
+    check( 8'b0000_1000, 8'b0000_0000, 1'b0, 8'b0000_1000 );
+    check( 8'b0000_0000, 8'b0000_1000, 1'b0, 8'b0000_0000 );
+    check( 8'b0000_1000, 8'b0000_1000, 1'b0, 8'b0000_1000 );
+    check( 8'b0000_1000, 8'b0000_0000, 1'b1, 8'b0000_0000 );
+    check( 8'b0000_0000, 8'b0000_1000, 1'b1, 8'b0000_1000 );
+    check( 8'b0000_1000, 8'b0000_1000, 1'b1, 8'b0000_1000 );
+
+    t.test_case_end();
+  endtask
+
+  //----------------------------------------------------------------------
+  // test_case_3_random
+  //----------------------------------------------------------------------
+
+  task test_case_3_random();
+    logic [7:0] random_in0, random_in1, random_out;
+    logic random_sel;
+
+    t.test_case_begin("test_case_3_random");
+
+      for(int i=0; i<50; i=i+1) begin
+        random_in0 = 8'($urandom(t.seed));
+        random_in1 = 8'($urandom(t.seed));
+        random_sel = 1'($urandom(t.seed));
+        random_out = (random_sel == 1'b0)? random_in0 : random_in1;
+
+        check( random_in0, random_in1, random_sel, random_out );
+      end
+
+    t.test_case_end();
+  endtask
+
+  //----------------------------------------------------------------------
+  // test_case_4_xprop
+  //----------------------------------------------------------------------
+
+  task test_case_4_xprop();
+    t.test_case_begin("test_case_4_xprop");
+
+      check( 8'bx, 8'bx, 1'bx, 8'bx);
+
+    t.test_case_end();
+  endtask
+
 
   //----------------------------------------------------------------------
   // main
@@ -90,10 +139,9 @@ module Top();
     t.test_bench_begin();
 
     if ((t.n <= 0) || (t.n == 1)) test_case_1_basic();
-
-    //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''
-    // Add calls to new test cases here
-    //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+    if ((t.n <= 0) || (t.n == 2)) test_case_2_directed();
+    if ((t.n <= 0) || (t.n == 3)) test_case_3_random();
+    if ((t.n <= 0) || (t.n == 4)) test_case_4_xprop();
 
     t.test_bench_end();
   end

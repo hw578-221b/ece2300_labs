@@ -85,9 +85,14 @@ module Top();
   task test_case_2_exhaustive();
     t.test_case_begin( "test_case_2_exhaustive" );
 
-    //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''
-    // Add checks for exhaustive testing (check all possible inputs)
-    //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+    check( 0,  0,  0,  0 );
+    check( 1,  0,  0,  1 );
+    check( 0,  1,  0,  0 );
+    check( 1,  1,  0,  1 );
+    check( 0,  0,  1,  0 );
+    check( 1,  0,  1,  0 );
+    check( 0,  1,  1,  1 );
+    check( 1,  1,  1,  1 );
 
     t.test_case_end();
   endtask
@@ -99,9 +104,7 @@ module Top();
   task test_case_3_xprop();
     t.test_case_begin( "test_case_3_xprop" );
 
-    //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''
-    // Add checks for xprop testing
-    //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+    check( 1'bx,  1'bx,  1'bx,  1'bx );
 
     t.test_case_end();
   endtask

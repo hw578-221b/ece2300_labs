@@ -15,15 +15,15 @@ module Mux2_1b_GL
   (* keep=1 *) output wire out
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement 1-bit 2-to-1 mux using gate-level modeling
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  wire tmp[1:0];
+  wire not_sel;
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( in0 );
-  `ECE2300_UNUSED( in1 );
-  `ECE2300_UNUSED( sel );
-  `ECE2300_FLOATING( out );
+  not(not_sel, sel);
+
+  and(tmp[0], sel, in1);
+  and(tmp[1], not_sel, in0);
+
+  or(out, tmp[0], tmp[1]);
 
 endmodule
 

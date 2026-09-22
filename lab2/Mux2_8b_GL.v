@@ -16,15 +16,69 @@ module Mux2_8b_GL
   (* keep=1 *) output wire [7:0] out
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement the 8-bit 2-to-1 mux using eight Mux2_1b_GL
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  Mux2_1b_GL mux2_0
+  (
+    .in0(in0[0]),
+    .in1(in1[0]),
+    .sel(sel),
+    .out(out[0])
+  );
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( in0 );
-  `ECE2300_UNUSED( in1 );
-  `ECE2300_UNUSED( sel );
-  `ECE2300_FLOATING( out );
+  Mux2_1b_GL mux2_1
+  (
+    .in0(in0[1]),
+    .in1(in1[1]),
+    .sel(sel),
+    .out(out[1])
+  );
+
+  Mux2_1b_GL mux2_2
+  (
+    .in0(in0[2]),
+    .in1(in1[2]),
+    .sel(sel),
+    .out(out[2])
+  );
+
+  Mux2_1b_GL mux2_3
+  (
+    .in0(in0[3]),
+    .in1(in1[3]),
+    .sel(sel),
+    .out(out[3])
+  );
+
+  Mux2_1b_GL mux2_4
+  (
+    .in0(in0[4]),
+    .in1(in1[4]),
+    .sel(sel),
+    .out(out[4])
+  );
+
+  Mux2_1b_GL mux2_5
+  (
+    .in0(in0[5]),
+    .in1(in1[5]),
+    .sel(sel),
+    .out(out[5])
+  );
+
+  Mux2_1b_GL mux2_6
+  (
+    .in0(in0[6]),
+    .in1(in1[6]),
+    .sel(sel),
+    .out(out[6])
+  );
+  
+  Mux2_1b_GL mux2_7
+  (
+    .in0(in0[7]),
+    .in1(in1[7]),
+    .sel(sel),
+    .out(out[7])
+  );
 
 endmodule
 
