@@ -73,8 +73,8 @@ module Top();
   task test_case_1_basic();
     t.test_case_begin( "test_case_1_basic" );
 
-    check( 5'b00000, 4'b0000, 4'b0000 );
-    check( 5'b00001, 4'b0000, 4'b0001 );
+    check (5'b0000, 4'b0000, 4'b0000);
+    check (5'b0001, 4'b0000, 4'b0001);
 
     t.test_case_end();
   endtask
@@ -86,10 +86,39 @@ module Top();
   task test_case_2_exhaustive();
     t.test_case_begin( "test_case_2_exhaustive" );
 
-    //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''
-    // Add checks for exhaustive testing (check all possible inputs)
-    //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-
+    check (5'b00000, 4'b0000, 4'b0000);
+    check (5'b00001, 4'b0000, 4'b0001);
+    check (5'b00010, 4'b0000, 4'b0010);
+    check (5'b00011, 4'b0000, 4'b0011);
+    check (5'b00100, 4'b0000, 4'b0100);
+    check (5'b00101, 4'b0000, 4'b0101);
+    check (5'b00110, 4'b0000, 4'b0110);
+    check (5'b00111, 4'b0000, 4'b0111);
+    check (5'b01000, 4'b0000, 4'b1000);
+    check (5'b01001, 4'b0000, 4'b1001);
+    check (5'b01010, 4'b0001, 4'b0000);
+    check (5'b01011, 4'b0001, 4'b0001);
+    check (5'b01100, 4'b0001, 4'b0010);
+    check (5'b01101, 4'b0001, 4'b0011);
+    check (5'b01110, 4'b0001, 4'b0100);
+    check (5'b01111, 4'b0001, 4'b0101);
+    check (5'b10000, 4'b0001, 4'b0110);
+    check (5'b10001, 4'b0001, 4'b0111);
+    check (5'b10010, 4'b0001, 4'b1000);
+    check (5'b10011, 4'b0001, 4'b1001);
+    check (5'b10100, 4'b0010, 4'b0000);
+    check (5'b10101, 4'b0010, 4'b0001);
+    check (5'b10110, 4'b0010, 4'b0010);
+    check (5'b10111, 4'b0010, 4'b0011);
+    check (5'b11000, 4'b0010, 4'b0100);
+    check (5'b11001, 4'b0010, 4'b0101);
+    check (5'b11010, 4'b0010, 4'b0110);
+    check (5'b11011, 4'b0010, 4'b0111);
+    check (5'b11100, 4'b0010, 4'b1000);
+    check (5'b11101, 4'b0010, 4'b1001);
+    check (5'b11110, 4'b0011, 4'b0000);
+    check (5'b11111, 4'b0011, 4'b0001);
+    
     t.test_case_end();
   endtask
 

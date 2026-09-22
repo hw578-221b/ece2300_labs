@@ -16,14 +16,26 @@ module DisplayOpt_GL
   output wire [6:0] seg_ones
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement the unoptimized five-bit numeric display
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  wire [3:0] tens, ones;
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( in );
-  `ECE2300_FLOATING( seg_tens );
-  `ECE2300_FLOATING( seg_ones );
+  BinaryToBinCodedDec_GL binary_to_bcd
+  (
+    .in   (in[4:0]),
+    .tens (tens[3:0]),
+    .ones (ones[3:0])
+  );
+
+  BinaryToSevenSegOpt_GL binary_to_seven_tens
+  (
+    .in  (tens[3:0]),
+    .seg (seg_tens[6:0])
+  );
+
+  BinaryToSevenSegOpt_GL binary_to_seven_ones
+  (
+    .in  (ones[3:0]),
+    .seg (seg_ones[6:0])
+  );
 
 endmodule
 
