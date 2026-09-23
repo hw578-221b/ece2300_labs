@@ -102,7 +102,7 @@ module Top();
   endtask
 
   //----------------------------------------------------------------------
-  // test_case_3_directed_cin
+  // test_case_3_directed_cin0_cout0
   //----------------------------------------------------------------------
 
   task test_case_3_directed_cin0_cout0();
@@ -116,6 +116,10 @@ module Top();
 
     t.test_case_end();
   endtask
+  
+  //----------------------------------------------------------------------
+  // test_case_4_directed_cin1_cout0
+  //----------------------------------------------------------------------
 
   task test_case_4_directed_cin1_cout0();
     t.test_case_begin ("test_case_4_directed_cin1_cout0");
@@ -129,6 +133,10 @@ module Top();
     t.test_case_end();
   endtask
 
+  //----------------------------------------------------------------------
+  // test_case_5_directed_cin0_cout1
+  //----------------------------------------------------------------------
+
   task test_case_5_directed_cin0_cout1();
     t.test_case_begin ("test_case_5_directed_cin0_cout1");
 
@@ -139,6 +147,10 @@ module Top();
     t.test_case_end();
   endtask
 
+  //----------------------------------------------------------------------
+  // test_case_6_directed_cin1_cout1
+  //----------------------------------------------------------------------
+
   task test_case_6_directed_cin1_cout1();
     t.test_case_begin ("test_case_6_directed_cin1_cout1");
 
@@ -148,6 +160,10 @@ module Top();
 
     t.test_case_end();
   endtask
+
+  //----------------------------------------------------------------------
+  // test_case_7_directed_every_carry_1
+  //----------------------------------------------------------------------
 
   task test_case_7_directed_every_carry_1();
     t.test_case_begin ("test_case_7_directed_every_carry_1");
@@ -161,8 +177,37 @@ module Top();
     t.test_case_end();
   endtask
 
-  task test_case_8_directed_x();
-    t.test_case_begin ("test_case_8_directed_x");
+  //----------------------------------------------------------------------
+  // test_case_8_random
+  //----------------------------------------------------------------------
+
+   task test_case_8_random();
+    logic [7:0] random_in0, random_in1, random_sum;
+    logic [8:0] random_result;
+    logic random_cin, random_cout;
+
+    t.test_case_begin("test_case_8_random");
+
+      for (int i=0; i<50; i=i+1) begin
+        random_in0 = 8'($urandom(t.seed));
+        random_in1 = 8'($urandom(t.seed));
+        random_cin = 1'($urandom(t.seed));
+        random_result = random_in0 + random_in1 + {8'b0, random_cin};
+        random_cout = random_result[8];
+        random_sum = random_result[7:0];
+
+        check (random_in0, random_in1, random_cin, random_cout, random_sum);
+      end
+
+    t.test_case_end();
+  endtask
+
+  //----------------------------------------------------------------------
+  // test_case_9_x_prop
+  //----------------------------------------------------------------------
+
+  task test_case_9_x_prop();
+    t.test_case_begin ("test_case_9_x_prop");
 
     //     in0           in1           cin   cout  sum
     check (8'bxxxx_xxxx, 8'bxxxx_xxxx, 1'bx, 1'bx, 8'bxxxx_xxxx);
@@ -184,7 +229,8 @@ module Top();
     if ((t.n <= 0) || (t.n == 5)) test_case_5_directed_cin0_cout1();
     if ((t.n <= 0) || (t.n == 6)) test_case_6_directed_cin1_cout1();
     if ((t.n <= 0) || (t.n == 7)) test_case_7_directed_every_carry_1();
-    if ((t.n <= 0) || (t.n == 8)) test_case_8_directed_x();
+    if ((t.n <= 0) || (t.n == 8)) test_case_8_random();
+    if ((t.n <= 0) || (t.n == 9)) test_case_9_x_prop();
 
     t.test_bench_end();
   end
