@@ -88,6 +88,9 @@ module Top();
     check(1234,  0,   0  );
     check(1234,  1, 1234 );
 
+    check(16'hFFFF, 0, 0       );
+    check(16'hFFFF, 1, 16'hFFFF);
+
     t.test_case_end();
   endtask
 
