@@ -16,16 +16,25 @@ module FullAdder_GL
   (* keep=1 *) output wire sum
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement full adder using gate-level modeling
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  // Not wires
+  wire n_cin, n_in0, n_in1;
+  not (n_cin, cin);
+  not (n_in0, in0);
+  not (n_in1, in1);
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( in0 );
-  `ECE2300_UNUSED( in1 );
-  `ECE2300_UNUSED( cin );
-  `ECE2300_FLOATING( cout );
-  `ECE2300_FLOATING( sum );
+  // All the products
+  wire r1, r2, r3, r4, r5, r6, r7;
+  and (r1, n_cin, n_in0, in1);
+  and (r2, n_cin, in0, n_in1);
+  and (r3, n_cin, in0, in1);
+  and (r4, cin, n_in0, n_in1);
+  and (r5, cin, n_in0, in1);
+  and (r6, cin, in0, n_in1);
+  and (r7, cin, in0, in1);
+
+  // Or all of the products
+  or (cout, r3, r5, r6, r7);
+  or (sum, r1, r2, r4, r7);
 
 endmodule
 

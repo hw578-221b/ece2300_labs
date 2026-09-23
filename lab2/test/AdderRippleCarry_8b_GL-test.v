@@ -74,18 +74,101 @@ module Top();
   //----------------------------------------------------------------------
 
   task test_case_1_basic();
-    t.test_case_begin( "test_case_1_basic" );
+    t.test_case_begin ("test_case_1_basic");
 
     //     in0           in1           cin   cout  sum
-    check( 8'b0000_0000, 8'b0000_0000, 1'b0, 1'b0, 8'b0000_0000 );
-    check( 8'b0000_0001, 8'b0000_0001, 1'b0, 1'b0, 8'b0000_0010 );
+    check (8'b0000_0000, 8'b0000_0000, 1'b0, 1'b0, 8'b0000_0000);
+    check (8'b0000_0001, 8'b0000_0001, 1'b0, 1'b0, 8'b0000_0010);
 
     t.test_case_end();
   endtask
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Add directed, random, xprop test cases
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  //----------------------------------------------------------------------
+  // test_case_2_directed_overflow
+  //----------------------------------------------------------------------
+
+  task test_case_2_directed_overflow();
+    t.test_case_begin ("test_case_2_directed_overflow");
+
+    //     in0           in1           cin   cout  sum
+    check (8'b1111_1111, 8'b0000_0000, 1'b1, 1'b1, 8'b0000_0000);
+    check (8'b0000_0000, 8'b1111_1111, 1'b1, 1'b1, 8'b0000_0000);
+    check (8'b1111_1111, 8'b0000_0001, 1'b0, 1'b1, 8'b0000_0000);
+    check (8'b0000_0001, 8'b1111_1111, 1'b0, 1'b1, 8'b0000_0000);
+    check (8'b1111_1111, 8'b1111_1111, 1'b0, 1'b1, 8'b1111_1110);
+    check (8'b1111_1111, 8'b1111_1111, 1'b1, 1'b1, 8'b1111_1111);
+
+    t.test_case_end();
+  endtask
+
+  //----------------------------------------------------------------------
+  // test_case_3_directed_cin
+  //----------------------------------------------------------------------
+
+  task test_case_3_directed_cin0_cout0();
+    t.test_case_begin ("test_case_3_directed_cin0_cout0");
+
+    //     in0           in1           cin   cout  sum
+    check (8'b0000_0000, 8'b0000_0000, 1'b0, 1'b0, 8'b0000_0000);
+    check (8'b0111_1111, 8'b0111_1111, 1'b0, 1'b0, 8'b1111_1110);
+    check (8'b1111_1111, 8'b0000_0000, 1'b0, 1'b0, 8'b1111_1111);
+    check (8'b0000_0000, 8'b1111_1111, 1'b0, 1'b0, 8'b1111_1111);
+
+    t.test_case_end();
+  endtask
+
+  task test_case_4_directed_cin1_cout0();
+    t.test_case_begin ("test_case_4_directed_cin1_cout0");
+
+    //     in0           in1           cin   cout  sum
+    check (8'b0000_0000, 8'b0000_0000, 1'b1, 1'b0, 8'b0000_0001);
+    check (8'b0111_1111, 8'b0111_1111, 1'b1, 1'b0, 8'b1111_1111);
+    check (8'b1111_1110, 8'b0000_0000, 1'b1, 1'b0, 8'b1111_1111);
+    check (8'b0000_0000, 8'b1111_1110, 1'b1, 1'b0, 8'b1111_1111);
+
+    t.test_case_end();
+  endtask
+
+  task test_case_5_directed_cin0_cout1();
+    t.test_case_begin ("test_case_5_directed_cin0_cout1");
+
+    //     in0           in1           cin   cout  sum
+    check (8'b1000_0000, 8'b1000_0000, 1'b0, 1'b1, 8'b0000_0000);
+    check (8'b1111_1111, 8'b1111_1111, 1'b0, 1'b1, 8'b1111_1110);
+
+    t.test_case_end();
+  endtask
+
+  task test_case_6_directed_cin1_cout1();
+    t.test_case_begin ("test_case_6_directed_cin1_cout1");
+
+    //     in0           in1           cin   cout  sum
+    check (8'b1000_0000, 8'b1000_0000, 1'b1, 1'b1, 8'b0000_0001);
+    check (8'b1111_1111, 8'b1111_1111, 1'b1, 1'b1, 8'b1111_1111);
+
+    t.test_case_end();
+  endtask
+
+  task test_case_7_directed_every_carry_1();
+    t.test_case_begin ("test_case_7_directed_every_carry_1");
+
+    //     in0           in1           cin   cout  sum
+    check (8'b0111_1111, 8'b0111_1111, 1'b0, 1'b0, 8'b1111_1110);
+    check (8'b1111_1111, 8'b1111_1111, 1'b0, 1'b1, 8'b1111_1110);
+    check (8'b0111_1111, 8'b0111_1111, 1'b1, 1'b0, 8'b1111_1111);
+    check (8'b1111_1111, 8'b1111_1111, 1'b1, 1'b1, 8'b1111_1111);
+
+    t.test_case_end();
+  endtask
+
+  task test_case_8_directed_x();
+    t.test_case_begin ("test_case_8_directed_x");
+
+    //     in0           in1           cin   cout  sum
+    check (8'bxxxx_xxxx, 8'bxxxx_xxxx, 1'bx, 1'bx, 8'bxxxx_xxxx);
+
+    t.test_case_end();
+  endtask
 
   //----------------------------------------------------------------------
   // main
@@ -95,10 +178,13 @@ module Top();
     t.test_bench_begin();
 
     if ((t.n <= 0) || (t.n == 1)) test_case_1_basic();
-
-    //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''
-    // Add calls to new test cases here
-    //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+    if ((t.n <= 0) || (t.n == 2)) test_case_2_directed_overflow();
+    if ((t.n <= 0) || (t.n == 3)) test_case_3_directed_cin0_cout0();
+    if ((t.n <= 0) || (t.n == 4)) test_case_4_directed_cin1_cout0();
+    if ((t.n <= 0) || (t.n == 5)) test_case_5_directed_cin0_cout1();
+    if ((t.n <= 0) || (t.n == 6)) test_case_6_directed_cin1_cout1();
+    if ((t.n <= 0) || (t.n == 7)) test_case_7_directed_every_carry_1();
+    if ((t.n <= 0) || (t.n == 8)) test_case_8_directed_x();
 
     t.test_bench_end();
   end

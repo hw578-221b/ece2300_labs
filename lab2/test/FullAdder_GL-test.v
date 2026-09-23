@@ -76,8 +76,8 @@ module Top();
     t.test_case_begin( "test_case_1_basic" );
 
     //     in0 in1 cin co  sum
-    check( 0,  0,  0,  0,  0 );
-    check( 1,  1,  0,  1,  0 );
+    check (0,  0,  0,  0,  0);
+    check (1,  1,  0,  1,  0);
 
     t.test_case_end();
   endtask
@@ -89,9 +89,15 @@ module Top();
   task test_case_2_exhaustive();
     t.test_case_begin( "test_case_2_exhaustive" );
 
-    //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''
-    // Add checks for exhaustive testing (check all possible inputs)
-    //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+    //     in0 in1 cin co  sum
+    check (0,  0,  0,  0,  0);
+    check (0,  1,  0,  0,  1);
+    check (1,  0,  0,  0,  1);
+    check (1,  1,  0,  1,  0);
+    check (0,  0,  1,  0,  1);
+    check (0,  1,  1,  1,  0);
+    check (1,  0,  1,  1,  0);
+    check (1,  1,  1,  1,  1);
 
     t.test_case_end();
   endtask
@@ -105,10 +111,6 @@ module Top();
 
     //     in0 in1 cin co  sum
     check( 'x, 'x, 'x, 'x, 'x );
-
-    //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''
-    // Optionally add more checks for xprop testing
-    //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 
     t.test_case_end();
   endtask
