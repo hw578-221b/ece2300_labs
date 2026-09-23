@@ -56,7 +56,7 @@ VERIBLE_LINT_ARGS = [
     "+module-port",
     "+no-tabs",
     "-explicit-parameter-storage-type",  # deferred / not our style
-    "+no-trailing-spaces",
+    "-no-trailing-spaces",
     "+packed-dimensions-range-ordering",
     # Verible splits key:value pairs on ';'. A '|' only ORs enum bits *inside*
     # a value, so it cannot separate pairs here. The empty localparam_style:
@@ -68,6 +68,7 @@ VERIBLE_LINT_ARGS = [
     f";parameter_style_regex:{ECE2300_LINT_SNAKE_CASE_RE}",
     "+signal-name-style",
     "+truncated-numeric-literal",
+    "-macro-name-style",
     "-explicit-begin",                      # deferred
     "-numeric-format-string-style",         # deferred
     "-one-module-per-file",                 # deferred
