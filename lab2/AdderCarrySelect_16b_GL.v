@@ -6,7 +6,7 @@
 `define ADDER_CARRY_SELECT_16B_GL
 
 `include "ece2300/ece2300-misc.v"
-`include "lab2/AdderRippleCarry_8b_GL.V"
+`include "lab2/AdderRippleCarry_8b_GL.v"
 `include "lab2/Mux2_1b_GL.v"
 `include "lab2/Mux2_16b_GL.v"
 
@@ -51,21 +51,21 @@ module AdderCarrySelect_16b_GL
 
   Mux2_1b_GL cout_sel
   (
-    .in0(cout_upper0),
-    .in1(cout_upper1),
-    .sel(cout_lower),
-    .out(cout)
+    .in0 (cout_upper0),
+    .in1 (cout_upper1),
+    .sel (cout_lower),
+    .out (cout)
   );
 
   Mux2_8b_GL sum_sel
   (
-    .in0(sum0),
-    .in1(sum1),
-    .sel(cout_lower),
-    .out(sum[15:8])
+    .in0 (sum0),
+    .in1 (sum1),
+    .sel (cout_lower),
+    .out (sum[15:8])
   );
 
 endmodule
 
-`endif /* ADDER_CARRY_SELECT_16B_GL */
+`endif  /* ADDER_CARRY_SELECT_16B_GL */
 
