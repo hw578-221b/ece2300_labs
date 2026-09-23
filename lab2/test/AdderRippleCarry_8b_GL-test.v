@@ -181,23 +181,23 @@ module Top();
   // test_case_8_random
   //----------------------------------------------------------------------
 
-   task test_case_8_random();
+  task test_case_8_random();
     logic [7:0] random_in0, random_in1, random_sum;
     logic [8:0] random_result;
     logic random_cin, random_cout;
 
     t.test_case_begin("test_case_8_random");
 
-      for (int i=0; i<50; i=i+1) begin
-        random_in0 = 8'($urandom(t.seed));
-        random_in1 = 8'($urandom(t.seed));
-        random_cin = 1'($urandom(t.seed));
-        random_result = random_in0 + random_in1 + {8'b0, random_cin};
-        random_cout = random_result[8];
-        random_sum = random_result[7:0];
+    for (int i=0; i<50; i=i+1) begin
+      random_in0 = 8'($urandom(t.seed));
+      random_in1 = 8'($urandom(t.seed));
+      random_cin = 1'($urandom(t.seed));
+      random_result = random_in0 + random_in1 + {8'b0, random_cin};
+      random_cout = random_result[8];
+      random_sum = random_result[7:0];
 
-        check (random_in0, random_in1, random_cin, random_cout, random_sum);
-      end
+      check (random_in0, random_in1, random_cin, random_cout, random_sum);
+    end
 
     t.test_case_end();
   endtask
