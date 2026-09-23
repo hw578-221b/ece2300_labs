@@ -16,18 +16,12 @@ module Adder_16b_RTL
   (* keep=1 *) output logic [15:0] sum
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement 16-bit adder using register-transfer-level modeling
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( in0 );
-  `ECE2300_UNUSED( in1 );
-  `ECE2300_UNUSED( cin );
-  `ECE2300_FLOATING( cout );
-  `ECE2300_FLOATING( sum );
+  logic [16:0] result;
+  assign result = in0 + in1 + {15'b0, cin};
+  assign cout   = result[16];
+  assign sum    = result[15:0];
 
 endmodule
 
-`endif /* ADDER_16B_RTL */
+`endif  /* ADDER_16B_RTL */
 
