@@ -77,8 +77,8 @@ module Top();
     t.test_case_begin ("test_case_1_basic");
 
     //     in0           in1           cin   cout  sum
-    check (8'b0000_0000, 8'b0000_0000, 1'b0, 1'b0, 8'b0000_0000);
-    check (8'b0000_0001, 8'b0000_0001, 1'b0, 1'b0, 8'b0000_0010);
+    check( 8'b0000_0000, 8'b0000_0000, 1'b0, 1'b0, 8'b0000_0000 );
+    check( 8'b0000_0001, 8'b0000_0001, 1'b0, 1'b0, 8'b0000_0010 );
 
     t.test_case_end();
   endtask
@@ -91,12 +91,12 @@ module Top();
     t.test_case_begin ("test_case_2_directed_overflow");
 
     //     in0           in1           cin   cout  sum
-    check (8'b1111_1111, 8'b0000_0000, 1'b1, 1'b1, 8'b0000_0000);
-    check (8'b0000_0000, 8'b1111_1111, 1'b1, 1'b1, 8'b0000_0000);
-    check (8'b1111_1111, 8'b0000_0001, 1'b0, 1'b1, 8'b0000_0000);
-    check (8'b0000_0001, 8'b1111_1111, 1'b0, 1'b1, 8'b0000_0000);
-    check (8'b1111_1111, 8'b1111_1111, 1'b0, 1'b1, 8'b1111_1110);
-    check (8'b1111_1111, 8'b1111_1111, 1'b1, 1'b1, 8'b1111_1111);
+    check( 8'b1111_1111, 8'b0000_0000, 1'b1, 1'b1, 8'b0000_0000 );
+    check( 8'b0000_0000, 8'b1111_1111, 1'b1, 1'b1, 8'b0000_0000 );
+    check( 8'b1111_1111, 8'b0000_0001, 1'b0, 1'b1, 8'b0000_0000 );
+    check( 8'b0000_0001, 8'b1111_1111, 1'b0, 1'b1, 8'b0000_0000 );
+    check( 8'b1111_1111, 8'b1111_1111, 1'b0, 1'b1, 8'b1111_1110 );
+    check( 8'b1111_1111, 8'b1111_1111, 1'b1, 1'b1, 8'b1111_1111 );
 
     t.test_case_end();
   endtask
@@ -109,10 +109,10 @@ module Top();
     t.test_case_begin ("test_case_3_directed_cin0_cout0");
 
     //     in0           in1           cin   cout  sum
-    check (8'b0000_0000, 8'b0000_0000, 1'b0, 1'b0, 8'b0000_0000);
-    check (8'b0111_1111, 8'b0111_1111, 1'b0, 1'b0, 8'b1111_1110);
-    check (8'b1111_1111, 8'b0000_0000, 1'b0, 1'b0, 8'b1111_1111);
-    check (8'b0000_0000, 8'b1111_1111, 1'b0, 1'b0, 8'b1111_1111);
+    check( 8'b0000_0000, 8'b0000_0000, 1'b0, 1'b0, 8'b0000_0000 );
+    check( 8'b0111_1111, 8'b0111_1111, 1'b0, 1'b0, 8'b1111_1110 );
+    check( 8'b1111_1111, 8'b0000_0000, 1'b0, 1'b0, 8'b1111_1111 );
+    check( 8'b0000_0000, 8'b1111_1111, 1'b0, 1'b0, 8'b1111_1111 );
 
     t.test_case_end();
   endtask
@@ -125,10 +125,10 @@ module Top();
     t.test_case_begin ("test_case_4_directed_cin1_cout0");
 
     //     in0           in1           cin   cout  sum
-    check (8'b0000_0000, 8'b0000_0000, 1'b1, 1'b0, 8'b0000_0001);
-    check (8'b0111_1111, 8'b0111_1111, 1'b1, 1'b0, 8'b1111_1111);
-    check (8'b1111_1110, 8'b0000_0000, 1'b1, 1'b0, 8'b1111_1111);
-    check (8'b0000_0000, 8'b1111_1110, 1'b1, 1'b0, 8'b1111_1111);
+    check( 8'b0000_0000, 8'b0000_0000, 1'b1, 1'b0, 8'b0000_0001 );
+    check( 8'b0111_1111, 8'b0111_1111, 1'b1, 1'b0, 8'b1111_1111 );
+    check( 8'b1111_1110, 8'b0000_0000, 1'b1, 1'b0, 8'b1111_1111 );
+    check( 8'b0000_0000, 8'b1111_1110, 1'b1, 1'b0, 8'b1111_1111 );
 
     t.test_case_end();
   endtask
@@ -141,8 +141,8 @@ module Top();
     t.test_case_begin ("test_case_5_directed_cin0_cout1");
 
     //     in0           in1           cin   cout  sum
-    check (8'b1000_0000, 8'b1000_0000, 1'b0, 1'b1, 8'b0000_0000);
-    check (8'b1111_1111, 8'b1111_1111, 1'b0, 1'b1, 8'b1111_1110);
+    check( 8'b1000_0000, 8'b1000_0000, 1'b0, 1'b1, 8'b0000_0000 );
+    check( 8'b1111_1111, 8'b1111_1111, 1'b0, 1'b1, 8'b1111_1110 );
 
     t.test_case_end();
   endtask
@@ -155,8 +155,8 @@ module Top();
     t.test_case_begin ("test_case_6_directed_cin1_cout1");
 
     //     in0           in1           cin   cout  sum
-    check (8'b1000_0000, 8'b1000_0000, 1'b1, 1'b1, 8'b0000_0001);
-    check (8'b1111_1111, 8'b1111_1111, 1'b1, 1'b1, 8'b1111_1111);
+    check( 8'b1000_0000, 8'b1000_0000, 1'b1, 1'b1, 8'b0000_0001 );
+    check( 8'b1111_1111, 8'b1111_1111, 1'b1, 1'b1, 8'b1111_1111 );
 
     t.test_case_end();
   endtask
@@ -169,10 +169,10 @@ module Top();
     t.test_case_begin ("test_case_7_directed_every_carry_1");
 
     //     in0           in1           cin   cout  sum
-    check (8'b0111_1111, 8'b0111_1111, 1'b0, 1'b0, 8'b1111_1110);
-    check (8'b1111_1111, 8'b1111_1111, 1'b0, 1'b1, 8'b1111_1110);
-    check (8'b0111_1111, 8'b0111_1111, 1'b1, 1'b0, 8'b1111_1111);
-    check (8'b1111_1111, 8'b1111_1111, 1'b1, 1'b1, 8'b1111_1111);
+    check( 8'b0111_1111, 8'b0111_1111, 1'b0, 1'b0, 8'b1111_1110 );
+    check( 8'b1111_1111, 8'b1111_1111, 1'b0, 1'b1, 8'b1111_1110 );
+    check( 8'b0111_1111, 8'b0111_1111, 1'b1, 1'b0, 8'b1111_1111 );
+    check( 8'b1111_1111, 8'b1111_1111, 1'b1, 1'b1, 8'b1111_1111 );
 
     t.test_case_end();
   endtask
@@ -186,17 +186,17 @@ module Top();
     logic [8:0] random_result;
     logic random_cin, random_cout;
 
-    t.test_case_begin("test_case_8_random");
+    t.test_case_begin ("test_case_8_random");
 
     for (int i=0; i<50; i=i+1) begin
       random_in0 = 8'($urandom(t.seed));
       random_in1 = 8'($urandom(t.seed));
       random_cin = 1'($urandom(t.seed));
-      random_result = random_in0 + random_in1 + {8'b0, random_cin};
+      random_result = random_in0 + random_in1 + { 8'b0, random_cin };
       random_cout = random_result[8];
       random_sum = random_result[7:0];
 
-      check (random_in0, random_in1, random_cin, random_cout, random_sum);
+      check( random_in0, random_in1, random_cin, random_cout, random_sum );
     end
 
     t.test_case_end();
@@ -210,7 +210,7 @@ module Top();
     t.test_case_begin ("test_case_9_x_prop");
 
     //     in0           in1           cin   cout  sum
-    check (8'bxxxx_xxxx, 8'bxxxx_xxxx, 1'bx, 1'bx, 8'bxxxx_xxxx);
+    check( 8'bxxxx_xxxx, 8'bxxxx_xxxx, 1'bx, 1'bx, 8'bxxxx_xxxx );
 
     t.test_case_end();
   endtask

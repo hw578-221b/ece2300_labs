@@ -14,14 +14,7 @@ module Multiplier_2x16b_RTL
   (* keep=1 *) output logic [15:0] prod
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement 2-bit x 16-bit multiplier using RTL modeling
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( in0 );
-  `ECE2300_UNUSED( in1 );
-  `ECE2300_FLOATING( prod );
+  assign prod = in0 * in1;
 
 endmodule
 

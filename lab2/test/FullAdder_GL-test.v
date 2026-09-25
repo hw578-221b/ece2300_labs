@@ -76,8 +76,8 @@ module Top();
     t.test_case_begin( "test_case_1_basic" );
 
     //     in0 in1 cin co  sum
-    check (0,  0,  0,  0,  0);
-    check (1,  1,  0,  1,  0);
+    check( 0, 0, 0, 0, 0 );
+    check( 1, 1, 0, 1, 0 );
 
     t.test_case_end();
   endtask
@@ -90,14 +90,14 @@ module Top();
     t.test_case_begin( "test_case_2_exhaustive" );
 
     //     in0 in1 cin co  sum
-    check (0,  0,  0,  0,  0);
-    check (0,  1,  0,  0,  1);
-    check (1,  0,  0,  0,  1);
-    check (1,  1,  0,  1,  0);
-    check (0,  0,  1,  0,  1);
-    check (0,  1,  1,  1,  0);
-    check (1,  0,  1,  1,  0);
-    check (1,  1,  1,  1,  1);
+    check( 0, 0, 0, 0, 0 );
+    check( 0, 1, 0, 0, 1 );
+    check( 1, 0, 0, 0, 1 );
+    check( 1, 1, 0, 1, 0 );
+    check( 0, 0, 1, 0, 1 );
+    check( 0, 1, 1, 1, 0 );
+    check( 1, 0, 1, 1, 0 );
+    check( 1, 1, 1, 1, 1 );
 
     t.test_case_end();
   endtask
