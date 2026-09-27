@@ -84,22 +84,66 @@ module Top();
     t.test_case_end();
   endtask
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Add directed, random, xprop test cases
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  task test_case_2_directed_in0_always_0();
+    t.test_case_begin( "test_case_2_directed_in0_always_0" );
 
-  //----------------------------------------------------------------------
-  // main
-  //----------------------------------------------------------------------
+    //     in0 in1 op res
+    check( 0,  0,  0, 0 );
+    check( 0,  1,  0, 1 );
+    check( 0,  0,  1, 0 );
+    check( 0,  1,  1, 0 );
+
+    t.test_case_end;
+  endtask
+
+  task test_case_3_directed_in1_always_0();
+    t.test_case_begin( "test_case_3_directed_in1_always_0" );
+
+    //     in0 in1 op res
+    check( 0,  1,  0, 1 );
+    check( 0,  1,  1, 0 );
+    check( 1,  1,  0, 2 );
+    check( 1,  1,  1, 1 );
+
+    t.test_case_end;
+  endtask
+
+  task test_case_4_random();
+    logic [15:0] random_in0, random_in1, random_out;
+    logic random_op;
+
+    t.test_case_begin( "test_case_4_random" );
+
+    for (int i=0; i<50; i=i+1) begin
+      random_in0 = 16'($urandom(t.seed));
+      random_in1 = 16'($urandom(t.seed));
+      random_op = 1'($urandom(t.seed));
+      random_out = random_op ? (random_in0 * random_in1[1:0]) 
+        : (random_in0 + random_in1);
+      
+      check( random_in0, random_in1, random_op, random_out );
+    end
+
+    t.test_case_end;
+  endtask
+
+  task test_case_5_xprop();
+    t.test_case_begin ("test_case_5_xprop");
+
+    //     in0    in1    op    res
+    check( 16'bx, 16'bx, 1'bx, 16'bx );
+
+    t.test_case_end();
+  endtask
 
   initial begin
     t.test_bench_begin();
 
     if ((t.n <= 0) || (t.n == 1)) test_case_1_basic();
-
-    //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''
-    // Add calls to new test cases here
-    //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+    if ((t.n <= 0) || (t.n == 2)) test_case_2_directed_in0_always_0();
+    if ((t.n <= 0) || (t.n == 3)) test_case_3_directed_in1_always_0();
+    if ((t.n <= 0) || (t.n == 4)) test_case_4_random();
+    if ((t.n <= 0) || (t.n == 5)) test_case_5_xprop();
 
     t.test_bench_end();
   end

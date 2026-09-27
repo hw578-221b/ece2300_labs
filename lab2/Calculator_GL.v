@@ -6,10 +6,9 @@
 `define CALCULATOR_GL
 
 `include "ece2300/ece2300-misc.v"
-
-//''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''''
-// Include any GL modules you need to implement your multiplier
-//''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+`include "lab2/AdderCarrySelect_16b_GL.v"
+`include "lab2/Multiplier_2x16b_GL.v"
+`include "lab2/Mux2_16b_GL.v"
 
 module Calculator_GL
 (
@@ -19,17 +18,36 @@ module Calculator_GL
   (* keep=1 *) output wire [15:0] result
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement the calculator
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  // wires
+  wire [15:0] sum, product;
+  wire unused;
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( in0 );
-  `ECE2300_UNUSED( in1 );
-  `ECE2300_UNUSED( op );
-  `ECE2300_FLOATING( result );
+  // modules
+  AdderCarrySelect_16b_GL adder
+  (
+    .in0  (in0[15:0]),
+    .in1  (in1[15:0]),
+    .cin  (1'b0),
+    .cout (unused),
+    .sum  (sum)
+  );
+
+  Multiplier_2x16b_GL multiplier
+  (
+    .in0  (in0[15:0]),
+    .in1  (in1[1:0]),
+    .prod (product)
+  );
+
+  Mux2_16b_GL mux
+  (
+    .in0 (sum),
+    .in1 (product),
+    .sel (op),
+    .out (result)
+  );
 
 endmodule
 
-`endif /* CALCULATOR_GL */
+`endif  /* CALCULATOR_GL */
 

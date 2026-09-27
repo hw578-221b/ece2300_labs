@@ -68,9 +68,9 @@ module Top();
   task test_case_1_basic();
     t.test_case_begin( "test_case_1_basic" );
 
-    //     in0 in1 prod
-    check(   0,  0,   0 );
-    check(   0,  1,   0 );
+    //     in0  in1  prod
+    check( 0,   0,   0 );
+    check( 0,   1,   0 );
 
     t.test_case_end();
   endtask
@@ -82,14 +82,14 @@ module Top();
   task test_case_2_directed();
     t.test_case_begin( "test_case_2_directed" );
 
-    //     in0 in1 prod
-    check(   1,  0,   0  );
-    check(   0,  1,   0  );
-    check(1234,  0,   0  );
-    check(1234,  1, 1234 );
+    //     in0       in1  prod
+    check( 1,        0,   0  );
+    check( 0,        1,   0  );
+    check( 1234,     0,   0  );
+    check( 1234,     1,   1234 );
 
-    check(16'hFFFF, 0, 0       );
-    check(16'hFFFF, 1, 16'hFFFF);
+    check( 16'hFFFF, 0,   0       );
+    check( 16'hFFFF, 1,   16'hFFFF );
 
     t.test_case_end();
   endtask
@@ -109,7 +109,7 @@ module Top();
       rand_in1 = 1'($urandom(t.seed));
       rand_prod = rand_in0 * rand_in1;
 
-      check(rand_in0, rand_in1, rand_prod); 
+      check( rand_in0, rand_in1, rand_prod ); 
     end
 
     t.test_case_end();
@@ -121,8 +121,9 @@ module Top();
 
   task test_case_4_xprop();
     t.test_case_begin( "test_case_4_xprop" );
-
-    check(   16'bx,  1'bx,   16'bx  );
+    
+    //     in0    in1   prod
+    check( 16'bx, 1'bx, 16'bx );
 
     t.test_case_end();
   endtask

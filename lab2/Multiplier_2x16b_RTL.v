@@ -10,7 +10,7 @@
 module Multiplier_2x16b_RTL
 (
   (* keep=1 *) input  logic [15:0] in0,
-  (* keep=1 *) input  logic  [1:0] in1,
+  (* keep=1 *) input  logic [ 1:0] in1,
   (* keep=1 *) output logic [15:0] prod
 );
 
@@ -18,5 +18,5 @@ module Multiplier_2x16b_RTL
 
 endmodule
 
-`endif /* MULTIPLIER_2x16b_RTL */
+`endif  /* MULTIPLIER_2x16b_RTL */
 

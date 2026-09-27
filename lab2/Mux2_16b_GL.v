@@ -18,21 +18,21 @@ module Mux2_16b_GL
 
   Mux2_8b_GL mux2_0
   (
-    .in0(in0[7:0]),
-    .in1(in1[7:0]),
-    .sel(sel),
-    .out(out[7:0])
+    .in0 (in0[7:0]),
+    .in1 (in1[7:0]),
+    .sel (sel),
+    .out (out[7:0])
   );
 
   Mux2_8b_GL mux2_1
   (
-    .in0(in0[15:8]),
-    .in1(in1[15:8]),
-    .sel(sel),
-    .out(out[15:8])
+    .in0 (in0[15:8]),
+    .in1 (in1[15:8]),
+    .sel (sel),
+    .out (out[15:8])
   );
 
 endmodule
 
-`endif /* MUX2_16B_GL */
+`endif  /* MUX2_16B_GL */
 

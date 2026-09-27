@@ -16,7 +16,7 @@
 module Multiplier_2x16b_GL
 (
   (* keep=1 *) input  wire [15:0] in0,
-  (* keep=1 *) input  wire  [1:0] in1,
+  (* keep=1 *) input  wire [ 1:0] in1,
   (* keep=1 *) output wire [15:0] prod
 );
 
@@ -24,33 +24,33 @@ module Multiplier_2x16b_GL
   wire [15:0] result1;
   wire tmp, cout;
 
-  `ECE2300_UNUSED (tmp);
-  `ECE2300_UNUSED (cout);
+  `ECE2300_UNUSED(tmp);
+  `ECE2300_UNUSED(cout);
 
   Multiplier_1x16b_GL mul0
   (
-    .in0(in0),
-    .in1(in1[0]),
-    .prod({result0, prod[0]})
+    .in0  (in0),
+    .in1  (in1[0]),
+    .prod ({result0, prod[0]})
   );
 
   Multiplier_1x16b_GL mul1
   (
-    .in0(in0),
-    .in1(in1[1]),
-    .prod(result1)
+    .in0  (in0),
+    .in1  (in1[1]),
+    .prod (result1)
   );
 
   AdderRippleCarry_16b_GL adder
   (
-    .in0({1'b0, result0}),
-    .in1(result1),
-    .cin(1'b0),
-    .cout(cout),
-    .sum({tmp, prod[15:1]})
+    .in0  ({1'b0, result0}),
+    .in1  (result1),
+    .cin  (1'b0),
+    .cout (cout),
+    .sum  ({tmp, prod[15:1]})
   );
-  
+
 endmodule
 
-`endif /* MULTIPLIER_2x16B_GL */
+`endif  /* MULTIPLIER_2x16B_GL */
 
