@@ -38,5 +38,5 @@ module FullAdder_GL
 
 endmodule
 
-`endif /* FULL_ADDER_GL_V */
+`endif  /* FULL_ADDER_GL_V */
 

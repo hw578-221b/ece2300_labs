@@ -70,8 +70,8 @@ module BinaryToBinCodedDec_GL
   or (ones[3], r8, r9, r18, r19, r28, r29);
   or (ones[2], r4, r5, r6, r7, r14, r15, r16, r17, r24, r25, r26, r27);
   or (ones[1], r2, r3, r6, r7, r12, r13, r16, r17, r22, r23, r26, r27);
-  or (ones[0], r1, r3, r5, r7, r9, r11, r13, r15, r17, r19, r21, r23,
-    r25, r27, r29, r31);
+  or (ones[0], r1, r3, r5, r7, r9, r11, r13, r15, r17, r19, r21, r23, r25,
+    r27, r29, r31);
 
 endmodule
 
