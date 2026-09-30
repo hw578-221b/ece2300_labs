@@ -84,6 +84,10 @@ module Top();
     t.test_case_end();
   endtask
 
+  //----------------------------------------------------------------------
+  // test_case_2_directed_in0_always_0
+  //----------------------------------------------------------------------
+
   task test_case_2_directed_in0_always_0();
     t.test_case_begin( "test_case_2_directed_in0_always_0" );
 
@@ -95,6 +99,10 @@ module Top();
 
     t.test_case_end;
   endtask
+
+  //----------------------------------------------------------------------
+  // test_case_3_directed_in1_always_0
+  //----------------------------------------------------------------------
 
   task test_case_3_directed_in1_always_0();
     t.test_case_begin( "test_case_3_directed_in1_always_0" );
@@ -108,11 +116,29 @@ module Top();
     t.test_case_end;
   endtask
 
-  task test_case_4_random();
+  //----------------------------------------------------------------------
+  // test_case_4_directed_overflow
+  //----------------------------------------------------------------------
+
+  task test_case_4_directed_overflow();
+    t.test_case_begin( "test_case_4_directed_overflow" );
+
+    //     in0                       in1                       op res
+    check( 16'b1111_1111_1111_1111,  16'b1111_1111_1111_1111,  0, 16'b1111_1111_1111_1110 );
+    check( 16'b1111_1111_1111_1111,  16'b0000_0000_0000_0011,  1, 16'b1111_1111_1111_1101 );
+
+    t.test_case_end;
+  endtask
+
+  //----------------------------------------------------------------------
+  // test_case_5_random
+  //----------------------------------------------------------------------
+
+  task test_case_5_random();
     logic [15:0] random_in0, random_in1, random_out;
     logic random_op;
 
-    t.test_case_begin( "test_case_4_random" );
+    t.test_case_begin( "test_case_5_random" );
 
     for (int i=0; i<50; i=i+1) begin
       random_in0 = 16'($urandom(t.seed));
@@ -127,8 +153,12 @@ module Top();
     t.test_case_end;
   endtask
 
-  task test_case_5_xprop();
-    t.test_case_begin ("test_case_5_xprop");
+  //----------------------------------------------------------------------
+  // test_case_6_xprop
+  //----------------------------------------------------------------------
+
+  task test_case_6_xprop();
+    t.test_case_begin ("test_case_6_xprop");
 
     //     in0    in1    op    res
     check( 16'bx, 16'bx, 1'bx, 16'bx );
@@ -142,8 +172,9 @@ module Top();
     if ((t.n <= 0) || (t.n == 1)) test_case_1_basic();
     if ((t.n <= 0) || (t.n == 2)) test_case_2_directed_in0_always_0();
     if ((t.n <= 0) || (t.n == 3)) test_case_3_directed_in1_always_0();
-    if ((t.n <= 0) || (t.n == 4)) test_case_4_random();
-    if ((t.n <= 0) || (t.n == 5)) test_case_5_xprop();
+    if ((t.n <= 0) || (t.n == 4)) test_case_4_directed_overflow();
+    if ((t.n <= 0) || (t.n == 5)) test_case_5_random();
+    if ((t.n <= 0) || (t.n == 6)) test_case_6_xprop();
 
     t.test_bench_end();
   end
