@@ -184,10 +184,6 @@ module TestUtilsClkRst
   always #5 clk = ~clk;
   // verilator lint_on BLKSEQ
 
-  // verilator lint_off UNUSEDPARAM
-  localparam outputs_undefined = 1;
-  // verilator lint_on UNUSEDPARAM
-
   // status tracking
 
   logic failed = 0;
@@ -330,22 +326,26 @@ endmodule
 //------------------------------------------------------------------------
 // ECE2300_CHECK_EQ
 //------------------------------------------------------------------------
-// Compare two expressions which can be signals or constants. We use the
-// !== operator so that Xs must also match exactly.
+// Compare two expressions which can be signals or constants. If the
+// reference expression is 'z, then we don't care about the output and we
+// do not do a check. The actual check uses the !== operator so that Xs
+// must also match exactly
 
 `define ECE2300_CHECK_EQ( __dut, __ref )                                \
-  if ( __ref !== __dut ) begin                                          \
-    if ( t.n != 0 ) begin                                               \
-      $display( "" );                                                   \
-      $display( "ERROR: Value on output port %s is incorrect on cycle %0d", \
-                "__dut", t.cycles );                                    \
-      $display( " - actual value   : %b", __dut );                      \
-      $display( " - expected value : %b", __ref );                      \
+  if ( __ref !== 'z ) begin                                             \
+    if ( __ref !== __dut ) begin                                        \
+      if ( t.n != 0 ) begin                                             \
+        $display( "" );                                                 \
+        $display( "ERROR: Value on output port %s is incorrect on cycle %0d", \
+                  "__dut", t.cycles );                                  \
+        $display( " - actual value   : %b", __dut );                    \
+        $display( " - expected value : %b", __ref );                    \
+      end                                                               \
+      t.failed = 1;                                                     \
     end                                                                 \
-    t.failed = 1;                                                       \
-  end                                                                   \
-  else begin                                                            \
-    t.passed = 1;                                                       \
+    else begin                                                          \
+      t.passed = 1;                                                     \
+    end                                                                 \
   end                                                                   \
   if (1)
 
@@ -356,18 +356,20 @@ endmodule
 // !== operator so that Xs must also match exactly. Display using hex.
 
 `define ECE2300_CHECK_EQ_HEX( __dut, __ref )                            \
-  if ( __ref !== __dut ) begin                                          \
-    if ( t.n != 0 ) begin                                               \
-      $display( "" );                                                   \
-      $display( "ERROR: Value on output port %s is incorrect on cycle %0d", \
-                "__dut", t.cycles );                                    \
-      $display( " - actual value   : %h", __dut );                      \
-      $display( " - expected value : %h", __ref );                      \
+  if ( __ref !== 'z ) begin                                             \
+    if ( __ref !== __dut ) begin                                        \
+      if ( t.n != 0 ) begin                                             \
+        $display( "" );                                                 \
+        $display( "ERROR: Value on output port %s is incorrect on cycle %0d", \
+                  "__dut", t.cycles );                                  \
+        $display( " - actual value   : %h", __dut );                    \
+        $display( " - expected value : %h", __ref );                    \
+      end                                                               \
+      t.failed = 1;                                                     \
     end                                                                 \
-    t.failed = 1;                                                       \
-  end                                                                   \
-  else begin                                                            \
-    t.passed = 1;                                                       \
+    else begin                                                          \
+      t.passed = 1;                                                     \
+    end                                                                 \
   end                                                                   \
   if (1)
 
@@ -375,21 +377,23 @@ endmodule
 // ECE2300_CHECK_EQ_STR
 //------------------------------------------------------------------------
 // Compare two expressions which can be signals or constants. We use the
-// !== operator so that Xs must also match exactly. Display using string.
+// !== operator so that Xs must also match exactly. Display as string.
 
 `define ECE2300_CHECK_EQ_STR( __dut, __ref )                            \
-  if ( __ref !== __dut ) begin                                          \
-    if ( t.n != 0 ) begin                                               \
-      $display( "" );                                                   \
-      $display( "ERROR: Value on output port %s is incorrect on cycle %0d", \
-                "__dut", t.cycles );                                    \
-      $display( " - actual value   : %-s", __dut );                     \
-      $display( " - expected value : %-s", __ref );                     \
+  if ( __ref !== 'z ) begin                                             \
+    if ( __ref !== __dut ) begin                                        \
+      if ( t.n != 0 ) begin                                             \
+        $display( "" );                                                 \
+        $display( "ERROR: Value on output port %s is incorrect on cycle %0d", \
+                  "__dut", t.cycles );                                  \
+        $display( " - actual value   : %-s", __dut );                   \
+        $display( " - expected value : %-s", __ref );                   \
+      end                                                               \
+      t.failed = 1;                                                     \
     end                                                                 \
-    t.failed = 1;                                                       \
-  end                                                                   \
-  else begin                                                            \
-    t.passed = 1;                                                       \
+    else begin                                                          \
+      t.passed = 1;                                                     \
+    end                                                                 \
   end                                                                   \
   if (1)
 

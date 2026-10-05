@@ -16,6 +16,9 @@ What happens:
 
 A file that is not listed in rulesets.yaml is skipped which is how system
 includes and untracked files don't have Verible linting
+
+Author   : Kaan Akan
+Last Edit: Sep 27, 2026
 """
 
 import argparse
@@ -55,6 +58,28 @@ def lint_file(verible: str, path: Path, rules: list) -> bool:
     )
     return result.returncode == 0
 
+
+def warn_lint_suppressions(path: Path) -> bool:
+    """
+    Check if Verilator or Verible linting is being suppressed.
+    Return True if no suppressions were found.
+    """
+    found = False
+
+    for line_number, line in enumerate(
+        path.read_text(encoding="utf-8").splitlines(), start=1
+    ):
+
+        if ((line.strip() == "// verilator lint_off UNOPTFLAT") or 
+            (line.strip() == "// verilator lint_off UNUSEDPARAM")):
+            continue
+
+        if ("lint_off" in line) or ("verilog_lint:" in line):
+            print(f"{path}:{line_number}: error: possible lint suppression found",
+                file=sys.stderr)
+            found = True
+
+    return (not found)
 
 def main(args_list=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -121,6 +146,11 @@ def main(args_list=None) -> int:
 
         if args.verbose:
             print(f"linting {file_key} as '{ruleset_name}'")
+
+        # Check for lint_off suppressions
+        if not warn_lint_suppressions(path):
+            everything_clean = False
+            break
 
         # Stop after a failure, matches Verilator
         if not lint_file(verible, path, rules):

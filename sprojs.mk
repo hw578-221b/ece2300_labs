@@ -2,4 +2,4 @@
 # Subprojects
 #=========================================================================
 
-subprojects = ece2300 lab1 lab2
+subprojects = ece2300 lab1 lab2 lab3

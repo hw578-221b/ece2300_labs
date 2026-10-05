@@ -1,0 +1,126 @@
+//========================================================================
+// Mux8_1b_RTL-test
+//========================================================================
+
+`include "ece2300/ece2300-test.v"
+`include "lab3/Mux8_1b_RTL.v"
+
+module Top();
+
+  //----------------------------------------------------------------------
+  // Setup
+  //----------------------------------------------------------------------
+
+  TestUtils t();
+
+  //----------------------------------------------------------------------
+  // Instantiate design under test
+  //----------------------------------------------------------------------
+
+  logic       in0;
+  logic       in1;
+  logic       in2;
+  logic       in3;
+  logic       in4;
+  logic       in5;
+  logic       in6;
+  logic       in7;
+  logic [2:0] sel;
+  logic       out;
+
+  Mux8_1b_RTL dut
+  (
+    .in0 (in0),
+    .in1 (in1),
+    .in2 (in2),
+    .in3 (in3),
+    .in4 (in4),
+    .in5 (in5),
+    .in6 (in6),
+    .in7 (in7),
+    .sel (sel),
+    .out (out)
+  );
+
+  //----------------------------------------------------------------------
+  // check
+  //----------------------------------------------------------------------
+  // We wait 1 tau, set the inputs, wait 8 tau, check the outputs, wait 1
+  // tau. Each check will take a total of 10 tau.
+
+  task check
+  (
+    input logic       in0_,
+    input logic       in1_,
+    input logic       in2_,
+    input logic       in3_,
+    input logic       in4_,
+    input logic       in5_,
+    input logic       in6_,
+    input logic       in7_,
+    input logic [2:0] sel_,
+    input logic       out_
+  );
+    if ( !t.failed ) begin
+      t.num_checks += 1;
+
+      #1;
+
+      in0 = in0_;
+      in1 = in1_;
+      in2 = in2_;
+      in3 = in3_;
+      in4 = in4_;
+      in5 = in5_;
+      in6 = in6_;
+      in7 = in7_;
+      sel = sel_;
+
+      #8;
+
+      if ( t.n != 0 )
+        $display( "%3d: %b %b %b %b %b %b %b %b %b > %b", t.cycles,
+                  in0, in1, in2, in3, in4, in5, in6, in7, sel, out );
+
+      `ECE2300_CHECK_EQ( out, out_ );
+
+      #1;
+
+    end
+  endtask
+
+  //----------------------------------------------------------------------
+  // test_case_1_basic
+  //----------------------------------------------------------------------
+
+  task test_case_1_basic();
+    t.test_case_begin( "test_case_1_basic" );
+
+    //     in0 in1 in2 in3 in4 in5 in6 in7 sel out
+    check( 0,  0,  0,  0,  0,  0,  0,  0,  0,  0 );
+    check( 0,  0,  0,  0,  0,  0,  0,  0,  1,  0 );
+
+    t.test_case_end();
+  endtask
+
+  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
+  // Add directed, random, xprop test cases
+  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+  //----------------------------------------------------------------------
+  // main
+  //----------------------------------------------------------------------
+
+  initial begin
+    t.test_bench_begin();
+
+    if ((t.n <= 0) || (t.n == 1)) test_case_1_basic();
+
+    //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''
+    // Add calls to new test cases here
+    //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+    t.test_bench_end();
+  end
+
+endmodule
