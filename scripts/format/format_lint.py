@@ -69,6 +69,7 @@ VERIBLE_LINT_ARGS = [
     "+signal-name-style",
     "+truncated-numeric-literal",
     "-macro-name-style",
+    "-undersized-binary-literal",
     "-explicit-begin",                      # deferred
     "-numeric-format-string-style",         # deferred
     "-one-module-per-file",                 # deferred
