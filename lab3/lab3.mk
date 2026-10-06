@@ -31,6 +31,10 @@ lab3c_srcs = \
   MusicPlayerDpath_RTL.v \
   ClockDiv_RTL.v \
 
+lab3_srcs = \
+  $(lab3a_srcs) \
+  $(lab3c_srcs) \
+
 lab3a_tests = \
   DLatch_GL-test.v \
   DFF_GL-test.v \

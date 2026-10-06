@@ -52,6 +52,18 @@ rulesets:
     - forbid-module-instantiation
 
   RTL_Combinational:
+    - forbid-always-comb
+    - forbid-always-ff
+    - forbid-generic-always
+    - forbid-special-blocks
+    - forbid-gate-primitives
+    - forbid-if-statements
+    - forbid-logic-initialization
+    - forbid-nested-ternary
+    - forbid-one-bit-literal-ternary
+    - forbid-module-instantiation-except-registers
+
+  RTL_Always_Comb_Case:
     - case-missing-default
     - default-case-x-only
     - default-case-signal-coverage
@@ -63,9 +75,8 @@ rulesets:
     - forbid-gate-primitives
     - forbid-if-statements
     - forbid-logic-initialization
-    - forbid-nested-ternary
-    - forbid-one-bit-literal-ternary
-    - forbid-module-instantiation-except-registers
+    - forbid-ternary
+    - forbid-module-instantiation
 
   RTL_Control:
     - case-missing-default
@@ -139,10 +150,11 @@ files:
   lab3/DFFRE_RTL.v:                    RTL_Sequential
   lab3/Register_16b_RTL.v:             RTL_Sequential
   lab3/EqComparator_16b_RTL.v:         RTL_No_Always
-  lab3/Mux2_3b_RTL.v:                  RTL_Combinational
-  lab3/Mux8_1b_RTL.v:                  RTL_Combinational
+  lab3/Mux2_16b_RTL.v:                 RTL_No_Always
+  lab3/Mux8_1b_RTL.v:                  RTL_Always_Comb_Case
 
-  lab3/Counter_16b_RTL.v:              RTL_Combinational
+  lab3/Counter_16b_flat_RTL.v:         RTL_Combinational
+  lab3/Counter_16b_struct_RTL.v:       RTL_Struct_With_Gates
   lab3/NotePlayerCtrl_RTL.v:           RTL_Control
   lab3/NotePlayer_RTL.v:               RTL_Struct
   lab3/MultiNotePlayer_RTL.v:          RTL_Struct_With_Gates

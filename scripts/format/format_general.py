@@ -33,6 +33,9 @@ VERIBLE_FORMAT_ARGS = [
   # Verible defaults this to true, which exits 0 even on a parse error.
   # Turn it off so our return code actually reports failures.
   "--failsafe_success=false",
+  # Verible defaults to "auto", which keeps CRLF endings from files edited on
+  # Windows. Always write Unix (LF) line endings instead.
+  "--line_terminator=LF",
   "--column_limit=74",
   "--indentation_spaces=2",
   "--assignment_statement_alignment=align",
@@ -47,10 +50,10 @@ VERIBLE_FORMAT_ARGS = [
 
 
 def run(path):
+  # read_text turns CRLF/CR into LF, so always write back: Verible copies
+  # `define lines verbatim and would keep their CRs.
   text = path.read_text(encoding="utf-8")
-  fixed_text = collapse_extra_blank_lines(text)
-  if fixed_text != text:
-    path.write_text(fixed_text, encoding="utf-8")
+  path.write_text(collapse_extra_blank_lines(text), encoding="utf-8")
 
   try:
     result = subprocess.run(
