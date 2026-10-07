@@ -15,17 +15,14 @@ module DFFR_RTL
   (* keep=1 *) output logic q
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement D flip-flop with reset using RTL
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // You _must_ use a single always_ff block for you RTL modeling. You
-  // cannot use any explicit gate-level modeling.
-
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( clk );
-  `ECE2300_UNUSED( rst );
-  `ECE2300_UNUSED( d );
-  `ECE2300_FLOATING( q );
+  always_ff @( posedge clk ) begin
+    if ( rst )
+      q <= 1'b0;
+    else if ( !rst )
+      q <= d;
+    else
+      q <= 'x;
+  end
 
 endmodule
 

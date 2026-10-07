@@ -16,15 +16,20 @@ module DFFR_GL
   (* keep=1 *) output wire q
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement D flip-flop w/ reset using DFF_GL + gate-level modeling
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  wire in;
+  
+  wire not_rst;
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( clk );
-  `ECE2300_UNUSED( rst );
-  `ECE2300_UNUSED( d );
-  `ECE2300_FLOATING( q );
+  not(not_rst, rst);
+
+  and(in, not_rst, d);
+
+  DFF_GL ff0
+  (
+    .clk(clk),
+    .d(in),
+    .q(q)
+  );
 
 endmodule
 

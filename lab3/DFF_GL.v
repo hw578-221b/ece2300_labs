@@ -15,14 +15,25 @@ module DFF_GL
   (* keep=1 *) output wire q
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement single-bit D flip-flop using two DLatch_GL and NOT gate
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  wire interm;
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( clk );
-  `ECE2300_UNUSED( d );
-  `ECE2300_FLOATING( q );
+  wire not_clk;
+
+  not(not_clk, clk);
+
+  DLatch_GL latch0
+  (
+    .clk(not_clk),
+    .d(d),
+    .q(interm)
+  );
+
+  DLatch_GL latch1
+  (
+    .clk(clk),
+    .d(interm),
+    .q(q)
+  );
 
 endmodule
 

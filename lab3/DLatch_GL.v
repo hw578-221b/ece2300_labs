@@ -16,14 +16,15 @@ module DLatch_GL
   (* keep=1 *) output wire q
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement D Latch using explicit gate-level modeling
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  wire not_d, s, r, w;
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( clk );
-  `ECE2300_UNUSED( d );
-  `ECE2300_FLOATING( q );
+  not(not_d, d);
+
+  and(s, d, clk);
+  and(r, not_d, clk);
+
+  nor(w, q, s);
+  nor(q, w, r);
 
 endmodule
 

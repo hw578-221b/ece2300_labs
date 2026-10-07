@@ -14,16 +14,9 @@ module DFF_RTL
   (* keep=1 *) output logic q
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement single-bit D flip-flop using RTL
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // You _must_ use a single always_ff block for you RTL modeling. You
-  // cannot use any explicit gate-level modeling.
-
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( clk );
-  `ECE2300_UNUSED( d );
-  `ECE2300_FLOATING( q );
+  always_ff @(posedge clk) begin
+    q <= d;
+  end
 
 endmodule
 
