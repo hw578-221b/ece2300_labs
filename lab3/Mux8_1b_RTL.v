@@ -22,7 +22,7 @@ module Mux8_1b_RTL
 );
 
   always_comb begin
-    case(sel)
+    case (sel)
       3'd0: out = in0;
       3'd1: out = in1;
       3'd2: out = in2;
@@ -37,5 +37,5 @@ module Mux8_1b_RTL
 
 endmodule
 
-`endif /* MUX8_1B_RTL */
+`endif  /* MUX8_1B_RTL */
 

@@ -17,20 +17,20 @@ module DFFR_GL
 );
 
   wire in;
-  
+
   wire not_rst;
 
-  not(not_rst, rst);
+  not (not_rst, rst);
 
-  and(in, not_rst, d);
+  and (in, not_rst, d);
 
   DFF_GL ff0
   (
-    .clk(clk),
-    .d(in),
-    .q(q)
+    .clk (clk),
+    .d   (in),
+    .q   (q)
   );
 
 endmodule
 
-`endif /* DFFR_GL_V */
+`endif  /* DFFR_GL_V */

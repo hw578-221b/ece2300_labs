@@ -19,22 +19,22 @@ module DFF_GL
 
   wire not_clk;
 
-  not(not_clk, clk);
+  not (not_clk, clk);
 
   DLatch_GL latch0
   (
-    .clk(not_clk),
-    .d(d),
-    .q(interm)
+    .clk (not_clk),
+    .d   (d),
+    .q   (interm)
   );
 
   DLatch_GL latch1
   (
-    .clk(clk),
-    .d(interm),
-    .q(q)
+    .clk (clk),
+    .d   (interm),
+    .q   (q)
   );
 
 endmodule
 
-`endif /* DFF_GL_V */
+`endif  /* DFF_GL_V */

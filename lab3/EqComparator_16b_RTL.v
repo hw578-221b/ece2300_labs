@@ -18,5 +18,5 @@ module EqComparator_16b_RTL
 
 endmodule
 
-`endif /* EQCOMPARATOR_16B_RTL_V */
+`endif  /* EQCOMPARATOR_16B_RTL_V */
 

@@ -25,22 +25,22 @@ module DFFRE_GL
 
   Mux2_1b_GL mux
   (
-    .in0(q),
-    .in1(d),
-    .sel(en),
-    .out(mux_out)
+    .in0 (q),
+    .in1 (d),
+    .sel (en),
+    .out (mux_out)
   );
 
   DFFR_GL ffr
   (
-    .clk(clk),
-    .rst(rst),
-    .d(mux_out),
-    .q(q)
+    .clk (clk),
+    .rst (rst),
+    .d   (mux_out),
+    .q   (q)
   );
 
 endmodule
 
 // verilator lint_on UNOPTFLAT
 
-`endif /* DFFRE_GL_V */
+`endif  /* DFFRE_GL_V */

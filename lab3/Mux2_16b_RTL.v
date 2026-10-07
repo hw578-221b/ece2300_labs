@@ -15,8 +15,8 @@ module Mux2_16b_RTL
   (* keep=1 *) output logic [15:0] out
 );
 
-  assign out = sel? in1 : in0;
+  assign out = sel ? in1 : in0;
 
 endmodule
 
-`endif /* MUX2_16B_RTL */
+`endif  /* MUX2_16B_RTL */

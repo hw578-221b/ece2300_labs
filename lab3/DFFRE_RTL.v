@@ -17,17 +17,13 @@ module DFFRE_RTL
 );
 
   always_ff @(posedge clk) begin
-    if(rst)
-      q <= 1'b0;
-    else if(en)
-      q <= d;
-    else if(!en)
-      q <= q;
-    else
-      q <= 1'bx;
+    if (rst) q <= 1'b0;
+    else if (en) q <= d;
+    else if (!en) q <= q;
+    else q <= 1'bx;
   end
 
 endmodule
 
-`endif /* DFFRE_RTL_V */
+`endif  /* DFFRE_RTL_V */
 

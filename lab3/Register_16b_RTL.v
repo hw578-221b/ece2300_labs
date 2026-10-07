@@ -17,17 +17,13 @@ module Register_16b_RTL
 );
 
   always_ff @(posedge clk) begin
-    if(rst)
-      q <= 0;
-    else if(en)
-      q <= d;
-    else if(!en)
-      q <= q;
-    else
-     q <= 16'bx;
+    if (rst) q <= 0;
+    else if (en) q <= d;
+    else if (!en) q <= q;
+    else q <= 16'bx;
   end
 
 endmodule
 
-`endif /* REGISTER_16B_RTL_V */
+`endif  /* REGISTER_16B_RTL_V */
 

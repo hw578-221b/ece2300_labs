@@ -20,4 +20,4 @@ module DFF_RTL
 
 endmodule
 
-`endif /* DFF_RTL_V */
+`endif  /* DFF_RTL_V */

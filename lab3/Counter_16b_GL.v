@@ -58,16 +58,16 @@ module Counter_16b_GL
   // instantiate RTL modules. You can also use primitive gates.
 
   // remove these lines before starting your implementation
-  `ECE2300_UNUSED( clk );
-  `ECE2300_UNUSED( rst );
-  `ECE2300_UNUSED( en );
-  `ECE2300_UNUSED( load );
-  `ECE2300_UNUSED( start );
-  `ECE2300_UNUSED( incr );
-  `ECE2300_UNUSED( finish );
-  `ECE2300_FLOATING( count );
-  `ECE2300_FLOATING( done );
+  `ECE2300_UNUSED(clk);
+  `ECE2300_UNUSED(rst);
+  `ECE2300_UNUSED(en);
+  `ECE2300_UNUSED(load);
+  `ECE2300_UNUSED(start);
+  `ECE2300_UNUSED(incr);
+  `ECE2300_UNUSED(finish);
+  `ECE2300_FLOATING(count);
+  `ECE2300_FLOATING(done);
 
 endmodule
 
-`endif /* COUNTER_16B_GL_V */
+`endif  /* COUNTER_16B_GL_V */

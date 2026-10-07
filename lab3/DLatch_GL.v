@@ -18,16 +18,16 @@ module DLatch_GL
 
   wire not_d, s, r, w;
 
-  not(not_d, d);
+  not (not_d, d);
 
-  and(s, d, clk);
-  and(r, not_d, clk);
+  and (s, d, clk);
+  and (r, not_d, clk);
 
-  nor(w, q, s);
-  nor(q, w, r);
+  nor (w, q, s);
+  nor (q, w, r);
 
 endmodule
 
 // verilator lint_on UNOPTFLAT
 
-`endif /* DLATCH_GL_V */
+`endif  /* DLATCH_GL_V */

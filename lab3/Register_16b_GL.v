@@ -19,149 +19,149 @@ module Register_16b_GL
 
   DFFRE_GL ff0
   (
-    .clk(clk),
-    .rst(rst),
-    .en(en),
-    .d(d[0]),
-    .q(q[0])
+    .clk (clk),
+    .rst (rst),
+    .en  (en),
+    .d   (d[0]),
+    .q   (q[0])
   );
 
   DFFRE_GL ff1
   (
-    .clk(clk),
-    .rst(rst),
-    .en(en),
-    .d(d[1]),
-    .q(q[1])
+    .clk (clk),
+    .rst (rst),
+    .en  (en),
+    .d   (d[1]),
+    .q   (q[1])
   );
 
   DFFRE_GL ff2
   (
-    .clk(clk),
-    .rst(rst),
-    .en(en),
-    .d(d[2]),
-    .q(q[2])
+    .clk (clk),
+    .rst (rst),
+    .en  (en),
+    .d   (d[2]),
+    .q   (q[2])
   );
 
   DFFRE_GL ff3
   (
-    .clk(clk),
-    .rst(rst),
-    .en(en),
-    .d(d[3]),
-    .q(q[3])
+    .clk (clk),
+    .rst (rst),
+    .en  (en),
+    .d   (d[3]),
+    .q   (q[3])
   );
 
   DFFRE_GL ff4
   (
-    .clk(clk),
-    .rst(rst),
-    .en(en),
-    .d(d[4]),
-    .q(q[4])
+    .clk (clk),
+    .rst (rst),
+    .en  (en),
+    .d   (d[4]),
+    .q   (q[4])
   );
 
   DFFRE_GL ff5
   (
-    .clk(clk),
-    .rst(rst),
-    .en(en),
-    .d(d[5]),
-    .q(q[5])
+    .clk (clk),
+    .rst (rst),
+    .en  (en),
+    .d   (d[5]),
+    .q   (q[5])
   );
 
   DFFRE_GL ff6
   (
-    .clk(clk),
-    .rst(rst),
-    .en(en),
-    .d(d[6]),
-    .q(q[6])
+    .clk (clk),
+    .rst (rst),
+    .en  (en),
+    .d   (d[6]),
+    .q   (q[6])
   );
 
   DFFRE_GL ff7
   (
-    .clk(clk),
-    .rst(rst),
-    .en(en),
-    .d(d[7]),
-    .q(q[7])
+    .clk (clk),
+    .rst (rst),
+    .en  (en),
+    .d   (d[7]),
+    .q   (q[7])
   );
 
   DFFRE_GL ff8
   (
-    .clk(clk),
-    .rst(rst),
-    .en(en),
-    .d(d[8]),
-    .q(q[8])
+    .clk (clk),
+    .rst (rst),
+    .en  (en),
+    .d   (d[8]),
+    .q   (q[8])
   );
 
   DFFRE_GL ff9
   (
-    .clk(clk),
-    .rst(rst),
-    .en(en),
-    .d(d[9]),
-    .q(q[9])
+    .clk (clk),
+    .rst (rst),
+    .en  (en),
+    .d   (d[9]),
+    .q   (q[9])
   );
 
   DFFRE_GL ff10
   (
-    .clk(clk),
-    .rst(rst),
-    .en(en),
-    .d(d[10]),
-    .q(q[10])
+    .clk (clk),
+    .rst (rst),
+    .en  (en),
+    .d   (d[10]),
+    .q   (q[10])
   );
 
   DFFRE_GL ff11
   (
-    .clk(clk),
-    .rst(rst),
-    .en(en),
-    .d(d[11]),
-    .q(q[11])
+    .clk (clk),
+    .rst (rst),
+    .en  (en),
+    .d   (d[11]),
+    .q   (q[11])
   );
 
   DFFRE_GL ff12
   (
-    .clk(clk),
-    .rst(rst),
-    .en(en),
-    .d(d[12]),
-    .q(q[12])
+    .clk (clk),
+    .rst (rst),
+    .en  (en),
+    .d   (d[12]),
+    .q   (q[12])
   );
 
   DFFRE_GL ff13
   (
-    .clk(clk),
-    .rst(rst),
-    .en(en),
-    .d(d[13]),
-    .q(q[13])
+    .clk (clk),
+    .rst (rst),
+    .en  (en),
+    .d   (d[13]),
+    .q   (q[13])
   );
 
   DFFRE_GL ff14
   (
-    .clk(clk),
-    .rst(rst),
-    .en(en),
-    .d(d[14]),
-    .q(q[14])
+    .clk (clk),
+    .rst (rst),
+    .en  (en),
+    .d   (d[14]),
+    .q   (q[14])
   );
 
   DFFRE_GL ff15
   (
-    .clk(clk),
-    .rst(rst),
-    .en(en),
-    .d(d[15]),
-    .q(q[15])
+    .clk (clk),
+    .rst (rst),
+    .en  (en),
+    .d   (d[15]),
+    .q   (q[15])
   );
 
 endmodule
 
-`endif /* REGISTER_16B_GL_V */
+`endif  /* REGISTER_16B_GL_V */
 

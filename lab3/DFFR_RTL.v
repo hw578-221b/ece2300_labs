@@ -15,16 +15,13 @@ module DFFR_RTL
   (* keep=1 *) output logic q
 );
 
-  always_ff @( posedge clk ) begin
-    if ( rst )
-      q <= 1'b0;
-    else if ( !rst )
-      q <= d;
-    else
-      q <= 'x;
+  always_ff @(posedge clk) begin
+    if (rst) q <= 1'b0;
+    else if (!rst) q <= d;
+    else q <= 'x;
   end
 
 endmodule
 
-`endif /* DFFR_RTL_V */
+`endif  /* DFFR_RTL_V */
 
