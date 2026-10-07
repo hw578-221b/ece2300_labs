@@ -20,16 +20,24 @@ module DFFRE_GL
   (* keep=1 *) output wire q
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement D flip-flop w/ reset and enable using DFFR_GL + Mux2_1b_GL
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  // enable logic (mux)
+  wire mux_out;
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( clk );
-  `ECE2300_UNUSED( rst );
-  `ECE2300_UNUSED( en );
-  `ECE2300_UNUSED( d );
-  `ECE2300_FLOATING( q );
+  Mux2_1b_GL mux
+  (
+    .in0(q),
+    .in1(d),
+    .sel(en),
+    .out(mux_out)
+  );
+
+  DFFR_GL ffr
+  (
+    .clk(clk),
+    .rst(rst),
+    .d(mux_out),
+    .q(q)
+  );
 
 endmodule
 
