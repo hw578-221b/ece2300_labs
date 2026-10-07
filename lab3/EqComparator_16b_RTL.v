@@ -14,14 +14,7 @@ module EqComparator_16b_RTL
   (* keep=1 *) output logic        eq
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement 16-bit equality comparator using RTL modeling
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( in0 );
-  `ECE2300_UNUSED( in1 );
-  `ECE2300_FLOATING( eq );
+  assign eq = (in0 == in1);
 
 endmodule
 
