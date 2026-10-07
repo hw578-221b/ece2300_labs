@@ -52,9 +52,9 @@ task test_case_1_basic();
   t.test_case_end();
 endtask
 
-//''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-// Add directed, random, xprop test cases
-//''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+//----------------------------------------------------------------------
+// test_case_2_directed
+//----------------------------------------------------------------------
 
 task test_case_2_directed();
   t.test_case_begin( "test_case_2_directed" );
@@ -66,6 +66,10 @@ task test_case_2_directed();
 
   t.test_case_end();
 endtask
+
+//----------------------------------------------------------------------
+// test_case_3_random
+//----------------------------------------------------------------------
 
 task test_case_3_random();
   integer i;
@@ -88,6 +92,10 @@ task test_case_3_random();
 
   t.test_case_end();
 endtask
+
+//----------------------------------------------------------------------
+// test_case_4_xprop
+//----------------------------------------------------------------------
 
 task test_case_4_xprop();
   t.test_case_begin( "test_case_4_xprop" );
