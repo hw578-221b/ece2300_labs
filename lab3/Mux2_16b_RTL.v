@@ -15,17 +15,7 @@ module Mux2_16b_RTL
   (* keep=1 *) output logic [15:0] out
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement 16-bit 2-to-1 mux using RTL modeling
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // You must use an assign statement with a ternary. Do not use a case
-  // statement. You cannot use any explicit gate-level modeling.
-
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( in0 );
-  `ECE2300_UNUSED( in1 );
-  `ECE2300_UNUSED( sel );
-  `ECE2300_FLOATING( out );
+  assign out = sel? in1 : in0;
 
 endmodule
 

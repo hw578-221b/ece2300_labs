@@ -78,9 +78,53 @@ module Top();
     t.test_case_end();
   endtask
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Add directed, random, xprop test cases
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  //----------------------------------------------------------------------
+  // test_case_2_directed
+  //----------------------------------------------------------------------
+
+  task test_case_2_directed();
+    t.test_case_begin( "test_case_2_directed" );
+    
+    check( 16'hffff, 16'h0, 1'b0, 16'hffff );
+    check( 16'hffff, 16'h0, 1'b1, 16'h0 );
+    check( 16'h0, 16'hffff, 1'b0, 16'h0 );
+    check( 16'h0, 16'hffff, 1'b1, 16'hffff );
+    check( 16'h1234, 16'h5678, 1'b0, 16'h1234 );
+    check( 16'h1234, 16'h5678, 1'b1, 16'h5678 );
+
+    t.test_case_end();
+  endtask
+
+  //----------------------------------------------------------------------
+  // test_case_3_random
+  //----------------------------------------------------------------------
+
+  task test_case_3_random();
+    integer i;
+    logic [15:0] in [1:0];
+    logic sel;
+
+    t.test_case_begin( "test_case_3_random" );
+      for(i=0; i<60; i=i+1) begin
+        in[0] = 16'($urandom(t.seed));
+        in[1] = 16'($urandom(t.seed));
+        sel = 1'($urandom(t.seed));
+        check(in[0], in[1], sel, in[sel]);
+      end
+    t.test_case_end();
+  endtask
+
+  //----------------------------------------------------------------------
+  // test_case_4_xprop
+  //----------------------------------------------------------------------
+
+  task test_case_4_xprop();
+    t.test_case_begin( "test_case_4_xprop" );
+
+    check( 16'bx, 16'bx, 1'bx, 16'bx );
+
+    t.test_case_end();
+  endtask
 
   //----------------------------------------------------------------------
   // main
@@ -90,10 +134,9 @@ module Top();
     t.test_bench_begin();
 
     if ((t.n <= 0) || (t.n == 1)) test_case_1_basic();
-
-    //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''
-    // Add calls to new test cases here
-    //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+    if ((t.n <= 0) || (t.n == 2)) test_case_2_directed();
+    if ((t.n <= 0) || (t.n == 3)) test_case_3_random();
+    if ((t.n <= 0) || (t.n == 4)) test_case_4_xprop();
 
     t.test_bench_end();
   end
