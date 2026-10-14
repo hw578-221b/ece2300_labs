@@ -249,15 +249,69 @@ task test_case_9_directed_ld_0();
 endtask
 
 //----------------------------------------------------------------------
-// test_case_10_random
+// test_case_10_directed_pause
 //----------------------------------------------------------------------
 
-task test_case_10_random();
+task test_case_10_directed_pause();
+  t.test_case_begin( "test_case_10_directed_pause" );
+
+  //    rst en ld start   incr    finish  count   done
+  check( 0, 1, 1, 16'd02, 16'd01, 16'd04, 16'd00, 1 );
+  check( 0, 1, 0, 16'd02, 16'd01, 16'd04, 16'd02, 0 ); 
+  check( 0, 0, 0, 16'd02, 16'd01, 16'd04, 16'd03, 0 ); 
+  check( 0, 0, 0, 16'd02, 16'd01, 16'd04, 16'd03, 0 ); 
+  check( 0, 1, 0, 16'd02, 16'd01, 16'd04, 16'd03, 0 ); 
+  check( 0, 1, 0, 16'd02, 16'd01, 16'd04, 16'd04, 1 ); 
+  
+  t.test_case_end();
+endtask
+
+//----------------------------------------------------------------------
+// test_case_11_directed_reload
+//----------------------------------------------------------------------
+
+task test_case_11_directed_reload();
+  t.test_case_begin( "test_case_11_directed_reload" );
+
+  //    rst en ld start   incr    finish  count   done
+  check( 0, 1, 1, 16'd02, 16'd02, 16'd10, 16'd00, 1 );
+  check( 0, 1, 0, 16'd02, 16'd02, 16'd10, 16'd02, 0 );
+  check( 0, 1, 0, 16'd02, 16'd02, 16'd10, 16'd04, 0 );
+  check( 0, 1, 1, 16'd20, 16'd02, 16'd30, 16'd06, 0 );
+  check( 0, 1, 0, 16'd20, 16'd02, 16'd30, 16'd20, 0 );
+  check( 0, 1, 0, 16'd20, 16'd02, 16'd30, 16'd22, 0 );
+  
+  t.test_case_end();
+endtask
+
+//----------------------------------------------------------------------
+// test_case_12_directed_reset
+//----------------------------------------------------------------------
+
+task test_case_12_directed_reset();
+  t.test_case_begin( "test_case_12_directed_reset" );
+
+  //    rst en ld start   incr    finish  count   done
+  check( 0, 1, 1, 16'd02, 16'd02, 16'd10, 16'd00, 1 );
+  check( 0, 1, 0, 16'd02, 16'd02, 16'd10, 16'd02, 0 );
+  check( 0, 1, 0, 16'd02, 16'd02, 16'd10, 16'd04, 0 );
+  check( 0, 1, 1, 16'd20, 16'd02, 16'd30, 16'd06, 0 );
+  check( 0, 1, 0, 16'd20, 16'd02, 16'd30, 16'd20, 0 );
+  check( 0, 1, 0, 16'd20, 16'd02, 16'd30, 16'd22, 0 );
+  
+  t.test_case_end();
+endtask
+
+//----------------------------------------------------------------------
+// test_case_13_random
+//----------------------------------------------------------------------
+
+task test_case_13_random();
   logic [15:0] random_start, random_incr, random_finish, random_n, previous_finish;
 
   previous_finish = 16'b0;
 
-  t.test_case_begin( "test_case_10_random" );
+  t.test_case_begin( "test_case_13_random" );
 
   for( int i = 0; i < 50; i = i + 1 ) begin
     random_start = 16'($urandom(t.seed) % 1000);
@@ -266,7 +320,7 @@ task test_case_10_random();
     random_finish = random_start + random_incr * random_n;
 
     //    rst en ld start         incr         finish         count             done
-    check( 0, 1, 1, random_start, random_incr, random_finish, previous_finish,  1'b1 );
+    check( 0, 1, 1, random_start, random_incr, random_finish, previous_finish,  1'd1 );
 
     for( int j = 0; j <= random_n; j = j + 1 ) begin
       
@@ -287,15 +341,15 @@ task test_case_10_random();
 endtask
 
 //----------------------------------------------------------------------
-// test_case_11_xprop
+// test_case_14_xprop
 //----------------------------------------------------------------------
 
-task test_case_11_xprop();
-  t.test_case_begin( "test_case_11_xprop" );
+task test_case_14_xprop();
+  t.test_case_begin( "test_case_14_xprop" );
 
   //     rst   en    ld    start       incr        finish      count       done
-  check( 0,    1'bx, 1'bx, 16'bx,      16'bx,      16'bx,      16'b0,      1'b1 );
-  check( 0,    1'bx, 1'bx, 16'bx,      16'bx,      16'bx,      16'bx,      1'bx );
+  check( 0,    1'dx, 1'dx, 16'dx,      16'dx,      16'dx,      16'd0,      1'd1 );
+  check( 0,    1'dx, 1'dx, 16'dx,      16'dx,      16'dx,      16'dx,      1'dx );
 
   t.test_case_end();
 endtask
@@ -312,8 +366,11 @@ initial begin
   if ((t.n <= 0) || (t.n == 7)) test_case_7_directed_ld_1();
   if ((t.n <= 0) || (t.n == 8)) test_case_8_directed_start_equals_finish();
   if ((t.n <= 0) || (t.n == 9)) test_case_9_directed_ld_0();
-  if ((t.n <= 0) || (t.n == 10)) test_case_10_random();
-  if ((t.n <= 0) || (t.n == 11)) test_case_11_xprop();
+  if ((t.n <= 0) || (t.n == 10)) test_case_10_directed_pause();
+  if ((t.n <= 0) || (t.n == 11)) test_case_11_directed_reload();
+  if ((t.n <= 0) || (t.n == 12)) test_case_12_directed_reset();
+  if ((t.n <= 0) || (t.n == 13)) test_case_13_random();
+  if ((t.n <= 0) || (t.n == 14)) test_case_14_xprop();
 
   t.test_bench_end();
 end
