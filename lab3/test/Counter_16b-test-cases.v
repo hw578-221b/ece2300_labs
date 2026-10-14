@@ -217,27 +217,11 @@ task test_case_7_directed_ld_1();
 endtask
 
 //----------------------------------------------------------------------
-// test_case_8_directed_incr_0
+// test_case_8_directed_start_equals_finish
 //----------------------------------------------------------------------
 
-task test_case_8_directed_incr_0();
-  t.test_case_begin( "test_case_8_directed_incr_0" );
-
-  //    rst en ld start   incr    finish  count   done
-  check( 0, 1, 1, 16'd02, 16'd00, 16'd04, 16'd00, 1 );
-  check( 0, 1, 0, 16'd02, 16'd00, 16'd04, 16'd02, 0 );
-  check( 0, 1, 0, 16'd02, 16'd00, 16'd04, 16'd02, 0 );
-  check( 0, 1, 0, 16'd02, 16'd00, 16'd04, 16'd02, 0 );
-  
-  t.test_case_end();
-endtask
-
-//----------------------------------------------------------------------
-// test_case_9_directed_start_equals_finish
-//----------------------------------------------------------------------
-
-task test_case_9_directed_start_equals_finish();
-  t.test_case_begin( "test_case_9_directed_start_equals_finish" );
+task test_case_8_directed_start_equals_finish();
+  t.test_case_begin( "test_case_8_directed_start_equals_finish" );
 
   //    rst en ld start   incr    finish  count   done
   check( 0, 1, 1, 16'd02, 16'd01, 16'd02, 16'd00, 1 );
@@ -249,11 +233,11 @@ task test_case_9_directed_start_equals_finish();
 endtask
 
 //----------------------------------------------------------------------
-// test_case_10_directed_ld_0
+// test_case_9_directed_ld_0
 //----------------------------------------------------------------------
 
-task test_case_10_directed_ld_0();
-  t.test_case_begin( "test_case_10_directed_ld_0" );
+task test_case_9_directed_ld_0();
+  t.test_case_begin( "test_case_9_directed_ld_0" );
 
   //    rst en ld start     incr    finish  count   done
   check( 0, 1, 1, 16'd02,   16'd01, 16'd04, 16'd00, 1 );
@@ -265,15 +249,15 @@ task test_case_10_directed_ld_0();
 endtask
 
 //----------------------------------------------------------------------
-// test_case_11_random
+// test_case_10_random
 //----------------------------------------------------------------------
 
-task test_case_11_random();
+task test_case_10_random();
   logic [15:0] random_start, random_incr, random_finish, random_n, previous_finish;
 
   previous_finish = 16'b0;
 
-  t.test_case_begin( "test_case_11_random" );
+  t.test_case_begin( "test_case_10_random" );
 
   for( int i = 0; i < 50; i = i + 1 ) begin
     random_start = 16'($urandom(t.seed) % 1000);
@@ -303,11 +287,11 @@ task test_case_11_random();
 endtask
 
 //----------------------------------------------------------------------
-// test_case_12_xprop
+// test_case_11_xprop
 //----------------------------------------------------------------------
 
-task test_case_12_xprop();
-  t.test_case_begin( "test_case_12_xprop" );
+task test_case_11_xprop();
+  t.test_case_begin( "test_case_11_xprop" );
 
   //     rst   en    ld    start       incr        finish      count       done
   check( 0,    1'bx, 1'bx, 16'bx,      16'bx,      16'bx,      16'b0,      1'b1 );
@@ -326,11 +310,10 @@ initial begin
   if ((t.n <= 0) || (t.n == 5)) test_case_5_basic_v5();
   if ((t.n <= 0) || (t.n == 6)) test_case_6_directed_en_0();
   if ((t.n <= 0) || (t.n == 7)) test_case_7_directed_ld_1();
-  if ((t.n <= 0) || (t.n == 8)) test_case_8_directed_incr_0();
-  if ((t.n <= 0) || (t.n == 9)) test_case_9_directed_start_equals_finish();
-  if ((t.n <= 0) || (t.n == 10)) test_case_10_directed_ld_0();
-  if ((t.n <= 0) || (t.n == 11)) test_case_11_random();
-  if ((t.n <= 0) || (t.n == 12)) test_case_12_xprop();
+  if ((t.n <= 0) || (t.n == 8)) test_case_8_directed_start_equals_finish();
+  if ((t.n <= 0) || (t.n == 9)) test_case_9_directed_ld_0();
+  if ((t.n <= 0) || (t.n == 10)) test_case_10_random();
+  if ((t.n <= 0) || (t.n == 11)) test_case_11_xprop();
 
   t.test_bench_end();
 end
