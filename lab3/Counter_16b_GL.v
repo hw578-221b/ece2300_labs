@@ -33,10 +33,10 @@
 `define COUNTER_16B_GL_V
 
 `include "ece2300/ece2300-misc.v"
-
-//''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''''
-// Include any GL modules you need to implement your counter
-//''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+`include "lab2/AdderRippleCarry_16b_GL.v"
+`include "lab2/Mux2_16b_GL.v"
+`include "lab3/EqComparator_16b_GL.v"
+`include "lab3/Register_16b_GL.v"
 
 module Counter_16b_GL
 (
@@ -51,22 +51,91 @@ module Counter_16b_GL
   (* keep=1 *) output wire        done
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement the counter using explicit gate-level modeling
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // You can instantate any GL module you want, but you cannot
-  // instantiate RTL modules. You can also use primitive gates.
+  wire [15:0] d_fin, q_fin;  // finish register wires
+  wire done_eq;  // comparator wire
+  wire [15:0] d_cnt, q_cnt;  // count register wires
+  wire [15:0] sum;  // adder wire
+  wire [15:0] en_to_done, done_to_start;  // more intermediary wires
+  wire unused;  // for unused cout from adder
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED(clk);
-  `ECE2300_UNUSED(rst);
-  `ECE2300_UNUSED(en);
-  `ECE2300_UNUSED(load);
-  `ECE2300_UNUSED(start);
-  `ECE2300_UNUSED(incr);
-  `ECE2300_UNUSED(finish);
-  `ECE2300_FLOATING(count);
-  `ECE2300_FLOATING(done);
+  // muxes
+
+  Mux2_16b_GL en_mux
+  (
+    .in0 (q_cnt),
+    .in1 (sum),
+    .sel (en),
+    .out (en_to_done)
+  );
+
+  Mux2_16b_GL done_mux
+  (
+    .in0 (en_to_done),
+    .in1 (q_cnt),
+    .sel (done_eq),
+    .out (done_to_start)
+  );
+
+  Mux2_16b_GL load_mux
+  (
+    .in0 (done_to_start),
+    .in1 (start),
+    .sel (load),
+    .out (d_cnt)
+  );
+
+  Mux2_16b_GL fin_mux
+  (
+    .in0 (q_fin),
+    .in1 (finish),
+    .sel (load),
+    .out (d_fin)
+  );
+
+  // registers
+
+  Register_16b_GL cnt_reg
+  (
+    .clk (clk),
+    .rst (rst),
+    .en  (1'b1),
+    .d   (d_cnt),
+    .q   (q_cnt)
+  );
+
+  Register_16b_GL fin_reg
+  (
+    .clk (clk),
+    .rst (rst),
+    .en  (1'b1),
+    .d   (d_fin),
+    .q   (q_fin)
+  );
+
+  // adder
+
+  AdderRippleCarry_16b_GL adder
+  (
+    .cin  (1'b0),
+    .cout (unused),
+    .in0  (q_cnt),
+    .in1  (incr),
+    .sum  (sum)
+  );
+
+  // comparator
+
+  EqComparator_16b_GL eq_comp
+  (
+    .in0 (q_fin),
+    .in1 (q_cnt),
+    .eq  (done_eq)
+  );
+
+  // output connections
+
+  assign done  = done_eq;
+  assign count = q_cnt;
 
 endmodule
 

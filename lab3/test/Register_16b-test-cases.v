@@ -64,16 +64,6 @@ endtask
 task test_case_2_directed_ones();
   t.test_case_begin( "test_case_2_directed_ones" );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Add checks for different values with a single one
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // We provide you the following template, simply replace 'x with the
-  // correct value for q for every check. Note that we are no longer
-  // explicitly toggling the clock. This is analogous to the
-  // implicit-clock simulation tables discussed in lecture. The ECE 2300
-  // testing framework will (1) reset the DUT in test_case_begin and (2)
-  // toggle the clock once for every check.
-
   //    rst en d                        q
   check( 0, 1, 16'b0000_0000_0000_0000, 16'b0000_0000_0000_0000 );
   check( 0, 1, 16'b0000_0000_0000_0001, 16'b0000_0000_0000_0000 );
@@ -105,16 +95,6 @@ endtask
 task test_case_3_directed_values();
   t.test_case_begin( "test_case_3_directed_values" );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Add checks for different multi-bit values
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // We provide you the following template, simply replace 'x with the
-  // correct value for q for every check. Note that we are no longer
-  // explicitly toggling the clock. This is analogous to the
-  // implicit-clock simulation tables discussed in lecture. The ECE 2300
-  // testing framework will (1) reset the DUT in test_case_begin and (2)
-  // toggle the clock once for every check.
-
   //    rst en d                        q
   check( 0, 1, 16'b0000_0000_0000_0000, 16'b0000_0000_0000_0000 );
   check( 0, 1, 16'b0011_0011_0011_0011, 16'b0000_0000_0000_0000 );
@@ -135,16 +115,6 @@ endtask
 
 task test_case_4_directed_enable();
   t.test_case_begin( "test_case_4_directed_enable" );
-
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Add checks for enable
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // We provide you the following template, simply replace 'x with the
-  // correct value for q for every check. Note that we are no longer
-  // explicitly toggling the clock. This is analogous to the
-  // implicit-clock simulation tables discussed in lecture. The ECE 2300
-  // testing framework will (1) reset the DUT in test_case_begin and (2)
-  // toggle the clock once for every check.
 
   //    rst en d                        q
   check( 0, 1, 16'b0000_0000_0000_0000, 16'b0000_0000_0000_0000 ); // en=1
@@ -169,16 +139,6 @@ endtask
 
 task test_case_5_directed_reset();
   t.test_case_begin( "test_case_5_directed_reset" );
-
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Add checks for various reset conditions
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // We provide you the following template, simply replace 'x with the
-  // correct value for q for every check. Note that we are no longer
-  // explicitly toggling the clock. This is analogous to the
-  // implicit-clock simulation tables discussed in lecture. The ECE 2300
-  // testing framework will (1) reset the DUT in test_case_begin and (2)
-  // toggle the clock once for every check.
 
   //    rst en d                        q
   check( 0, 1, 16'b0000_0000_0000_0000, 16'b0000_0000_0000_0000 );

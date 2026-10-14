@@ -96,12 +96,6 @@ endtask
 task test_case_3_directed();
   t.test_case_begin( "test_case_3_directed" );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Add checks for directed test
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // We provide you the following template, simply replace 'x with
-  // the correct value for q for every check
-
   //    clk rs d  q
   check( 0, 1, 0, 1'b? ); // output undefined
 

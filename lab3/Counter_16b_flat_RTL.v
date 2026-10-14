@@ -48,39 +48,49 @@ module Counter_16b_flat_RTL
   (* keep=1 *) output logic        done
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement the counter using RTL modeling
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Your implementation must be divided into two sections shown below.
+  wire [15:0] d_fin, q_fin;  // finish register wires
+  wire done_eq;  // comparator wire
+  wire [15:0] d_cnt, q_cnt;  // count register wires
+  wire [15:0] sum;  // adder wire
+  wire [15:0] en_to_done, done_to_start;  // more intermediary wires
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED(clk);
-  `ECE2300_UNUSED(rst);
-  `ECE2300_UNUSED(en);
-  `ECE2300_UNUSED(load);
-  `ECE2300_UNUSED(start);
-  `ECE2300_UNUSED(incr);
-  `ECE2300_UNUSED(finish);
-  `ECE2300_FLOATING(count);
-  `ECE2300_FLOATING(done);
+  // sequential logic section
 
-  //''' SECTION 1 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Sequential Logic
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Do not use an always_ff block in this module. Instead, you must
-  // instantiate one or more Register_16b_flat_RTL modules for all
-  // sequential logic. You should not need to instantiate any other
-  // modules.
+  Register_16b_RTL cnt_reg
+  (
+    .clk (clk),
+    .rst (rst),
+    .en  (1'b1),
+    .d   (d_cnt),
+    .q   (q_cnt)
+  );
 
-  //''' SECTION 2 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Combinational Logic
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement the combinational logic using assign statements. You
-  // should have one assign statement for each of the blocks in your
-  // block diagram (i.e., one assign statement for each GL module you
-  // used in your Counter_16b_GL). Do not use any always_comb blocks. Do
-  // not instantiate any RTL modules to implement the combinational
-  // logic. Do not use any explicit gate-level modeling.
+  Register_16b_RTL fin_reg
+  (
+    .clk (clk),
+    .rst (rst),
+    .en  (1'b1),
+    .d   (d_fin),
+    .q   (q_fin)
+  );
+
+  // combinational logic section
+
+  // muxes
+  assign d_fin         = load ? finish : q_fin;
+  assign en_to_done    = en ? sum : q_cnt;
+  assign done_to_start = done_eq ? q_cnt : en_to_done;
+  assign d_cnt         = load ? start : done_to_start;
+
+  // adder
+  assign sum           = q_cnt + incr;
+
+  // eq comparator
+  assign done_eq       = q_fin == q_cnt;
+
+  // output assignments
+  assign done          = done_eq;
+  assign count         = q_cnt;
 
 endmodule
 

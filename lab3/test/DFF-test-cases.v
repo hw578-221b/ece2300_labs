@@ -62,22 +62,6 @@ endtask
 task test_case_2_exhaustive();
   t.test_case_begin( "test_case_2_exhaustive" );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Add checks for exhaustive testing
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Check all possible inputs and states. Exhaustive testing for
-  // sequential logic is more complicated than for combinational logic.
-  // We need to treat the clock as another input, so we need four
-  // checks to try all possible values of d when clk is high and when
-  // clk is low. We need to do these four checks twice, first when the
-  // DFF is storing a zero and again when the DFF is storing a one.
-  // Then we need to final checks to make sure we can return to the
-  // original state.
-  //
-  // The following template will exhaustively test the DFF. You just
-  // need to replace every 'x with what the expected output is for that
-  // check.
-
   //    clk d  q
   check( 0, 0, 1'b? ); // output undefined
 
