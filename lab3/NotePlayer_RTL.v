@@ -23,25 +23,25 @@ module NotePlayer_RTL
 
   NotePlayerCtrl_RTL control
   (
-    .clk(clk),
-    .rst(rst),
-    .done(done),
-    .load(load),
-    .state(state),
-    .note(note)
+    .clk   (clk),
+    .rst   (rst),
+    .done  (done),
+    .load  (load),
+    .state (state),
+    .note  (note)
   );
 
   Counter_16b_flat_RTL counter
   (
-    .clk(clk),
-    .rst(rst),
-    .en(1'd1),
-    .load(load),
-    .start(16'd0),
-    .incr(16'd1),
-    .finish({9'b0, period[7:1]}),
-    .count(count),
-    .done(done)
+    .clk    (clk),
+    .rst    (rst),
+    .en     (1'd1),
+    .load   (load),
+    .start  (16'd0),
+    .incr   (16'd1),
+    .finish ({9'b0, period[7:1]}),
+    .count  (count),
+    .done   (done)
   );
 
   `ECE2300_UNUSED(count);
@@ -49,5 +49,5 @@ module NotePlayer_RTL
 
 endmodule
 
-`endif /* NOTE_PLAYER_RTL_V */
+`endif  /* NOTE_PLAYER_RTL_V */
 

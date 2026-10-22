@@ -12,33 +12,33 @@ module MusicPlayerCtrl_RTL
 (
   // Clock and Reset
 
-  (* keep=1 *) input  logic        clk,
-  (* keep=1 *) input  logic        rst,
+  (* keep=1 *) input logic clk,
+  (* keep=1 *) input logic rst,
 
   // Play Song Interface
 
-  (* keep=1 *) input  logic        play_song_val,
-  (* keep=1 *) output logic        play_song_rdy,
+  (* keep=1 *) input  logic play_song_val,
+  (* keep=1 *) output logic play_song_rdy,
 
   // Memory Interface
 
-  (* keep=1 *) output logic        mem_val,
+  (* keep=1 *) output logic mem_val,
 
   // Control Signals (ctrl -> dpath)
 
-  (* keep=1 *) output logic        addr_counter_en,
-  (* keep=1 *) output logic        addr_counter_load,
-  (* keep=1 *) output logic        note_num_reg_en,
-  (* keep=1 *) output logic        play_note_val,
+  (* keep=1 *) output logic addr_counter_en,
+  (* keep=1 *) output logic addr_counter_load,
+  (* keep=1 *) output logic note_num_reg_en,
+  (* keep=1 *) output logic play_note_val,
 
   // Status Signals (dpath -> ctrl)
 
-  (* keep=1 *) input  logic        play_note_rdy,
-  (* keep=1 *) input  logic        end_song,
+  (* keep=1 *) input logic play_note_rdy,
+  (* keep=1 *) input logic end_song,
 
   // Testing Interface
 
-  (* keep=1 *) output logic  [1:0] state
+  (* keep=1 *) output logic [1:0] state
 );
 
   //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
@@ -48,7 +48,7 @@ module MusicPlayerCtrl_RTL
   // You must use the following binary state encodings.
 
   // verilator lint_off UNUSEDPARAM
-  localparam IDLE      = 2'b00;
+  localparam IDLE = 2'b00;
   localparam LOAD_NOTE = 2'b01;
   localparam PLAY_NOTE = 2'b10;
   localparam WAIT_NOTE = 2'b11;
@@ -100,4 +100,4 @@ module MusicPlayerCtrl_RTL
 
 endmodule
 
-`endif /* MUSIC_PLAYER_CTRL_RTL_V */
+`endif  /* MUSIC_PLAYER_CTRL_RTL_V */

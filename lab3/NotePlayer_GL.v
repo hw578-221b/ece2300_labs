@@ -20,33 +20,33 @@ module NotePlayer_GL
 
   wire load, done;
   wire [15:0] count;
-  
+
   NotePlayerCtrl_GL control
   (
-    .clk(clk),
-    .rst(rst),
-    .done(done),
-    .load(load),
-    .state(state),
-    .note(note)
+    .clk   (clk),
+    .rst   (rst),
+    .done  (done),
+    .load  (load),
+    .state (state),
+    .note  (note)
   );
 
   Counter_16b_GL counter
   (
-    .clk(clk),
-    .rst(rst),
-    .en(1'd1),
-    .load(load),
-    .start(16'd0),
-    .incr(16'd1),
-    .finish({9'b0, period[7:1]}),
-    .count(count),
-    .done(done)
+    .clk    (clk),
+    .rst    (rst),
+    .en     (1'd1),
+    .load   (load),
+    .start  (16'd0),
+    .incr   (16'd1),
+    .finish ({9'b0, period[7:1]}),
+    .count  (count),
+    .done   (done)
   );
-  
+
   `ECE2300_UNUSED(count);
   `ECE2300_UNUSED(period[0]);
 
 endmodule
 
-`endif /* NOTE_PLAYER_GL_V */
+`endif  /* NOTE_PLAYER_GL_V */

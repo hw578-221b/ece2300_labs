@@ -21,30 +21,30 @@ module NotePlayerCtrl_RTL
   // verilator lint_off UNUSEDPARAM
   localparam LOAD_HIGH = 2'b00;
   localparam WAIT_HIGH = 2'b01;
-  localparam LOAD_LOW  = 2'b10;
-  localparam WAIT_LOW  = 2'b11;
+  localparam LOAD_LOW = 2'b10;
+  localparam WAIT_LOW = 2'b11;
   // verilator lint_on UNUSEDPARAM
 
   //''' SECTION 1 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''
   // Sequential Logic
   //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  
+
   logic [1:0] state_next;
-  
-  DFFR_RTL s1_ff 
+
+  DFFR_RTL s1_ff
   (
-    .clk(clk),
-    .rst(rst),
-    .d(state_next[1]),
-    .q(state[1])
+    .clk (clk),
+    .rst (rst),
+    .d   (state_next[1]),
+    .q   (state[1])
   );
 
   DFFR_RTL s0_ff
   (
-    .clk(clk),
-    .rst(rst),
-    .d(state_next[0]),
-    .q(state[0])
+    .clk (clk),
+    .rst (rst),
+    .d   (state_next[0]),
+    .q   (state[0])
   );
 
   //''' SECTION 2 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''
@@ -58,12 +58,12 @@ module NotePlayerCtrl_RTL
   // assign statements. Do not include any logic that sets the outputs.
 
   always_comb begin
-    case(state)
+    case (state)
       LOAD_HIGH: state_next = WAIT_HIGH;
-      WAIT_HIGH: state_next = done? LOAD_LOW : WAIT_HIGH;
+      WAIT_HIGH: state_next = done ? LOAD_LOW : WAIT_HIGH;
       LOAD_LOW:  state_next = WAIT_LOW;
-      WAIT_LOW:  state_next = done? LOAD_HIGH : WAIT_LOW;
-      default: state_next = 'x;
+      WAIT_LOW:  state_next = done ? LOAD_HIGH : WAIT_LOW;
+      default:   state_next = 'x;
     endcase
   end
 
@@ -86,15 +86,15 @@ module NotePlayerCtrl_RTL
   endtask
 
   always_comb begin
-    case(state)
+    case (state)
       LOAD_HIGH: set_outputs(1, 1);
       WAIT_HIGH: set_outputs(0, 1);
       LOAD_LOW:  set_outputs(1, 0);
       WAIT_LOW:  set_outputs(0, 0);
-      default: set_outputs('x, 'x);
+      default:   set_outputs('x, 'x);
     endcase
   end
 
 endmodule
 
-`endif /* NOTE_PLAYER_CTRL_RTL_V */
+`endif  /* NOTE_PLAYER_CTRL_RTL_V */

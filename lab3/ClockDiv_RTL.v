@@ -64,10 +64,10 @@ module ClockDiv_RTL
   // Your implementation must be divided into three sections shown below.
 
   // remove these lines before starting your implementation
-  `ECE2300_UNUSED( init );
-  `ECE2300_UNUSED( clk_in );
-  `ECE2300_UNUSED( divide_sel );
-  `ECE2300_FLOATING( clk_out );
+  `ECE2300_UNUSED(init);
+  `ECE2300_UNUSED(clk_in);
+  `ECE2300_UNUSED(divide_sel);
+  `ECE2300_FLOATING(clk_out);
 
   //''' SECTION 2 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''
   // Combinational Logic
@@ -75,5 +75,5 @@ module ClockDiv_RTL
 
 endmodule
 
-`endif /* CLOCK_DIV_RTL_V */
+`endif  /* CLOCK_DIV_RTL_V */
 
