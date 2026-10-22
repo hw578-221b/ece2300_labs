@@ -18,12 +18,6 @@ module NotePlayerCtrl_RTL
   (* keep=1 *) output logic       note
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement the control FSM for a MusicPlayer using RTL modeling
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Your implementation must be divided into three sections shown below.
-  // You must use the following binary state encodings.
-
   // verilator lint_off UNUSEDPARAM
   localparam LOAD_HIGH = 2'b00;
   localparam WAIT_HIGH = 2'b01;
@@ -31,18 +25,27 @@ module NotePlayerCtrl_RTL
   localparam WAIT_LOW  = 2'b11;
   // verilator lint_on UNUSEDPARAM
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( clk );
-  `ECE2300_UNUSED( rst );
-  `ECE2300_UNUSED( done );
-  `ECE2300_FLOATING( state );
-
   //''' SECTION 1 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''
   // Sequential Logic
   //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Do not use an always_ff block in this module. Instead, you must
-  // instantiate two DFFR_RTL flip-flops for your sequential logic. You
-  // should not need to instantiate any other modules.
+  
+  logic [1:0] state_next;
+  
+  DFFR_RTL s1_ff 
+  (
+    .clk(clk),
+    .rst(rst),
+    .d(state_next[1]),
+    .q(state[1])
+  );
+
+  DFFR_RTL s0_ff
+  (
+    .clk(clk),
+    .rst(rst),
+    .d(state_next[0]),
+    .q(state[0])
+  );
 
   //''' SECTION 2 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''
   // Next-State Combinational Logic
@@ -53,6 +56,16 @@ module NotePlayerCtrl_RTL
   // directly mapping the next-state truth table into a casez; or (2)
   // using a case and ternary statements. Do not use any additional
   // assign statements. Do not include any logic that sets the outputs.
+
+  always_comb begin
+    case(state)
+      LOAD_HIGH: state_next = WAIT_HIGH;
+      WAIT_HIGH: state_next = done? LOAD_LOW : WAIT_HIGH;
+      LOAD_LOW:  state_next = WAIT_LOW;
+      WAIT_LOW:  state_next = done? LOAD_HIGH : WAIT_LOW;
+      default: state_next = 'x;
+    endcase
+  end
 
   //''' SECTION 3 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''
   // Output Combinational Logic
@@ -71,6 +84,16 @@ module NotePlayerCtrl_RTL
     load = load_;
     note = note_;
   endtask
+
+  always_comb begin
+    case(state)
+      LOAD_HIGH: set_outputs(1, 1);
+      WAIT_HIGH: set_outputs(0, 1);
+      LOAD_LOW:  set_outputs(1, 0);
+      WAIT_LOW:  set_outputs(0, 0);
+      default: set_outputs('x, 'x);
+    endcase
+  end
 
 endmodule
 

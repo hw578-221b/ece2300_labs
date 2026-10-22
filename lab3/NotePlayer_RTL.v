@@ -18,16 +18,34 @@ module NotePlayer_RTL
   (* keep=1 *) output logic       note
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement NotePlayer by instantating the counter and control unit
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  wire load, done;
+  wire [15:0] count;
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( clk );
-  `ECE2300_UNUSED( rst );
-  `ECE2300_UNUSED( period );
-  `ECE2300_FLOATING( state );
-  `ECE2300_FLOATING( note );
+  NotePlayerCtrl_RTL control
+  (
+    .clk(clk),
+    .rst(rst),
+    .done(done),
+    .load(load),
+    .state(state),
+    .note(note)
+  );
+
+  Counter_16b_flat_RTL counter
+  (
+    .clk(clk),
+    .rst(rst),
+    .en(1'd1),
+    .load(load),
+    .start(16'd0),
+    .incr(16'd1),
+    .finish({9'b0, period[7:1]}),
+    .count(count),
+    .done(done)
+  );
+
+  `ECE2300_UNUSED(count);
+  `ECE2300_UNUSED(period[0]);
 
 endmodule
 
