@@ -97,6 +97,94 @@ endtask
 // Add directed and random test cases (no xprop)
 //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 
+task test_case_2_period1();
+  t.test_case_begin( "test_case_2_period1" );
+
+  //     period state  note
+  check( 8'd1, 2'b00, 1 ); // LOAD_HIGH
+  check( 8'd1, 2'b01, 1 ); // WAIT_HIGH (0)
+
+  check( 8'd1, 2'b10, 0 ); // LOAD_LOW
+  check( 8'd1, 2'b11, 0 ); // WAIT_LOW (0)
+
+  check( 8'd1, 2'b00, 1 ); // LOAD_HIGH again
+  check( 8'd1, 2'b01, 1 ); // WAIT_HIGH (0)
+
+  check( 8'd1, 2'b10, 0 ); // LOAD_LOW
+  check( 8'd1, 2'b11, 0 ); // WAIT_LOW (0)
+
+  check( 8'd1, 2'b00, 1 ); // LOAD_HIGH again
+  check( 8'd1, 2'b01, 1 ); // WAIT_HIGH (0)
+
+  check( 8'd1, 2'b10, 0 ); // LOAD_LOW
+  check( 8'd1, 2'b11, 0 ); // WAIT_LOW (0)
+
+  t.test_case_end();
+endtask
+
+task test_case_3_period0();
+  t.test_case_begin( "test_case_3_period0" );
+
+  //     period state  note
+  check( 8'd0, 2'b00, 1 ); // LOAD_HIGH
+  check( 8'd0, 2'b01, 1 ); // WAIT_HIGH (0)
+
+  check( 8'd0, 2'b10, 0 ); // LOAD_LOW
+  check( 8'd0, 2'b11, 0 ); // WAIT_LOW (0)
+
+  check( 8'd0, 2'b00, 1 ); // LOAD_HIGH again
+  check( 8'd0, 2'b01, 1 ); // WAIT_HIGH (0)
+
+  check( 8'd0, 2'b10, 0 ); // LOAD_LOW
+  check( 8'd0, 2'b11, 0 ); // WAIT_LOW (0)
+
+  check( 8'd0, 2'b00, 1 ); // LOAD_HIGH again
+  check( 8'd0, 2'b01, 1 ); // WAIT_HIGH (0)
+
+  check( 8'd0, 2'b10, 0 ); // LOAD_LOW
+  check( 8'd0, 2'b11, 0 ); // WAIT_LOW (0)
+
+  t.test_case_end();
+endtask
+
+
+task test_case_4_random();
+  logic [7:0] period [0:19], repeat_times;
+
+  for(int k=0; k<20; k++) begin
+    period[k] = 8'($urandom(t.seed));
+  end
+
+  for(int j=0; j< 20; j=j+1) begin
+    t.test_case_begin( $sformatf("test_case_%0d_random (period=%3d)", j+4, period[j]) );
+
+    repeat_times = (period[j] >> 1) + 8'd1;
+
+    //     period state  note
+    check( period[j], 2'b00, 1 ); // LOAD_HIGH
+    for(int i=0; i<repeat_times; i++) begin
+      check( period[j], 2'b01, 1 ); // WAIT_HIGH
+    end
+
+    check( period[j], 2'b10, 0 ); // LOAD_LOW
+    for(int i=0; i<repeat_times; i++) begin
+      check( period[j], 2'b11, 0 ); // WAIT_LOW
+    end
+
+    check( period[j], 2'b00, 1 ); // LOAD_HIGH again
+    for(int i=0; i<repeat_times; i++) begin
+      check( period[j], 2'b01, 1 ); // WAIT_HIGH
+    end
+
+    check( period[j], 2'b10, 0 ); // LOAD_LOW
+    for(int i=0; i<repeat_times; i++) begin
+      check( period[j], 2'b11, 0 ); // WAIT_LOW
+    end
+
+    t.test_case_end();
+  end
+endtask
+
 //------------------------------------------------------------------------
 // main
 //------------------------------------------------------------------------
@@ -105,10 +193,9 @@ initial begin
   t.test_bench_begin();
 
   if ((t.n <= 0) || (t.n == 1)) test_case_1_basic();
-
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Add calls to new directed and random test cases
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  if ((t.n <= 0) || (t.n == 2)) test_case_2_period1();
+  if ((t.n <= 0) || (t.n == 3)) test_case_3_period0();
+  if ((t.n <= 0) || (t.n == 4)) test_case_4_random();
 
   t.test_bench_end();
 end
