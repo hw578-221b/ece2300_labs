@@ -56,22 +56,29 @@ module ClockDiv_RTL
   (* keep=1 *) input  logic       clk_in,
   (* keep=1 *) input  logic [3:0] divide_sel,
   (* keep=1 *) output logic       clk_out
-);
+); 
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement the clock divider using RTL modeling
+  //''' SECTION 1 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  // Sequential Logic
   //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Your implementation must be divided into three sections shown below.
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED(init);
-  `ECE2300_UNUSED(clk_in);
-  `ECE2300_UNUSED(divide_sel);
-  `ECE2300_FLOATING(clk_out);
+  logic [15:0] next_count, count;
+
+  Register_16b_RTL reg_16b
+  (
+    .clk (clk_in),
+    .rst (init),
+    .en  (1'b1),
+    .d   (next_count),
+    .q   (count)
+  );
 
   //''' SECTION 2 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''
   // Combinational Logic
   //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  assign next_count = count + 16'b1;
+
+  assign clk_out = count[divide_sel];
 
 endmodule
 
