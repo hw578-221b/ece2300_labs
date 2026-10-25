@@ -49,30 +49,60 @@ module MusicPlayer_RTL
   (* keep=1 *) output logic [1:0] state
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Instantiate the control unit and datapath as separate modules
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  // wires between blocks
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED(clk);
-  `ECE2300_UNUSED(rst);
-  `ECE2300_UNUSED(note_duration);
-  `ECE2300_UNUSED(note1_period);
-  `ECE2300_UNUSED(note2_period);
-  `ECE2300_UNUSED(note3_period);
-  `ECE2300_UNUSED(note4_period);
-  `ECE2300_UNUSED(note5_period);
-  `ECE2300_UNUSED(note6_period);
-  `ECE2300_UNUSED(note7_period);
-  `ECE2300_UNUSED(play_song_val);
-  `ECE2300_FLOATING(play_song_rdy);
-  `ECE2300_UNUSED(play_song_num);
-  `ECE2300_FLOATING(mem_val);
-  `ECE2300_FLOATING(mem_addr);
-  `ECE2300_UNUSED(mem_rdata);
-  `ECE2300_FLOATING(note_sel);
-  `ECE2300_FLOATING(note);
-  `ECE2300_FLOATING(state);
+  logic
+    play_note_val,
+    play_note_rdy,
+    note_num_reg_en,
+    end_song,
+    addr_counter_en,
+    addr_counter_load;
+
+  // control unit
+
+  MusicPlayerCtrl_RTL control
+  (
+    .clk               (clk),
+    .rst               (rst),
+    .play_song_val     (play_song_val),
+    .play_song_rdy     (play_song_rdy),
+    .play_note_val     (play_note_val),
+    .play_note_rdy     (play_note_rdy),
+    .mem_val           (mem_val),
+    .addr_counter_en   (addr_counter_en),
+    .addr_counter_load (addr_counter_load),
+    .note_num_reg_en   (note_num_reg_en),
+    .end_song          (end_song),
+    .state             (state)
+  );
+
+  // data path
+
+  MusicPlayerDpath_RTL dpath
+  (
+    .clk               (clk),
+    .rst               (rst),
+    .mem_addr          (mem_addr),
+    .mem_rdata         (mem_rdata),
+    .note_duration     (note_duration),
+    .note1_period      (note1_period),
+    .note2_period      (note2_period),
+    .note3_period      (note3_period),
+    .note4_period      (note4_period),
+    .note5_period      (note5_period),
+    .note6_period      (note6_period),
+    .note7_period      (note7_period),
+    .note_sel          (note_sel),
+    .note              (note),
+    .play_note_val     (play_note_val),
+    .play_note_rdy     (play_note_rdy),
+    .note_num_reg_en   (note_num_reg_en),
+    .play_song_num     (play_song_num),
+    .addr_counter_en   (addr_counter_en),
+    .addr_counter_load (addr_counter_load),
+    .end_song          (end_song)
+  );
 
 endmodule
 

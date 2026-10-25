@@ -56,7 +56,7 @@ module ClockDiv_RTL
   (* keep=1 *) input  logic       clk_in,
   (* keep=1 *) input  logic [3:0] divide_sel,
   (* keep=1 *) output logic       clk_out
-); 
+);
 
   //''' SECTION 1 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''
   // Sequential Logic
@@ -78,7 +78,7 @@ module ClockDiv_RTL
   //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
   assign next_count = count + 16'b1;
 
-  assign clk_out = count[divide_sel];
+  assign clk_out    = count[divide_sel];
 
 endmodule
 

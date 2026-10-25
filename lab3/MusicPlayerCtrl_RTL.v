@@ -62,6 +62,18 @@ module MusicPlayerCtrl_RTL
   // sequential logic. You should not need to instantiate any other
   // modules.
 
+  logic [ 1:0] next_state;
+  logic [13:0] unused_state;
+
+  Register_16b_RTL music_player_reg
+  (
+    .clk (clk),
+    .rst (rst),
+    .en  (1'b1),
+    .d   ({14'b0, next_state}),
+    .q   ({unused_state, state})
+  );
+
   //''' SECTION 2 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''
   // Next-State Combinational Logic
   //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
@@ -71,6 +83,16 @@ module MusicPlayerCtrl_RTL
   // directly mapping the next-state truth table into a casez; or (2)
   // using a case and ternary statements. Do not use any additional
   // assign statements. Do not include any logic that sets the outputs.
+
+  always_comb begin
+    case (state)
+      IDLE:      next_state = play_song_val ? LOAD_NOTE : IDLE;
+      LOAD_NOTE: next_state = end_song ? IDLE : PLAY_NOTE;
+      PLAY_NOTE: next_state = WAIT_NOTE;
+      WAIT_NOTE: next_state = play_note_rdy ? LOAD_NOTE : WAIT_NOTE;
+      default:   next_state = 'x;
+    endcase
+  end
 
   //''' SECTION 3 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''
   // Output Combinational Logic
@@ -97,6 +119,16 @@ module MusicPlayerCtrl_RTL
     addr_counter_load = addr_counter_load_;
     note_num_reg_en   = note_num_reg_en_;
   endtask
+
+  always_comb begin
+    case (state)
+      IDLE:      set_outputs(1, 0, 0, 0, 1, 0);
+      LOAD_NOTE: set_outputs(0, 1, 0, 1, 0, 1);
+      PLAY_NOTE: set_outputs(0, 0, 1, 0, 0, 0);
+      WAIT_NOTE: set_outputs(0, 0, 0, 0, 0, 0);
+      default:   set_outputs('x, 'x, 'x, 'x, 'x, 'x);
+    endcase
+  end
 
 endmodule
 
