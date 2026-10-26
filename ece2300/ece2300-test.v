@@ -48,6 +48,18 @@ module TestUtils();
   int n = 0;
   initial begin
 
+    // Process command line arguments
+
+    if ( $test$plusargs( "help" ) ) begin
+      $display("");
+      $display(" Without any command line options, run all test cases.");
+      $display(" There are two possible command line options:");
+      $display("  +test-case=N         run just test case number N");
+      $display("  +dump-vcd=filename   dump a VCD file with given filename");
+      $display("");
+      $finish;
+    end
+
     if ( !$value$plusargs( "test-case=%d", n ) )
       n = 0;
 
@@ -107,6 +119,13 @@ module TestUtils();
         $write("\n");
       $display("num_test_cases_passed = %2d", num_test_cases_passed );
       $display("num_test_cases_failed = %2d", num_test_cases_failed );
+      $write("\n");
+
+      $display("You can zoom in to see why a specific test case is failing by specifying");
+      $display("that test case number on the command line. For example, if the test bench");
+      $display("named FooBar-test is failing on test case 1 you can zoom in like this:");
+      $write("\n");
+      $display(" %% ./FooBar-test +test-case=1");
       $write("\n");
     end
     else begin
@@ -199,6 +218,18 @@ module TestUtilsClkRst
   int n = 0;
   initial begin
 
+    // Process command line arguments
+
+    if ( $test$plusargs( "help" ) ) begin
+      $display("");
+      $display(" Without any command line options, run all test cases.");
+      $display(" There are two possible command line options:");
+      $display("  +test-case=N         run just test case number N");
+      $display("  +dump-vcd=filename   dump a VCD file with given filename");
+      $display("");
+      $finish;
+    end
+
     if ( !$value$plusargs( "test-case=%d", n ) )
       n = 0;
 
@@ -261,6 +292,13 @@ module TestUtilsClkRst
         $write("\n");
       $display("num_test_cases_passed = %2d", num_test_cases_passed );
       $display("num_test_cases_failed = %2d", num_test_cases_failed );
+      $write("\n");
+
+      $display("You can zoom in to see why a specific test case is failing by specifying");
+      $display("that test case number on the command line. For example, if the test bench");
+      $display("named FooBar-test is failing on test case 1 you can zoom in like this:");
+      $write("\n");
+      $display(" %% ./FooBar-test +test-case=1");
       $write("\n");
     end
     else begin

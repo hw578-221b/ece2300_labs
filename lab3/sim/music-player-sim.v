@@ -4,9 +4,14 @@
 // Author : Christopher Batten (Cornell)
 // Date   : September 7, 2024
 //
-
-// We use a timescale of 10s so that means the cycle time in Verilog
-// timeunit is 20480/10 = 2048
+// On the FPGA, we use a 50MHz clock (i.e., 20ns clock period). We use a
+// clock divider to slow down the clock by a factor of 1024 resulting in
+// an effective clock frequency of 48.848kHz (i.e., 20,480ns = 20.480us =
+// 0.02048ms clock period).
+//
+// We need our interactive simulator to have the same clock period, so we
+// use a time scale of 10ns (i.e., #1 delay is 10ns). So we need the
+// clock period to be #2048 = 2048 * 10ns = 20480ns.
 
 `timescale 10ns/1ns
 `define CYCLE_TIME 2048
