@@ -59,7 +59,7 @@ def process_log( filename ):
 
       elif line.startswith("num_test_cases_failed"):
         failed = int(re.search(r"=\s*(\d+)", line).group(1))
-      
+
   return passed, failed
 
 #-------------------------------------------------------------------------
@@ -91,6 +91,10 @@ def main():
             if line.strip() and \
                not line.startswith("num_test_cases_passed") and \
                not line.startswith("num_test_cases_failed") and \
+               not line.startswith("You can zoom") and \
+               not line.startswith("that test case") and \
+               not line.startswith("named FooBar-test") and \
+               not line.startswith(" % ./FooBar-test") and \
                not "finish called at" in line:
               print(line,end="")
 
@@ -139,6 +143,17 @@ def main():
   # does not get rid of this blank line
   print("\u200B")
 
+  if not opts.verbose:
+    print("You can zoom in to see why a given test bench is failing by directly")
+    print("running that test bench. For example, if the test bench named FooBar-test")
+    print("is failing you can zoom in like this:")
+    print("")
+    print(" % ./FooBar-test")
+
+    # Need to use a special zero-width space so that GitHub actions
+    # does not get rid of this blank line
+    print("\u200B")
+
   # Exit with a non-zero exit status on any failures so GitHub actions
 
   if opts.exit_status and any_failed:
@@ -146,4 +161,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
