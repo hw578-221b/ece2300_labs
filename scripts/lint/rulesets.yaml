@@ -161,3 +161,30 @@ files:
   lab3/MusicPlayerCtrl_RTL.v:          RTL_Control
   lab3/MusicPlayerDpath_RTL.v:         RTL_Struct
   lab3/MusicPlayer_RTL.v:              RTL_Struct
+
+  # Lab 4
+  lab4/Mux2_32b_RTL.v:                 RTL_No_Always
+  lab4/Mux4_32b_RTL.v:                 RTL_Always_Comb_Case
+  lab4/Register_32b_RTL.v:             RTL_Sequential
+  lab4/Adder_32b_GL.v:                 GL_Struct_No_Gates
+  lab4/EqComparator_32b_RTL.v:         RTL_No_Always
+  lab4/ALU_32b.v:                      RTL_Struct
+  lab4/Multiplier_32x32b_RTL.v:        RTL_No_Always
+  lab4/ImmGen_RTL.v:                   RTL_Always_Comb_Case
+  lab4/RegfileZ2r1w_32x32b_RTL.v:      RTL_Sequential
+  lab4/EdgeDetector_RTL.v:             RTL_Combinational
+  lab4/Synchronizer_RTL.v:             RTL_Struct
+  lab4/ShiftRegister_44b_RTL.v:        RTL_Combinational
+  lab4/SPI_RTL.v:                      RTL_Struct
+
+  lab4/ProcScycleDpath.v:              RTL_Struct
+  lab4/ProcScycleCtrl.v:               RTL_Control
+  lab4/ProcScycle.v:                   RTL_Struct
+  lab4/MemoryBusDpath_RTL.v:           RTL_Struct
+  lab4/MemoryBusCtrl_RTL.v:            RTL_No_Always
+  lab4/MemoryBus_RTL.v:                RTL_Struct
+
+  # Lab 4C
+  lab4/AccumXcelDpath.v:               RTL_Struct
+  lab4/AccumXcelCtrl.v:                RTL_Control
+  lab4/AccumXcel.v:                    RTL_Struct

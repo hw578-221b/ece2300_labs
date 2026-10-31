@@ -2,8 +2,8 @@
 // Mux8_1b_RTL
 //========================================================================
 
-`ifndef MUX8_1B_RTL
-`define MUX8_1B_RTL
+`ifndef MUX8_1B_RTL_V
+`define MUX8_1B_RTL_V
 
 `include "ece2300/ece2300-misc.v"
 
@@ -42,5 +42,5 @@ module Mux8_1b_RTL
 
 endmodule
 
-`endif /* MUX8_1B_RTL */
+`endif /* MUX8_1B_RTL_V */
 
