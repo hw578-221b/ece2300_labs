@@ -16,18 +16,80 @@ module ShiftRegister_8b_RTL
   (* keep=1 *) output logic       sout,
   (* keep=1 *) output logic [7:0] pout
 );
+  
+  DFFRE_RTL ff0
+  (
+    .clk(clk),
+    .rst(rst),
+    .en(en),
+    .d(sin),
+    .q(pout[0])
+  );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement an 8-bit shift register using 8 DFFREs
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  DFFRE_RTL ff1
+  (
+    .clk(clk),
+    .rst(rst),
+    .en(en),
+    .d(pout[0]),
+    .q(pout[1])
+  );
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( clk );
-  `ECE2300_UNUSED( rst );
-  `ECE2300_UNUSED( en );
-  `ECE2300_UNUSED( sin );
-  `ECE2300_FLOATING( sout );
-  `ECE2300_FLOATING( pout );
+  DFFRE_RTL ff2
+  (
+    .clk(clk),
+    .rst(rst),
+    .en(en),
+    .d(pout[1]),
+    .q(pout[2])
+  );
+
+  DFFRE_RTL ff3
+  (
+    .clk(clk),
+    .rst(rst),
+    .en(en),
+    .d(pout[2]),
+    .q(pout[3])
+  );
+
+  DFFRE_RTL ff4
+  (
+    .clk(clk),
+    .rst(rst),
+    .en(en),
+    .d(pout[3]),
+    .q(pout[4])
+  );
+  
+  DFFRE_RTL ff5
+  (
+    .clk(clk),
+    .rst(rst),
+    .en(en),
+    .d(pout[4]),
+    .q(pout[5])
+  );
+
+  DFFRE_RTL ff6
+  (
+    .clk(clk),
+    .rst(rst),
+    .en(en),
+    .d(pout[5]),
+    .q(pout[6])
+  );
+
+  DFFRE_RTL ff7
+  (
+    .clk(clk),
+    .rst(rst),
+    .en(en),
+    .d(pout[6]),
+    .q(pout[7])
+  );
+
+  assign sout = pout[7];
 
 endmodule
 

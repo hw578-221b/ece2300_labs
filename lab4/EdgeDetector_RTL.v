@@ -15,14 +15,16 @@ module EdgeDetector_RTL
   (* keep=1 *) output logic pos_edge
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement an positive edge detector using DFF_RTL and Boolean logic
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  logic prev_value;
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( clk );
-  `ECE2300_UNUSED( d );
-  `ECE2300_FLOATING( pos_edge );
+  DFF_RTL ff
+  (
+    .clk(clk),
+    .d(d),
+    .q(prev_value)
+  );
+
+  assign pos_edge = !prev_value && d;
 
 endmodule
 

@@ -28,24 +28,54 @@ module SPI_RTL
   (* keep=1 *) output logic [47:0] out_msg
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement the SPI using synchronizers, edge detectors, shift regs
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Do not use any always blocks. You should only instantiate modules
-  // and use assign statements for wiring if needed.
+  logic cs_sync, sclk_sync, mosi_sync, shift_en;
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED(clk);
-  `ECE2300_UNUSED(rst);
+  Synchronizer_RTL sync_cs
+  (
+    .clk(clk),
+    .d(cs),  
+    .q(cs_sync)
+  );
 
-  `ECE2300_UNUSED(cs);
-  `ECE2300_UNUSED(sclk);
-  `ECE2300_UNUSED(mosi);
-  `ECE2300_FLOATING(miso);
+  Synchronizer_RTL sync_sclk
+  (
+    .clk(clk),
+    .d(sclk),  
+    .q(sclk_sync)
+  );
 
-  `ECE2300_FLOATING(out_val);
-  `ECE2300_FLOATING(out_msg);
+  Synchronizer_RTL sync_mosi
+  (
+    .clk(clk),
+    .d(mosi),  
+    .q(mosi_sync)
+  );
 
+  EdgeDetector_RTL ED_cs
+  (
+    .clk(clk),    
+    .d(cs_sync),      
+    .pos_edge(out_val)
+  );
+
+  EdgeDetector_RTL ED_sclk
+  (
+    .clk(clk),    
+    .d(sclk_sync),      
+    .pos_edge(shift_en)
+  );
+
+  ShiftRegister_48b_RTL shift_reg_48b
+  (
+    .clk(clk),
+    .rst(rst),
+    .en(shift_en), 
+    .sin(mosi_sync),
+    .pout(out_msg)
+  );
+
+  assign miso = 1'b0;
+  
 endmodule
 
 `endif /* SPI_RTL_V */

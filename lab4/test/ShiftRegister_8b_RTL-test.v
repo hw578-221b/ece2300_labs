@@ -111,9 +111,95 @@ module Top();
     t.test_case_end();
   endtask
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Add directed, random, xprop test cases
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  task test_case_2_no_enable();
+    t.test_case_begin( "test_case_2_no_enable" );
+
+    //     rst en sin sout pout
+    check( 0,  0, 0,  0,   8'b0000_0000 );
+    check( 0,  0, 1,  0,   8'b0000_0000 );
+    check( 0,  0, 1,  0,   8'b0000_0000 );
+    check( 0,  0, 0,  0,   8'b0000_0000 );
+    check( 0,  0, 1,  0,   8'b0000_0000 );
+    check( 0,  0, 0,  0,   8'b0000_0000 );
+    check( 0,  0, 0,  0,   8'b0000_0000 );
+    check( 0,  0, 1,  0,   8'b0000_0000 );
+    check( 0,  0, 1,  0,   8'b0000_0000 );
+    check( 0,  0, 0,  0,   8'b0000_0000 );
+
+    t.test_case_end();
+  endtask
+
+  task test_case_3_half_enable();
+    t.test_case_begin( "test_case_3_half_enable" );
+
+    //     rst en sin sout pout
+    check( 0,  0, 0,  0,   8'b0000_0000 );
+    check( 0,  0, 1,  0,   8'b0000_0000 );
+    check( 0,  0, 1,  0,   8'b0000_0000 );
+    check( 0,  0, 0,  0,   8'b0000_0000 );
+    check( 0,  0, 1,  0,   8'b0000_0000 );
+    check( 0,  1, 1,  0,   8'b0000_0000 );
+    check( 0,  1, 1,  0,   8'b0000_0001 );
+    check( 0,  1, 0,  0,   8'b0000_0011 );
+    check( 0,  1, 0,  0,   8'b0000_0110 );
+    check( 0,  1, 1,  0,   8'b0000_1100 );
+    check( 0,  0, 0,  0,   8'b0001_1001 );
+
+    t.test_case_end();
+  endtask
+
+  task test_case_4_alt_enable();
+    t.test_case_begin( "test_case_4_alt_enable" );
+
+    //     rst en sin sout pout
+    check( 0,  0, 0,  0,   8'b0000_0000 );
+    check( 0,  1, 1,  0,   8'b0000_0000 );
+    check( 0,  0, 1,  0,   8'b0000_0001 );
+    check( 0,  1, 0,  0,   8'b0000_0001 );
+    check( 0,  0, 1,  0,   8'b0000_0010 );
+    check( 0,  1, 1,  0,   8'b0000_0010 );
+    check( 0,  0, 1,  0,   8'b0000_0101 );
+    check( 0,  1, 0,  0,   8'b0000_0101 );
+    check( 0,  0, 0,  0,   8'b0000_1010 );
+    check( 0,  1, 1,  0,   8'b0000_1010 );
+    check( 0,  0, 0,  0,   8'b0001_0101 );
+
+    t.test_case_end();
+  endtask
+
+  task test_case_5_random();
+    logic [7:0] pout, pout_next;
+    logic enable, sin;
+    int i;
+
+    t.test_case_begin( "test_case_5_random" );
+    pout = 8'b0;
+    pout_next = 8'b0;
+
+    for (i=0; i<50; i=i+1) begin
+      pout = pout_next;
+      enable = 1'($urandom(t.seed));
+      sin = 1'($urandom(t.seed));
+      if(enable == 1'b1)
+        pout_next = {pout[6:0], sin};
+      else
+        pout_next = pout;
+      //     rst en      sin  sout     pout
+      check( 0,  enable, sin, pout[7], pout);
+    end
+
+    t.test_case_end();
+  endtask
+
+  task test_case_6_xprop();
+    t.test_case_begin( "test_case_6_xprop" );
+
+    //     rst  en sin  sout pout
+    check( 'x, 'x, 'x,   0,  8'b0 );
+    check( 'x, 'x, 'x,  'x,  'x );
+
+    t.test_case_end();
+  endtask
 
   //----------------------------------------------------------------------
   // main
@@ -123,10 +209,11 @@ module Top();
     t.test_bench_begin();
 
     if ((t.n <= 0) || (t.n == 1)) test_case_1_basic();
-
-    //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''
-    // Add calls to new test cases here
-    //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+    if ((t.n <= 0) || (t.n == 2)) test_case_2_no_enable();
+    if ((t.n <= 0) || (t.n == 3)) test_case_3_half_enable();
+    if ((t.n <= 0) || (t.n == 4)) test_case_4_alt_enable();
+    if ((t.n <= 0) || (t.n == 5)) test_case_5_random();
+    if ((t.n <= 0) || (t.n == 6)) test_case_6_xprop();
 
     t.test_bench_end();
   end

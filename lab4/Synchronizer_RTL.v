@@ -15,14 +15,21 @@ module Synchronizer_RTL
   (* keep=1 *) output logic q
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement a synchronizer using two DFF_RTLs
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  logic meta_stable;
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( clk );
-  `ECE2300_UNUSED( d );
-  `ECE2300_FLOATING( q );
+  DFF_RTL ff0
+  (
+    .clk(clk),
+    .d(d),
+    .q(meta_stable)
+  );
+
+  DFF_RTL ff1
+  (
+    .clk(clk),
+    .d(meta_stable),
+    .q(q)
+  );
 
 endmodule
 
