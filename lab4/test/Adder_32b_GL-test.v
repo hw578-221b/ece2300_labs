@@ -96,11 +96,11 @@ module Top();
   endtask
 
   //----------------------------------------------------------------------
-  // test_case_3_directed_16b_carry
+  // test_case_3_directed_carry
   //----------------------------------------------------------------------
 
-  task test_case_3_directed_16b_carry();
-    t.test_case_begin( "test_case_3_directed_16b_carry" );
+  task test_case_3_directed_carry();
+    t.test_case_begin( "test_case_3_directed_carry" );
 
     //     in0        in1        sum
     check( 32'd65535, 32'd1,     32'd65536);
@@ -150,7 +150,7 @@ module Top();
 
     if ((t.n <= 0) || (t.n == 1)) test_case_1_basic();
     if ((t.n <= 0) || (t.n == 2)) test_case_2_directed_all_ones();
-    if ((t.n <= 0) || (t.n == 3)) test_case_3_directed_16b_carry();
+    if ((t.n <= 0) || (t.n == 3)) test_case_3_directed_carry();
     if ((t.n <= 0) || (t.n == 4)) test_case_4_random();
     if ((t.n <= 0) || (t.n == 5)) test_case_5_xprop();
 

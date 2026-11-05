@@ -79,25 +79,166 @@ module Top();
     t.test_case_end();
   endtask
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Add directed, random, xprop test cases
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  //----------------------------------------------------------------------
+  // test_case_2_directed_zero
+  //----------------------------------------------------------------------
+
+  task test_case_2_directed_zero();
+    t.test_case_begin( "test_case_2_directed_zero" );
+
+    //     in0             in1             prod
+    check( 32'd1234,       32'd0,          32'd0 );
+    check( 32'd0,          32'd1234,       32'd0 );
+    check( 32'd65535,      32'd0,          32'd0 );
+    check( 32'd0,          32'd65535,      32'd0 );
+    check( 32'd4294967295, 32'd0,          32'd0 );
+    check( 32'd0,          32'd4294967295, 32'd0 );
+
+    t.test_case_end();
+  endtask
 
   //----------------------------------------------------------------------
-  // main
+  // test_case_3_directed_identity
   //----------------------------------------------------------------------
+
+  task test_case_3_directed_identity();
+    t.test_case_begin( "test_case_3_directed_identity" );
+
+    //     in0             in1             prod
+    check( 32'd1234,       32'd1,          32'd1234 );
+    check( 32'd1,          32'd1234,       32'd1234 );
+    check( 32'd65535,      32'd1,          32'd65535 );
+    check( 32'd1,          32'd65535,      32'd65535 );
+    check( 32'd4294967295, 32'd1,          32'd4294967295 );
+    check( 32'd1,          32'd4294967295, 32'd4294967295 );
+
+    t.test_case_end();
+  endtask
+
+  //----------------------------------------------------------------------
+  // test_case_4_directed_small
+  //----------------------------------------------------------------------
+
+  task test_case_4_directed_small();
+    t.test_case_begin( "test_case_4_directed_small" );
+
+    //     in0       in1       prod
+    check( 32'd1,    32'd2,    32'd2 );
+    check( 32'd2,    32'd1,    32'd2 );
+    check( 32'd1234, 32'd2,    32'd2468 );
+    check( 32'd1,    32'd3,    32'd3 );
+    check( 32'd1222, 32'd3,    32'd3666 );
+    check( 32'd1234, 32'd3,    32'd3702 );
+    check( 32'd3,    32'd1234, 32'd3702 );
+
+    t.test_case_end();
+  endtask
+
+  //----------------------------------------------------------------------
+  // test_case_5_directed_upper_bits
+  //----------------------------------------------------------------------
+
+  task test_case_5_directed_upper_bits();
+    t.test_case_begin( "test_case_5_directed_upper_bits" );
+
+    //     in0             in1       prod
+    check( 32'd65535,      32'd2,    32'd131070 );
+    check( 32'd65535,      32'd3,    32'd196605 );
+    check( 32'd65536,      32'd1,    32'd65536 );
+    check( 32'd65536,      32'd2,    32'd131072 );
+    check( 32'd1048576,    32'd4,    32'd4194304 );
+    check( 32'd2147483648, 32'd1,    32'd2147483648 );
+
+    t.test_case_end();
+  endtask
+
+  //----------------------------------------------------------------------
+  // test_case_6_directed_overflow
+  //----------------------------------------------------------------------
+
+  task test_case_6_directed_overflow();
+    t.test_case_begin( "test_case_6_directed_overflow" );
+
+    //     in0             in1             prod
+    check( 32'd4294967295, 32'd2,          32'd4294967294 );
+    check( 32'd4294967295, 32'd3,          32'd4294967293 );
+    check( 32'd4294967295, 32'd4294967295, 32'd1 );
+    check( 32'd2147483648, 32'd2,          32'd0 );
+    check( 32'd65536,      32'd65536,      32'd0 );
+    check( 32'd4294967294, 32'd2,          32'd4294967292 );
+
+    t.test_case_end();
+  endtask
+
+  //----------------------------------------------------------------------
+  // test_case_7_directed_cross_products
+  //----------------------------------------------------------------------
+
+  task test_case_7_directed_cross_products();
+    t.test_case_begin( "test_case_7_directed_cross_products" );
+
+    //     in0        in1        prod
+    check( 32'd65535, 32'd65535, 32'd4294836225 );
+    check( 32'd65536, 32'd65535, 32'd4294901760 );
+    check( 32'd65535, 32'd65536, 32'd4294901760 );
+    check( 32'd65537, 32'd65537, 32'd131073 );
+    check( 32'd65535, 32'd65537, 32'd4294967295 );
+    check( 32'd65537, 32'd65535, 32'd4294967295 );
+
+    t.test_case_end();
+  endtask
+
+  //----------------------------------------------------------------------
+  // test_case_8_random
+  //----------------------------------------------------------------------
+
+  task test_case_8_random();
+    logic [31:0] rand_in0, rand_in1, rand_prod;
+
+    t.test_case_begin( "test_case_8_random" );
+
+    for(int i=0; i<100; i++) begin
+      rand_in0 = 32'($urandom(t.seed));
+      rand_in1 = 32'($urandom(t.seed));
+      rand_prod = rand_in0 * rand_in1;
+
+      check( rand_in0, rand_in1, rand_prod );
+    end
+
+    t.test_case_end();
+  endtask
+
+  //----------------------------------------------------------------------
+  // test_case_9_xprop
+  //----------------------------------------------------------------------
+
+  task test_case_9_xprop();
+    t.test_case_begin( "test_case_9_xprop" );
+
+    //     in0    in1    prod
+    check( 32'bx, 32'bx, 32'bx );
+
+    t.test_case_end();
+  endtask
+
+  //------------------------------------------------------------------------
+  // main
+  //------------------------------------------------------------------------
 
   initial begin
     t.test_bench_begin();
 
     if ((t.n <= 0) || (t.n == 1)) test_case_1_basic();
-
-    //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''
-    // Add calls to new test cases here
-    //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+    if ((t.n <= 0) || (t.n == 2)) test_case_2_directed_zero();
+    if ((t.n <= 0) || (t.n == 3)) test_case_3_directed_identity();
+    if ((t.n <= 0) || (t.n == 4)) test_case_4_directed_small();
+    if ((t.n <= 0) || (t.n == 5)) test_case_5_directed_upper_bits();
+    if ((t.n <= 0) || (t.n == 6)) test_case_6_directed_overflow();
+    if ((t.n <= 0) || (t.n == 7)) test_case_7_directed_cross_products();
+    if ((t.n <= 0) || (t.n == 8)) test_case_8_random();
+    if ((t.n <= 0) || (t.n == 9)) test_case_9_xprop();
 
     t.test_bench_end();
   end
 
 endmodule
-
