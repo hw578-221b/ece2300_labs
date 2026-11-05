@@ -19,18 +19,18 @@ module Synchronizer_RTL
 
   DFF_RTL ff0
   (
-    .clk(clk),
-    .d(d),
-    .q(meta_stable)
+    .clk (clk),
+    .d   (d),
+    .q   (meta_stable)
   );
 
   DFF_RTL ff1
   (
-    .clk(clk),
-    .d(meta_stable),
-    .q(q)
+    .clk (clk),
+    .d   (meta_stable),
+    .q   (q)
   );
 
 endmodule
 
-`endif /* SYNCHRONIZER_RTL_V */
+`endif  /* SYNCHRONIZER_RTL_V */

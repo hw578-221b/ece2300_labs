@@ -26,18 +26,32 @@ module ALU_32b
   (* keep=1 *) output logic [31:0] out
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement 32-bit ALU using structural modeling
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Compose a GL adder, RTL equality comparator, RTL mux
+  wire [31:0] sum;
+  wire        eq;
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( in0 );
-  `ECE2300_UNUSED( in1 );
-  `ECE2300_UNUSED( op );
-  `ECE2300_FLOATING( out );
+  Adder_32b_GL adder
+  (
+    .in0 (in0),
+    .in1 (in1),
+    .sum (sum)
+  );
+
+  EqComparator_32b_RTL equal
+  (
+    .in0 (in0),
+    .in1 (in1),
+    .eq  (eq)
+  );
+
+  Mux2_32b_RTL mux
+  (
+    .in0 (sum),
+    .in1 ({31'b0, eq}),
+    .sel (op),
+    .out (out)
+  );
 
 endmodule
 
-`endif /* ALU_32B_V */
+`endif  /* ALU_32B_V */
 

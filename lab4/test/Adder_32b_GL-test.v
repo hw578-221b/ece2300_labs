@@ -77,22 +77,82 @@ module Top();
     t.test_case_end();
   endtask
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Add directed, random, xprop test cases
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  //----------------------------------------------------------------------
+  // test_case_2_directed_all_ones
+  //----------------------------------------------------------------------
+
+  task test_case_2_directed_all_ones();
+    t.test_case_begin( "test_case_2_directed_all_ones" );
+
+    //     in0                                   in1    
+    check( 32'b11111111111111111111111111111111, 32'b0,
+      32'b11111111111111111111111111111111);
+    check( 32'b0,                                32'b11111111111111111111111111111111,
+      32'b11111111111111111111111111111111);
+    check( 32'b11111111111111111111111111111111, 32'b11111111111111111111111111111111,
+      32'b11111111111111111111111111111110);
+
+    t.test_case_end();
+  endtask
 
   //----------------------------------------------------------------------
-  // main
+  // test_case_3_directed_16b_carry
   //----------------------------------------------------------------------
+
+  task test_case_3_directed_16b_carry();
+    t.test_case_begin( "test_case_3_directed_16b_carry" );
+
+    //     in0        in1        sum
+    check( 32'd65535, 32'd1,     32'd65536);
+    check( 32'd65534, 32'd2,     32'd65536);
+    check( 32'd65534, 32'd1,     32'd65535);
+    check( 32'd65535, 32'd65535, 32'd131070);
+
+    t.test_case_end();
+  endtask
+
+  //----------------------------------------------------------------------
+  // test_case_4_random
+  //----------------------------------------------------------------------
+
+  task test_case_4_random();
+
+    logic [31:0] random_in0, random_in1, random_sum;
+
+    t.test_case_begin("test_case_4_random");
+
+    for (int i=0; i<50; i=i+1) begin
+      random_in0 = 32'($urandom(t.seed));
+      random_in1 = 32'($urandom(t.seed));
+      random_sum = random_in0 + random_in1;
+
+      check (random_in0, random_in1, random_sum);
+    end
+
+    t.test_case_end();
+  endtask
+
+  //----------------------------------------------------------------------
+  // test_case_5_xprop
+  //----------------------------------------------------------------------
+
+  task test_case_5_xprop();
+    t.test_case_begin( "test_case_5_xprop" );
+
+    //     in0    in1    sum
+    check( 32'dx, 32'dx, 32'dx);
+
+    t.test_case_end();
+  endtask
 
   initial begin
     t.test_bench_begin();
 
     if ((t.n <= 0) || (t.n == 1)) test_case_1_basic();
-
-    //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''
-    // Add calls to new test cases here
-    //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+    if ((t.n <= 0) || (t.n == 2)) test_case_2_directed_all_ones();
+    if ((t.n <= 0) || (t.n == 3)) test_case_3_directed_16b_carry();
+    if ((t.n <= 0) || (t.n == 4)) test_case_4_random();
+    if ((t.n <= 0) || (t.n == 5)) test_case_5_xprop();
 
     t.test_bench_end();
   end

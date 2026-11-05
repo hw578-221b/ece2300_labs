@@ -19,13 +19,13 @@ module EdgeDetector_RTL
 
   DFF_RTL ff
   (
-    .clk(clk),
-    .d(d),
-    .q(prev_value)
+    .clk (clk),
+    .d   (d),
+    .q   (prev_value)
   );
 
   assign pos_edge = !prev_value && d;
 
 endmodule
 
-`endif /* EDGE_DETECTOR_RTL_V */
+`endif  /* EDGE_DETECTOR_RTL_V */

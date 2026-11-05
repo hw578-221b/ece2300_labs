@@ -15,16 +15,27 @@ module Adder_32b_GL
   (* keep=1 *) output wire [31:0] sum
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement 32-bit adder using two 16-bit GL carry select adders
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  wire carry, unused;
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( in0 );
-  `ECE2300_UNUSED( in1 );
-  `ECE2300_FLOATING( sum );
+  AdderCarrySelect_16b_GL adder0
+  (
+    .in0  (in0[15:0]),
+    .in1  (in1[15:0]),
+    .cin  (1'b0),
+    .sum  (sum[15:0]),
+    .cout (carry)
+  );
+
+  AdderCarrySelect_16b_GL adder1
+  (
+    .in0  (in0[31:16]),
+    .in1  (in1[31:16]),
+    .cin  (carry),
+    .sum  (sum[31:16]),
+    .cout (unused)
+  );
 
 endmodule
 
-`endif /* ADDER_32B_GL_V */
+`endif  /* ADDER_32B_GL_V */
 

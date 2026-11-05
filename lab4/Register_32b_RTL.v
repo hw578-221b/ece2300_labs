@@ -16,20 +16,18 @@ module Register_32b_RTL
   (* keep=1 *) output logic [31:0] q
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement a 32-bit register using RTL
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // You _must_ use a single always_ff block for you RTL modeling. You
-  // cannot use any explicit gate-level modeling.
-
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( clk );
-  `ECE2300_UNUSED( rst );
-  `ECE2300_UNUSED( en );
-  `ECE2300_UNUSED( d );
-  `ECE2300_FLOATING( q );
+  always_ff @(posedge clk) begin
+    if (rst) 
+      q <= 32'b0;
+    else if (!rst && en) 
+      q <= d;
+    else if (!rst && !en) 
+      q <= q;
+    else 
+      q <= 'x;
+  end
 
 endmodule
 
-`endif /* REGISTER_32B_RTL_V */
+`endif  /* REGISTER_32B_RTL_V */
 

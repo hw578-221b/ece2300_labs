@@ -14,16 +14,9 @@ module EqComparator_32b_RTL
   (* keep=1 *) output logic        eq
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement 32-bit equality comparator using an assign statement.
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( in0 );
-  `ECE2300_UNUSED( in1 );
-  `ECE2300_FLOATING( eq );
+  assign eq = in0 == in1;
 
 endmodule
 
-`endif /* EQ_COMPARATOR_32B_RTL_V */
+`endif  /* EQ_COMPARATOR_32B_RTL_V */
 
