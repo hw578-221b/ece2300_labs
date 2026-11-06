@@ -1,0 +1,67 @@
+#=========================================================================
+# lab4b-run-tests.yml
+#=========================================================================
+
+name: Lab 4B
+
+on: [push]
+
+jobs:
+  run_tests:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: 3.11
+
+      - name: Install verilator
+        run: |
+          wget --progress=dot:giga https://github.com/cornell-ece2300/github-actions-prebuild/raw/main/github-actions-verilator-5.050.tar.gz
+          tar -C ${HOME} -xzf github-actions-verilator-5.050.tar.gz
+          echo "${HOME}/verilator/bin" >> $GITHUB_PATH
+          echo "PKG_CONFIG_PATH=${HOME}/verilator/share/pkgconfig:${PKG_CONFIG_PATH}" >> $GITHUB_ENV
+
+      - name: Check verilator
+        run: |
+          which verilator
+          verilator --version
+          pkg-config --modversion verilator
+          pkg-config --cflags verilator
+
+      - name: Install iverilog
+        run: |
+          wget --progress=dot:giga https://github.com/cornell-ece2300/github-actions-prebuild/raw/main/github-actions-iverilog-13.0.tar.gz
+          tar -C ${HOME} -xzf github-actions-iverilog-13.0.tar.gz
+          echo "${HOME}/iverilog/bin" >> $GITHUB_PATH
+
+      - name: Check iverilog
+        run: |
+          which iverilog
+          iverilog -V
+
+      - name: Install Verible
+        run: |
+          wget --progress=dot:giga https://github.com/cornell-ece2300/github-actions-prebuild/raw/main/github-actions-ece2300-verible.tar.gz
+          tar -C ${HOME} -xzf github-actions-ece2300-verible.tar.gz
+          echo "${HOME}/verible/bin" >> $GITHUB_PATH
+
+      - name: Check Verible
+        run: |
+          which verible-verilog-lint
+          verible-verilog-lint --version
+          verible-verilog-lint --help_rules=forbid-special-blocks
+
+      - name: Install python packages
+        run: |
+          pip install --upgrade pip
+          pip install git+https://github.com/yaml/pyyaml
+
+      - name: Run sim tests
+        timeout-minutes: 10
+        run: |
+          mkdir -p build
+          cd build
+          ../configure
+          make check-lab4b-verbose SUMMARIZE_TESTS_FLAGS="-e"
