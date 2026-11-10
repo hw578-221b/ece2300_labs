@@ -112,6 +112,16 @@ rulesets:
     - restrict-assign-rhs
     - restrict-gate-primitives
 
+  RTL_Struct_With_Boolean:
+    - forbid-always-ff
+    - forbid-always-comb
+    - forbid-special-blocks
+    - restrict-port-connections
+    - forbid-logic-initialization
+    - forbid-gate-primitives
+    - forbid-nested-ternary
+    - forbid-one-bit-literal-ternary
+
 files:
   # Lab 1
   lab1/BinaryToBinCodedDec_GL.v:       GL
@@ -174,15 +184,15 @@ files:
   lab4/RegfileZ2r1w_32x32b_RTL.v:      RTL_Sequential
   lab4/EdgeDetector_RTL.v:             RTL_Combinational
   lab4/Synchronizer_RTL.v:             RTL_Struct
-  lab4/ShiftRegister_44b_RTL.v:        RTL_Combinational
+  lab4/ShiftRegister_8b_RTL.v:         RTL_Combinational
+  lab4/ShiftRegister_48b_RTL.v:        RTL_Struct
   lab4/SPI_RTL.v:                      RTL_Struct
-
   lab4/ProcScycleDpath.v:              RTL_Struct
   lab4/ProcScycleCtrl.v:               RTL_Control
   lab4/ProcScycle.v:                   RTL_Struct
-  lab4/MemoryBusDpath_RTL.v:           RTL_Struct
-  lab4/MemoryBusCtrl_RTL.v:            RTL_No_Always
-  lab4/MemoryBus_RTL.v:                RTL_Struct
+  lab4/MemoryBus_RTL.v:                RTL_Struct_With_Boolean
+  lab4/MemoryBusReadDataMux_RTL.v:     RTL_Always_Comb_Case
+  lab4/MemoryBusAddrDecoder_RTL.v:     RTL_Combinational
 
   # Lab 4C
   lab4/AccumXcelDpath.v:               RTL_Struct
