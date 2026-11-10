@@ -22,6 +22,9 @@ lab4b_srcs = \
   ProcScycleDpath.v \
   ProcScycleCtrl.v \
   ProcScycle.v \
+  MemoryBusAddrDecoder_RTL.v \
+  MemoryBusReadDataMux_RTL.v \
+  MemoryBus_RTL.v \
 
 lab4_srcs = \
   $(lab4a_srcs) \
@@ -53,6 +56,7 @@ lab4b_tests = \
   ProcFL-jr-test.v \
   ProcFL-bne-test.v \
   ProcFL-mix-test.v \
+  ProcFL-mmio-test.v \
   ProcScycle-addi-test.v \
   ProcScycle-add-test.v \
   ProcScycle-mul-test.v \
@@ -63,6 +67,12 @@ lab4b_tests = \
   ProcScycle-bne-test.v \
   ProcScycle-mix-test.v \
   ProcScycle-wait-test.v \
+  MemoryBusAddrDecoder_RTL-test.v \
+  MemoryBusReadDataMux_RTL-test.v \
+  MemoryBus_RTL-test.v \
+  ProcScycle-bus-test.v \
+  ProcScycle-bus-mmio-test.v \
+  ProcScycle-bus-spi-test.v \
 
 lab4_tests = \
   $(lab4a_tests) \
@@ -74,21 +84,6 @@ $(eval $(call check_part,lab4a))
 $(eval $(call check_part,lab4b))
 $(eval $(call check_part,lab4))
 
-# lab4b_srcs = \
-#   MemoryBusAddrDecoder_RTL.v \
-#   MemoryBusDataMux_RTL.v \
-#   MemoryBusDpath_RTL.v \
-#   MemoryBusCtrl_RTL.v \
-#   MemoryBus_RTL.v \
-#
-# lab4b_tests = \
-#   ProcScycle-bus-test.v \
-#   ProcScycle-bus-spi-test.v \
-#   ProcScycle-mmio-test.v \
-#   MemoryBusAddrDecoder_RTL-test.v \
-#   MemoryBusDataMux_RTL-test.v \
-#   MemoryBus_RTL-test.v \
-#
 # lab4c_srcs = \
 #   AccumXcelDpath.v \
 #   AccumXcelCtrl.v \

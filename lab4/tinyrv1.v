@@ -15,6 +15,8 @@
 `ifndef TINYRV1_ASM_V
 `define TINYRV1_ASM_V
 
+`include "ece2300/ece2300-misc.v"
+
 //------------------------------------------------------------------------
 // Instruction fields
 //------------------------------------------------------------------------
@@ -469,7 +471,8 @@ module TinyRV1();
 
     if ((|(asm ^ asm)) == 1'b0);
     else begin
-      $display( " ERROR: Could not assemble \"%s\"\n", str );
+      $display( `ECE2300_RED, "FAILED", `ECE2300_RESET,
+                "\n\n TinyRV1 Assembler Error: Could not assemble \"%s\"\n", str );
       $finish;
     end
 

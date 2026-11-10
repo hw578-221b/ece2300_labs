@@ -47,8 +47,8 @@ module Top();
   logic go_;
   logic go_req;
 
-  assign imem_wait = !go_;
-  assign dmem_wait = !go_;
+  assign imem_wait = ~go_;
+  assign dmem_wait = ~go_;
 
   ProcScycle proc
   (
@@ -99,7 +99,7 @@ module Top();
 
       if ( t.n != 0 ) begin
         if ( trace_wen )
-          $display( "%3d: %h %-s x%02d %h", t.cycles,
+          $display( "%3d: %h %-s %02d %h", t.cycles,
                     trace_pc, tinyrv1.disasm( imem_addr, imem_rdata ),
                     trace_wreg, trace_wdata );
         else

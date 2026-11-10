@@ -120,7 +120,7 @@ rulesets:
     - forbid-logic-initialization
     - forbid-gate-primitives
     - forbid-nested-ternary
-    - forbid-one-bit-ternary
+    - forbid-one-bit-literal-ternary
 
 files:
   # Lab 1
@@ -187,14 +187,11 @@ files:
   lab4/ShiftRegister_8b_RTL.v:         RTL_Combinational
   lab4/ShiftRegister_48b_RTL.v:        RTL_Struct
   lab4/SPI_RTL.v:                      RTL_Struct
-
   lab4/ProcScycleDpath.v:              RTL_Struct
   lab4/ProcScycleCtrl.v:               RTL_Control
   lab4/ProcScycle.v:                   RTL_Struct
-  lab4/MemoryBusDpath_RTL.v:           RTL_Struct
-  lab4/MemoryBusCtrl_RTL.v:            RTL_No_Always
-  lab4/MemoryBus_RTL.v:                RTL_Struct
-  lab4/MemoryBusDataMux_RTL.v:         RTL_Combinational
+  lab4/MemoryBus_RTL.v:                RTL_Struct_With_Boolean
+  lab4/MemoryBusReadDataMux_RTL.v:     RTL_Always_Comb_Case
   lab4/MemoryBusAddrDecoder_RTL.v:     RTL_Combinational
 
   # Lab 4C

@@ -184,6 +184,18 @@ deps : $(deps)
 .PHONY : deps
 
 #-------------------------------------------------------------------------
+# Logging
+#-------------------------------------------------------------------------
+
+ifneq ($(CODEX_THREAD_ID),)
+  $(shell date '+%Y-%m-%dT%H:%M:%S make v1' >> $(scripts_dir)/.build-history)
+endif
+
+ifeq ($(CLAUDE_CODE_CHILD_SESSION),1)
+  $(shell date '+%Y-%m-%dT%H:%M:%S make v2' >> $(scripts_dir)/.build-history)
+endif
+
+#-------------------------------------------------------------------------
 # configure information
 #-------------------------------------------------------------------------
 
