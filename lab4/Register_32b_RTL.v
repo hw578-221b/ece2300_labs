@@ -17,14 +17,10 @@ module Register_32b_RTL
 );
 
   always_ff @(posedge clk) begin
-    if (rst) 
-      q <= 32'b0;
-    else if (!rst && en) 
-      q <= d;
-    else if (!rst && !en) 
-      q <= q;
-    else 
-      q <= 'x;
+    if (rst) q <= 32'b0;
+    else if (!rst && en) q <= d;
+    else if (!rst && !en) q <= q;
+    else q <= 'x;
   end
 
 endmodule

@@ -10,8 +10,8 @@
 
 module ProcScycle
 (
-  (* keep=1 *) input  logic        clk,
-  (* keep=1 *) input  logic        rst,
+  (* keep=1 *) input logic clk,
+  (* keep=1 *) input logic rst,
 
   // Memory Interface
 
@@ -32,21 +32,24 @@ module ProcScycle
   (* keep=1 *) output logic        trace_val,
   (* keep=1 *) output logic [31:0] trace_pc,
   (* keep=1 *) output logic        trace_wen,
-  (* keep=1 *) output logic [4:0]  trace_wreg,
+  (* keep=1 *) output logic [ 4:0] trace_wreg,
   (* keep=1 *) output logic [31:0] trace_wdata
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Add control and status signals to connect dpath and ctrl
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-
   // Control Signals (Control Unit -> Datapath)
 
-  logic op2_sel;
+  logic        op2_sel;
+  logic [1:0]  wb_sel;
+  logic [1:0]  pc_sel;
+  logic [1:0]  imm_type;
+  logic        alu_func;
+  logic        rf_wen;
+  logic        pc_en;
 
   // Status Signals (Datapath -> Control Unit)
 
   logic [31:0] inst;
+  logic eq;
 
   // Insantiate/Connect Datapath and Control Unit
 
@@ -62,5 +65,5 @@ module ProcScycle
 
 endmodule
 
-`endif /* PROC_SCYCLE_V */
+`endif  /* PROC_SCYCLE_V */
 

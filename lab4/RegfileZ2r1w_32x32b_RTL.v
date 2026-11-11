@@ -28,12 +28,9 @@ module RegfileZ2r1w_32x32b_RTL
   logic [31:0] m[32];
 
   always_ff @(posedge clk) begin
-    if (wen && (waddr != 5'd0)) 
-      m[waddr] <= wdata;
-    else if (!wen || (waddr == 5'd0)) 
-      m[waddr] <= m[waddr];
-    else 
-      m[waddr] <= 'x;
+    if (wen && (waddr != 5'd0)) m[waddr] <= wdata;
+    else if (!wen || (waddr == 5'd0)) m[waddr] <= m[waddr];
+    else m[waddr] <= 'x;
   end
 
   assign rdata0 = (raddr0 == 5'd0) ? 32'b0 : m[raddr0];

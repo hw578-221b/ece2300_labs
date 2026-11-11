@@ -27,18 +27,18 @@ module MemoryBusAddrDecoder_RTL
   // You can only use assign statements. Do not use an always block.
 
   // remove these lines before starting your implementation
-  `ECE2300_UNUSED( addr );
-  `ECE2300_FLOATING( sel_mem );
-  `ECE2300_FLOATING( sel_in0 );
-  `ECE2300_FLOATING( sel_in1 );
-  `ECE2300_FLOATING( sel_in2 );
-  `ECE2300_FLOATING( sel_in3 );
-  `ECE2300_FLOATING( sel_out0 );
-  `ECE2300_FLOATING( sel_out1 );
-  `ECE2300_FLOATING( sel_out2 );
-  `ECE2300_FLOATING( sel_out3 );
+  `ECE2300_UNUSED(addr);
+  `ECE2300_FLOATING(sel_mem);
+  `ECE2300_FLOATING(sel_in0);
+  `ECE2300_FLOATING(sel_in1);
+  `ECE2300_FLOATING(sel_in2);
+  `ECE2300_FLOATING(sel_in3);
+  `ECE2300_FLOATING(sel_out0);
+  `ECE2300_FLOATING(sel_out1);
+  `ECE2300_FLOATING(sel_out2);
+  `ECE2300_FLOATING(sel_out3);
 
 endmodule
 
-`endif /* MEMORY_BUS_ADDR_DECODER_V */
+`endif  /* MEMORY_BUS_ADDR_DECODER_V */
 
