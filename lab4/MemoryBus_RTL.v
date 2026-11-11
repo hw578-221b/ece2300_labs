@@ -60,47 +60,108 @@ module MemoryBus_RTL
   (* keep=1 *) output logic [31:0] out3
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement the memory bus
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
   // You should instantiate a Mux2_32b_RTL, MemoryBusAddrDecoder_RTL,
   // four Register_32b_RTL (for the output registers), and a
   // MemoryBusReadDataMux_RTL. You can also use assign statements with
   // simple Boolean operators (~ | & ^). You cannot use more complex
   // operators nor always blocks.
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED(clk);
-  `ECE2300_UNUSED(rst);
-  `ECE2300_UNUSED(hmem_val);
-  `ECE2300_UNUSED(hmem_addr);
-  `ECE2300_UNUSED(hmem_wdata);
-  `ECE2300_UNUSED(imem_val);
-  `ECE2300_UNUSED(imem_addr);
-  `ECE2300_FLOATING(imem_rdata);
-  `ECE2300_UNUSED(dmem_val);
-  `ECE2300_UNUSED(dmem_type);
-  `ECE2300_UNUSED(dmem_addr);
-  `ECE2300_UNUSED(dmem_wdata);
-  `ECE2300_FLOATING(dmem_rdata);
-  `ECE2300_FLOATING(mem0_val);
-  `ECE2300_FLOATING(mem0_type);
-  `ECE2300_FLOATING(mem0_addr);
-  `ECE2300_FLOATING(mem0_wdata);
-  `ECE2300_UNUSED(mem0_rdata);
-  `ECE2300_FLOATING(mem1_val);
-  `ECE2300_FLOATING(mem1_type);
-  `ECE2300_FLOATING(mem1_addr);
-  `ECE2300_FLOATING(mem1_wdata);
-  `ECE2300_UNUSED(mem1_rdata);
-  `ECE2300_UNUSED(in0);
-  `ECE2300_UNUSED(in1);
-  `ECE2300_UNUSED(in2);
-  `ECE2300_UNUSED(in3);
-  `ECE2300_FLOATING(out0);
-  `ECE2300_FLOATING(out1);
-  `ECE2300_FLOATING(out2);
-  `ECE2300_FLOATING(out3);
+  assign mem0_val = hmem_val && imem_val;
+
+  Mux2_32b_RTL mem0_addr_mux
+  (
+    .in0(imem_addr),
+    .in1(hmem_addr),
+    .sel(hmem_val),
+    .out(mem0_addr)
+  );
+
+  assign mem0_type = hmem_val;
+  assign mem0_wdata = hmem_wdata;
+  assign imem_rdata = mem0_rdata;
+
+  logic sel_mem;
+  logic sel_in0;
+  logic sel_in1;
+  logic sel_in2;
+  logic sel_in3;
+
+  logic sel_out0;
+  logic sel_out1;
+  logic sel_out2;
+  logic sel_out3;
+  
+  MemoryBusAddrDecoder_RTL addr_decode
+  (
+    .addr(dmem_addr),    
+    .sel_out0(sel_out0),
+    .sel_out1(sel_out1),
+    .sel_out2(sel_out2),
+    .sel_out3(sel_out3),
+
+    .*
+  );
+
+  MemoryBusReadDataMux_RTL rdata_mux
+  (
+    .mem(mem1_rdata),    
+    .in0(in0),    
+    .in1(in1),    
+    .in2(in2),    
+    .in3(in3),    
+    .out(dmem_rdata),
+
+    .*   
+  );
+
+  logic dmem_wr_req;
+  assign dmem_wr_req = dmem_val && dmem_type;
+
+  logic out0_reg_en, out1_reg_en, out2_reg_en, out3_reg_en;
+  assign out0_reg_en = dmem_wr_req && sel_out0;
+  assign out1_reg_en = dmem_wr_req && sel_out1;
+  assign out2_reg_en = dmem_wr_req && sel_out2;
+  assign out3_reg_en = dmem_wr_req && sel_out3;
+
+  Register_32b_RTL out0_reg
+  (
+    .clk(clk),
+    .rst(rst),
+    .en(out0_reg_en), 
+    .d(dmem_wdata),  
+    .q(out0)   
+  );
+
+  Register_32b_RTL out1_reg
+  (
+    .clk(clk),
+    .rst(rst),
+    .en(out1_reg_en), 
+    .d(dmem_wdata),  
+    .q(out1)   
+  );
+
+  Register_32b_RTL out2_reg
+  (
+    .clk(clk),
+    .rst(rst),
+    .en(out2_reg_en), 
+    .d(dmem_wdata),  
+    .q(out2)   
+  );
+
+  Register_32b_RTL out3_reg
+  (
+    .clk(clk),
+    .rst(rst),
+    .en(out3_reg_en), 
+    .d(dmem_wdata),  
+    .q(out3)   
+  );
+
+  assign mem0_val = dmem_val && sel_mem;
+  assign mem1_type = dmem_type;
+  assign mem1_addr = dmem_addr;
 
 endmodule
 

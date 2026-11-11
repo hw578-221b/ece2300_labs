@@ -21,22 +21,19 @@ module MemoryBusAddrDecoder_RTL
   (* keep=1 *) output logic        sel_out3
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement the memory bus address decoder
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
   // You can only use assign statements. Do not use an always block.
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED(addr);
-  `ECE2300_FLOATING(sel_mem);
-  `ECE2300_FLOATING(sel_in0);
-  `ECE2300_FLOATING(sel_in1);
-  `ECE2300_FLOATING(sel_in2);
-  `ECE2300_FLOATING(sel_in3);
-  `ECE2300_FLOATING(sel_out0);
-  `ECE2300_FLOATING(sel_out1);
-  `ECE2300_FLOATING(sel_out2);
-  `ECE2300_FLOATING(sel_out3);
+  assign sel_mem = ~|(addr >> 8);
+
+  assign sel_in0 = (addr == 32'd512);
+  assign sel_in1 = (addr == 32'd516);
+  assign sel_in2 = (addr == 32'd520);
+  assign sel_in3 = (addr == 32'd524);
+
+  assign sel_out0 = (addr == 32'd528);
+  assign sel_out1 = (addr == 32'd532);
+  assign sel_out2 = (addr == 32'd536);
+  assign sel_out3 = (addr == 32'd540);
 
 endmodule
 

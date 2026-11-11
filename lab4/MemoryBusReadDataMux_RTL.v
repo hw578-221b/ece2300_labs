@@ -22,23 +22,22 @@ module MemoryBusReadDataMux_RTL
   (* keep=1 *) output logic [31:0] out
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement the memory bus read data mux
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
   // You should use an always block with a case statement.
 
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED(mem);
-  `ECE2300_UNUSED(in0);
-  `ECE2300_UNUSED(in1);
-  `ECE2300_UNUSED(in2);
-  `ECE2300_UNUSED(in3);
-  `ECE2300_UNUSED(sel_mem);
-  `ECE2300_UNUSED(sel_in0);
-  `ECE2300_UNUSED(sel_in1);
-  `ECE2300_UNUSED(sel_in2);
-  `ECE2300_UNUSED(sel_in3);
-  `ECE2300_FLOATING(out);
+  logic [4:0] state;
+  assign state = {sel_mem, sel_in0, sel_in1, sel_in2, sel_in3};
+
+  always_comb begin
+    case(state)
+      5'b10000: out = mem;
+      5'b01000: out = in0;
+      5'b00100: out = in1;
+      5'b00010: out = in2;
+      5'b00001: out = in3;
+
+      default:  out = 32'b0;
+    endcase
+  end
 
 endmodule
 
