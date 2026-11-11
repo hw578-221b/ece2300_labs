@@ -23,7 +23,7 @@ module MemoryBusAddrDecoder_RTL
 
   // You can only use assign statements. Do not use an always block.
 
-  assign sel_mem = ~|(addr >> 8);
+  assign sel_mem = ~|(addr >> 9);
 
   assign sel_in0 = (addr == 32'd512);
   assign sel_in1 = (addr == 32'd516);

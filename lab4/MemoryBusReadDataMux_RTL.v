@@ -35,7 +35,7 @@ module MemoryBusReadDataMux_RTL
       5'b00010: out = in2;
       5'b00001: out = in3;
 
-      default:  out = 32'b0;
+      default:  out = 'x;
     endcase
   end
 

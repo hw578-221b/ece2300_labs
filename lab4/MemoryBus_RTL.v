@@ -66,7 +66,7 @@ module MemoryBus_RTL
   // simple Boolean operators (~ | & ^). You cannot use more complex
   // operators nor always blocks.
 
-  assign mem0_val = hmem_val && imem_val;
+  assign mem0_val = hmem_val || imem_val;
 
   Mux2_32b_RTL mem0_addr_mux
   (
@@ -159,9 +159,10 @@ module MemoryBus_RTL
     .q(out3)   
   );
 
-  assign mem0_val = dmem_val && sel_mem;
+  assign mem1_val = dmem_val && sel_mem;
   assign mem1_type = dmem_type;
   assign mem1_addr = dmem_addr;
+  assign mem1_wdata = dmem_wdata;
 
 endmodule
 
