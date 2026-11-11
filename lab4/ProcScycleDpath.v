@@ -52,6 +52,29 @@ module ProcScycleDpath
 );
 
   logic [31:0] pc_next;
+  logic [31:0] pc;
+  logic [31:0] pc_p4;
+
+  logic [4:0] rs1;
+  logic [4:0] rs2;
+
+  logic [4:0] rd;
+
+  logic [31:0] rf_wdata;
+  logic [31:0] rf_rdata0;
+  logic [31:0] rf_rdata1;
+
+  logic [31:0] op2_data;
+
+  logic [31:0] immgen_imm;
+
+  logic [31:0] addr;
+
+  logic [31:0] alu_out;
+
+  logic [31:0] wb_out;
+
+  // PC mux
 
   Mux4_32b_RTL pc_mux
   (
@@ -63,7 +86,7 @@ module ProcScycleDpath
     .out (pc_next)
   );
 
-  logic [31:0] pc;
+  // PC Register
 
   Register_32b_RTL pc_reg
   (
@@ -78,8 +101,6 @@ module ProcScycleDpath
 
   // PC+4 Adder
 
-  logic [31:0] pc_p4;
-
   Adder_32b_GL pc_adder
   (
     .in0 (pc),
@@ -91,19 +112,11 @@ module ProcScycleDpath
 
   assign inst = imem_rdata;
 
-  logic [4:0] rs1;
-  logic [4:0] rs2;
-  logic [4:0] rd;
-
   assign rs1 = inst[19:15];
   assign rs2 = inst[24:20];
   assign rd  = inst[11:7];
 
   // Register File
-
-  logic [31:0] rf_wdata;
-  logic [31:0] rf_rdata0;
-  logic [31:0] rf_rdata1;
 
   RegfileZ2r1w_32x32b_RTL rf
   (
@@ -122,8 +135,6 @@ module ProcScycleDpath
 
   // Immediate Generation
 
-  logic [31:0] immgen_imm;
-
   ImmGen_RTL immgen
   (
     .inst     (imem_rdata),
@@ -131,7 +142,7 @@ module ProcScycleDpath
     .imm      (immgen_imm)
   );
 
-  logic [31:0] addr;
+  // Immediate adder
 
   Adder_32b_GL adder
   (
@@ -142,8 +153,6 @@ module ProcScycleDpath
 
   // Op2 Mux
 
-  logic [31:0] op2_data;
-
   Mux2_32b_RTL op2_mux
   (
     .in0 (rf_rdata1),
@@ -153,8 +162,6 @@ module ProcScycleDpath
   );
 
   // ALU
-
-  logic [31:0] alu_out;
 
   ALU_32b alu
   (
@@ -181,8 +188,6 @@ module ProcScycleDpath
   assign dmem_wdata = rf_rdata1;
 
   // wb mux
-
-  logic [31:0] wb_out;
 
   Mux4_32b_RTL wb_mux
   (
