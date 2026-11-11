@@ -46,8 +46,9 @@ module TestMemory
   //----------------------------------------------------------------------
   // Memory Array
   //----------------------------------------------------------------------
+  // We are organizing the memory as 128 rows with 4B per row
 
-  logic [31:0] m [2**7];
+  logic [31:0] m [128];
 
   //----------------------------------------------------------------------
   // Write Ports
@@ -89,7 +90,7 @@ module TestMemory
   always @( posedge clk ) begin
     if ( rst && mem0_val ) begin
       $display( `ECE2300_RED, "FAILED", `ECE2300_RESET,
-                "\n\n Test Memory Error: mem0_val should be low while rst is high\n" );
+                "\n\n Test Memory Error: mem0_val must be low while rst is high!\n" );
       $finish;
     end
   end
@@ -97,7 +98,7 @@ module TestMemory
   always @( posedge clk ) begin
     if ( rst && mem1_val ) begin
       $display( `ECE2300_RED, "FAILED", `ECE2300_RESET,
-                "\n\n Test Memory Error: mem1_val should be low while rst is high\n" );
+                "\n\n Test Memory Error: mem1_val must be low while rst is high!\n" );
       $finish;
     end
   end
@@ -110,7 +111,7 @@ module TestMemory
   always @( posedge clk ) begin
     if ( !rst && mem0_val === 'x) begin
       $display( `ECE2300_RED, "FAILED", `ECE2300_RESET,
-                "\n\n Test Memory Error: mem0_val cannot be 'x outside of rst\n" );
+                "\n\n Test Memory Error: mem0_val cannot be 'x outside of rst!\n" );
       $finish;
     end
   end
@@ -118,20 +119,20 @@ module TestMemory
   always @( posedge clk ) begin
     if ( !rst && mem1_val === 'x) begin
       $display( `ECE2300_RED, "FAILED", `ECE2300_RESET,
-                "\n\n Test Memory Error: mem1_val cannot be 'x outside of rst\n" );
+                "\n\n Test Memory Error: mem1_val cannot be 'x outside of rst!\n" );
       $finish;
     end
   end
 
   //----------------------------------------------------------------------
-  // Unaligned Access Check
+  // Unaligned Address Check
   //----------------------------------------------------------------------
   // Bottom two bits of address must always be zero
 
   always @( posedge clk ) begin
     if ( mem0_val && (mem0_addr[1:0] != 2'b00) ) begin
       $display( `ECE2300_RED, "FAILED", `ECE2300_RESET,
-                "\n\n Test Memory Error: mem0_addr 0x%0h is not word-aligned\n", mem0_addr );
+                "\n\n Test Memory Error: mem0_addr 0x%0h is not word-aligned!\n", mem0_addr );
       $finish;
     end
   end
@@ -139,20 +140,20 @@ module TestMemory
   always @( posedge clk ) begin
     if ( mem1_val && (mem1_addr[1:0] != 2'b00) ) begin
       $display( `ECE2300_RED, "FAILED", `ECE2300_RESET,
-                "\n\n Test Memory Error: mem1_addr 0x%0h is not word-aligned\n", mem1_addr );
+                "\n\n Test Memory Error: mem1_addr 0x%0h is not word-aligned!\n", mem1_addr );
       $finish;
     end
   end
 
   //----------------------------------------------------------------------
-  // Out-of-Range Access Check
+  // Out-of-Range Address Check
   //----------------------------------------------------------------------
-  // Cannot access addresses greater than or equal to 0x200
+  // Cannot access addresses >= 512
 
   always @( posedge clk ) begin
     if ( mem0_val && (mem0_addr >= 32'h200) ) begin
       $display( `ECE2300_RED, "FAILED", `ECE2300_RESET,
-                "\n\n Test Memory Error: mem0_addr 0x%0h is out of range\n", mem0_addr );
+                "\n\n Test Memory Error: mem0_addr 0x%0h is out of range!\n", mem0_addr );
       $finish;
     end
   end
@@ -160,7 +161,33 @@ module TestMemory
   always @( posedge clk ) begin
     if ( mem1_val && (mem1_addr >= 32'h200) ) begin
       $display( `ECE2300_RED, "FAILED", `ECE2300_RESET,
-                "\n\n Test Memory Error: mem1_addr 0x%0h is out of range\n", mem1_addr );
+                "\n\n Test Memory Error: mem1_addr 0x%0h is out of range!\n", mem1_addr );
+      $finish;
+    end
+  end
+
+  //----------------------------------------------------------------------
+  // Mem0 Address Check
+  //----------------------------------------------------------------------
+  // Cannot read addresses >= 256 using mem0 port
+
+  always @( posedge clk ) begin
+    if ( mem0_val && (mem0_type == 0) && (mem0_addr >= 256) ) begin
+      $display( `ECE2300_RED, "FAILED", `ECE2300_RESET,
+                "\n\n Test Memory Error: Cannot read from 0x%0h using mem0 port!\n", mem0_addr );
+      $finish;
+    end
+  end
+
+  //----------------------------------------------------------------------
+  // Mem1 Address Check
+  //----------------------------------------------------------------------
+  // Cannot access addresses < 256 using mem1 port
+
+  always @( posedge clk ) begin
+    if ( mem1_val && (mem1_addr < 256) ) begin
+      $display( `ECE2300_RED, "FAILED", `ECE2300_RESET,
+                "\n\n Test Memory Error: Cannot access 0x%0h using mem1 port!\n", mem1_addr );
       $finish;
     end
   end
