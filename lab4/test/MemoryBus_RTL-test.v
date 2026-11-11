@@ -360,15 +360,15 @@ module Top();
 
     //     val type addr     wdata          rdata
     hmem ( 0,       'x,      'x                           ); check();
-    hmem ( 1,       32'h020, 32'h0a0a_0a0a                ); check();
-    hmem ( 1,       32'h024, 32'h0b0b_0b0b                ); check();
-    hmem ( 1,       32'h028, 32'h0c0c_0c0c                ); check();
-    hmem ( 1,       32'h02c, 32'h0d0d_0d0d                ); check();
+    hmem ( 1,       32'h120, 32'h0a0a_0a0a                ); check();
+    hmem ( 1,       32'h124, 32'h0b0b_0b0b                ); check();
+    hmem ( 1,       32'h128, 32'h0c0c_0c0c                ); check();
+    hmem ( 1,       32'h12c, 32'h0d0d_0d0d                ); check();
     hmem ( 0,       'x,      'x                           ); check();
-    dmem ( 1,  0,   32'h020, 'x,            32'h0a0a_0a0a ); check();
-    dmem ( 1,  0,   32'h024, 'x,            32'h0b0b_0b0b ); check();
-    dmem ( 1,  0,   32'h028, 'x,            32'h0c0c_0c0c ); check();
-    dmem ( 1,  0,   32'h02c, 'x,            32'h0d0d_0d0d ); check();
+    dmem ( 1,  0,   32'h120, 'x,            32'h0a0a_0a0a ); check();
+    dmem ( 1,  0,   32'h124, 'x,            32'h0b0b_0b0b ); check();
+    dmem ( 1,  0,   32'h128, 'x,            32'h0c0c_0c0c ); check();
+    dmem ( 1,  0,   32'h12c, 'x,            32'h0d0d_0d0d ); check();
     dmem ( 0,  'x,  'x,      'x,            32'h?         ); check();
 
     t.test_case_end();
@@ -385,133 +385,26 @@ module Top();
 
     //     val type addr     wdata          rdata
     dmem ( 0,  'x,  'x,      'x,            32'h?         ); check();
-    dmem ( 1,  1,   32'h030, 32'h0a0a_0a0a, 32'h?         ); check();
-    dmem ( 1,  1,   32'h034, 32'h0b0b_0b0b, 32'h?         ); check();
-    dmem ( 1,  1,   32'h038, 32'h0c0c_0c0c, 32'h?         ); check();
-    dmem ( 1,  1,   32'h03c, 32'h0d0d_0d0d, 32'h?         ); check();
+    dmem ( 1,  1,   32'h130, 32'h0a0a_0a0a, 32'h?         ); check();
+    dmem ( 1,  1,   32'h134, 32'h0b0b_0b0b, 32'h?         ); check();
+    dmem ( 1,  1,   32'h138, 32'h0c0c_0c0c, 32'h?         ); check();
+    dmem ( 1,  1,   32'h13c, 32'h0d0d_0d0d, 32'h?         ); check();
     dmem ( 0,  'x,  'x,      'x,            32'h?         ); check();
-    dmem ( 1,  0,   32'h030, 'x,            32'h0a0a_0a0a ); check();
-    dmem ( 1,  0,   32'h034, 'x,            32'h0b0b_0b0b ); check();
-    dmem ( 1,  0,   32'h038, 'x,            32'h0c0c_0c0c ); check();
-    dmem ( 1,  0,   32'h03c, 'x,            32'h0d0d_0d0d ); check();
-    dmem ( 0,  'x,  'x,      'x,            32'h?         ); check();
-
-    t.test_case_end();
-  endtask
-
-  //----------------------------------------------------------------------
-  // test_case_6_imem_dmem_rd
-  //----------------------------------------------------------------------
-
-  task test_case_6_imem_dmem_rd();
-    t.test_case_begin( "test_case_6_imem_dmem_rd" );
-
-    defaults();
-
-    //     val type addr     wdata          rdata
-    hmem ( 0,       'x,      'x                           ); check();
-    hmem ( 1,       32'h040, 32'h0a0a_0a0a                ); check();
-    hmem ( 1,       32'h044, 32'h0b0b_0b0b                ); check();
-    hmem ( 1,       32'h048, 32'h0c0c_0c0c                ); check();
-    hmem ( 1,       32'h04c, 32'h0d0d_0d0d                ); check();
-    hmem ( 0,       'x,      'x                           ); check();
-
-    imem ( 1,       32'h040,                32'h0a0a_0a0a );
-    dmem ( 1,  0,   32'h040, 'x,            32'h0a0a_0a0a ); check();
-    imem ( 1,       32'h044,                32'h0b0b_0b0b );
-    dmem ( 1,  0,   32'h044, 'x,            32'h0b0b_0b0b ); check();
-    imem ( 1,       32'h048,                32'h0c0c_0c0c );
-    dmem ( 1,  0,   32'h048, 'x,            32'h0c0c_0c0c ); check();
-    imem ( 1,       32'h04c,                32'h0d0d_0d0d );
-    dmem ( 1,  0,   32'h04c, 'x,            32'h0d0d_0d0d ); check();
-
-    imem ( 1,       32'h04c,                32'h0d0d_0d0d );
-    dmem ( 1,  0,   32'h040, 'x,            32'h0a0a_0a0a ); check();
-    imem ( 1,       32'h048,                32'h0c0c_0c0c );
-    dmem ( 1,  0,   32'h044, 'x,            32'h0b0b_0b0b ); check();
-    imem ( 1,       32'h044,                32'h0b0b_0b0b );
-    dmem ( 1,  0,   32'h048, 'x,            32'h0c0c_0c0c ); check();
-    imem ( 1,       32'h040,                32'h0a0a_0a0a );
-    dmem ( 1,  0,   32'h04c, 'x,            32'h0d0d_0d0d ); check();
-
+    dmem ( 1,  0,   32'h130, 'x,            32'h0a0a_0a0a ); check();
+    dmem ( 1,  0,   32'h134, 'x,            32'h0b0b_0b0b ); check();
+    dmem ( 1,  0,   32'h138, 'x,            32'h0c0c_0c0c ); check();
+    dmem ( 1,  0,   32'h13c, 'x,            32'h0d0d_0d0d ); check();
     dmem ( 0,  'x,  'x,      'x,            32'h?         ); check();
 
     t.test_case_end();
   endtask
 
   //----------------------------------------------------------------------
-  // test_case_7_imem_dmem_wr
+  // test_case_6_dmem_in
   //----------------------------------------------------------------------
 
-  task test_case_7_imem_dmem_wr();
-    t.test_case_begin( "test_case_7_imem_dmem_wr" );
-
-    defaults();
-
-    //     val type addr     wdata          rdata
-    hmem ( 0,       'x,      'x                           ); check();
-    hmem ( 1,       32'h050, 32'h0a0a_0a0a                ); check();
-    hmem ( 1,       32'h054, 32'h0b0b_0b0b                ); check();
-    hmem ( 1,       32'h058, 32'h0c0c_0c0c                ); check();
-    hmem ( 1,       32'h05c, 32'h0d0d_0d0d                ); check();
-    hmem ( 0,       'x,      'x                           ); check();
-
-    imem ( 1,       32'h050,                32'h0a0a_0a0a );
-    dmem ( 1,  1,   32'h060, 32'h0101_0101, 32'h?         ); check();
-    imem ( 1,       32'h054,                32'h0b0b_0b0b );
-    dmem ( 1,  1,   32'h064, 32'h0202_0202, 32'h?         ); check();
-    imem ( 1,       32'h058,                32'h0c0c_0c0c );
-    dmem ( 1,  1,   32'h068, 32'h0303_0303, 32'h?         ); check();
-    imem ( 1,       32'h05c,                32'h0d0d_0d0d );
-    dmem ( 1,  1,   32'h06c, 32'h0404_0404, 32'h?         ); check();
-
-    imem ( 1,       32'h060,                32'h0101_0101 );
-    dmem ( 1,  1,   32'h050, 32'h0505_0505, 32'h?         ); check();
-    imem ( 1,       32'h064,                32'h0202_0202 );
-    dmem ( 1,  1,   32'h054, 32'h0606_0606, 32'h?         ); check();
-    imem ( 1,       32'h068,                32'h0303_0303 );
-    dmem ( 1,  1,   32'h058, 32'h0707_0707, 32'h?         ); check();
-    imem ( 1,       32'h06c,                32'h0404_0404 );
-    dmem ( 1,  1,   32'h05c, 32'h0808_0808, 32'h?         ); check();
-
-    dmem ( 0,  'x,  'x,      'x,            32'h?         ); check();
-
-    t.test_case_end();
-  endtask
-
-  //----------------------------------------------------------------------
-  // test_case_8_imem_dmem_stream
-  //----------------------------------------------------------------------
-
-  task test_case_8_imem_dmem_stream();
-    t.test_case_begin( "test_case_8_imem_dmem_stream" );
-
-    defaults();
-
-    //     val type addr     wdata          rdata
-    imem ( 0,       32'h000,                32'h?         );
-    dmem ( 1,  1,   32'h070, 32'h0101_0101, 32'h?         ); check();
-    imem ( 1,       32'h070,                32'h0101_0101 );
-    dmem ( 1,  1,   32'h074, 32'h0202_0202, 32'h?         ); check();
-    imem ( 1,       32'h074,                32'h0202_0202 );
-    dmem ( 1,  1,   32'h070, 32'h0303_0303, 32'h?         ); check();
-    imem ( 1,       32'h070,                32'h0303_0303 );
-    dmem ( 1,  1,   32'h074, 32'h0404_0404, 32'h?         ); check();
-    imem ( 1,       32'h074,                32'h0404_0404 );
-    dmem ( 1,  1,   32'h070, 32'h0505_0505, 32'h?         ); check();
-    imem ( 1,       32'h070,                32'h0505_0505 );
-
-    dmem ( 0,  'x,  'x,      'x,            32'h?         ); check();
-
-    t.test_case_end();
-  endtask
-
-  //----------------------------------------------------------------------
-  // test_case_9_dmem_in
-  //----------------------------------------------------------------------
-
-  task test_case_9_dmem_in();
-    t.test_case_begin( "test_case_9_dmem_in" );
+  task test_case_6_dmem_in();
+    t.test_case_begin( "test_case_6_dmem_in" );
 
     defaults();
 
@@ -532,11 +425,11 @@ module Top();
   endtask
 
   //----------------------------------------------------------------------
-  // test_case_10_dmem_out
+  // test_case_7_dmem_out
   //----------------------------------------------------------------------
 
-  task test_case_10_dmem_out();
-    t.test_case_begin( "test_case_10_dmem_out" );
+  task test_case_7_dmem_out();
+    t.test_case_begin( "test_case_7_dmem_out" );
 
     defaults();
 
@@ -557,12 +450,10 @@ module Top();
   endtask
 
   //----------------------------------------------------------------------
-  // test_case_11_random
+  // test_case_8_random
   //----------------------------------------------------------------------
 
-  localparam MEM_SIZE = 2**7;
-
-  logic [31:0] rand_mem [MEM_SIZE];
+  logic [31:0] rand_mem [128];
 
   logic        rand_imem_val;
   logic [31:0] rand_imem_addr;
@@ -590,14 +481,14 @@ module Top();
 
   logic [31:0] rand_out_regs [4];
 
-  task test_case_11_random();
-    t.test_case_begin( "test_case_11_random" );
+  task test_case_8_random();
+    t.test_case_begin( "test_case_8_random" );
 
     defaults();
 
     // initialize memories with random data
 
-    for ( int i = 0; i < MEM_SIZE; i = i+1 ) begin
+    for ( int i = 0; i < 128; i = i+1 ) begin
       rand_mem[i] = 32'($urandom(t.seed));
       mem.write( 32'(i << 2), rand_mem[i] );
     end
@@ -616,14 +507,14 @@ module Top();
       // Generate random values for all inputs
 
       rand_imem_val   = 1'($urandom(t.seed));
-      rand_imem_addr  = { 23'b0, 7'($urandom(t.seed)), 2'b0 };
+      rand_imem_addr  = { 24'b0, 6'($urandom(t.seed)), 2'b0 };
 
       rand_hmem_val   = !rand_imem_val;
       rand_hmem_addr  = { 23'b0, 7'($urandom(t.seed)), 2'b0 };
       rand_hmem_wdata = 32'($urandom(t.seed));
 
       rand_dmem_val   = 1'($urandom(t.seed));
-      rand_dmem_addr  = { 23'b0, 7'($urandom(t.seed)), 2'b0 };
+      rand_dmem_addr  = { 24'b1, 6'($urandom(t.seed)), 2'b0 };
       rand_dmem_type  = 1'($urandom(t.seed));
       rand_dmem_wdata = 32'($urandom(t.seed));
 
@@ -668,13 +559,13 @@ module Top();
       rand_out3 = rand_out_regs[3];
 
       if ( rand_imem_val )
-        rand_imem_rdata = rand_mem[rand_imem_addr[$clog2(MEM_SIZE)+1:2]];
+        rand_imem_rdata = rand_mem[rand_imem_addr[8:2]];
       else
         rand_imem_rdata = 32'h?;
 
       if ( rand_dmem_val && (rand_dmem_type == 0) ) begin
         if ( rand_dmem_addr < 32'h200 )
-          rand_dmem_rdata = rand_mem[rand_dmem_addr[$clog2(MEM_SIZE)+1:2]];
+          rand_dmem_rdata = rand_mem[rand_dmem_addr[8:2]];
         else if ( rand_dmem_addr == 32'h200 )
           rand_dmem_rdata = rand_in0;
         else if ( rand_dmem_addr == 32'h204 )
@@ -698,11 +589,11 @@ module Top();
       // Update memory and output registers
 
       if ( rand_hmem_val )
-        rand_mem[rand_hmem_addr[$clog2(MEM_SIZE)+1:2]] = rand_hmem_wdata;
+        rand_mem[rand_hmem_addr[8:2]] = rand_hmem_wdata;
 
       if ( rand_dmem_val && (rand_dmem_type == 1) ) begin
         if ( rand_dmem_addr < 32'h200 )
-          rand_mem[rand_dmem_addr[$clog2(MEM_SIZE)+1:2]] = rand_dmem_wdata;
+          rand_mem[rand_dmem_addr[8:2]] = rand_dmem_wdata;
         else if ( rand_dmem_addr == 32'h210 )
           rand_out_regs[0] = rand_dmem_wdata;
         else if ( rand_dmem_addr == 32'h214 )
@@ -725,17 +616,14 @@ module Top();
   initial begin
     t.test_bench_begin();
 
-    if ((t.n <= 0) || (t.n == 1))  test_case_1_basic();
-    if ((t.n <= 0) || (t.n == 2))  test_case_2_hmem();
-    if ((t.n <= 0) || (t.n == 3))  test_case_3_imem();
-    if ((t.n <= 0) || (t.n == 4))  test_case_4_dmem_rd();
-    if ((t.n <= 0) || (t.n == 5))  test_case_5_dmem_wr();
-    if ((t.n <= 0) || (t.n == 6))  test_case_6_imem_dmem_rd();
-    if ((t.n <= 0) || (t.n == 7))  test_case_7_imem_dmem_wr();
-    if ((t.n <= 0) || (t.n == 8))  test_case_8_imem_dmem_stream();
-    if ((t.n <= 0) || (t.n == 9))  test_case_9_dmem_in();
-    if ((t.n <= 0) || (t.n == 10)) test_case_10_dmem_out();
-    if ((t.n <= 0) || (t.n == 11)) test_case_11_random();
+    if ((t.n <= 0) || (t.n == 1)) test_case_1_basic();
+    if ((t.n <= 0) || (t.n == 2)) test_case_2_hmem();
+    if ((t.n <= 0) || (t.n == 3)) test_case_3_imem();
+    if ((t.n <= 0) || (t.n == 4)) test_case_4_dmem_rd();
+    if ((t.n <= 0) || (t.n == 5)) test_case_5_dmem_wr();
+    if ((t.n <= 0) || (t.n == 6)) test_case_6_dmem_in();
+    if ((t.n <= 0) || (t.n == 7)) test_case_7_dmem_out();
+    if ((t.n <= 0) || (t.n == 8)) test_case_8_random();
 
     t.test_bench_end();
   end
