@@ -70,13 +70,13 @@ module MemoryBus_RTL
 
   Mux2_32b_RTL mem0_addr_mux
   (
-    .in0(imem_addr),
-    .in1(hmem_addr),
-    .sel(hmem_val),
-    .out(mem0_addr)
+    .in0 (imem_addr),
+    .in1 (hmem_addr),
+    .sel (hmem_val),
+    .out (mem0_addr)
   );
 
-  assign mem0_type = hmem_val;
+  assign mem0_type  = hmem_val;
   assign mem0_wdata = hmem_wdata;
   assign imem_rdata = mem0_rdata;
 
@@ -90,28 +90,28 @@ module MemoryBus_RTL
   logic sel_out1;
   logic sel_out2;
   logic sel_out3;
-  
+
   MemoryBusAddrDecoder_RTL addr_decode
   (
-    .addr(dmem_addr),    
-    .sel_out0(sel_out0),
-    .sel_out1(sel_out1),
-    .sel_out2(sel_out2),
-    .sel_out3(sel_out3),
+    .addr     (dmem_addr),
+    .sel_out0 (sel_out0),
+    .sel_out1 (sel_out1),
+    .sel_out2 (sel_out2),
+    .sel_out3 (sel_out3),
 
     .*
   );
 
   MemoryBusReadDataMux_RTL rdata_mux
   (
-    .mem(mem1_rdata),    
-    .in0(in0),    
-    .in1(in1),    
-    .in2(in2),    
-    .in3(in3),    
-    .out(dmem_rdata),
+    .mem (mem1_rdata),
+    .in0 (in0),
+    .in1 (in1),
+    .in2 (in2),
+    .in3 (in3),
+    .out (dmem_rdata),
 
-    .*   
+    .*
   );
 
   logic dmem_wr_req;
@@ -125,43 +125,43 @@ module MemoryBus_RTL
 
   Register_32b_RTL out0_reg
   (
-    .clk(clk),
-    .rst(rst),
-    .en(out0_reg_en), 
-    .d(dmem_wdata),  
-    .q(out0)   
+    .clk (clk),
+    .rst (rst),
+    .en  (out0_reg_en),
+    .d   (dmem_wdata),
+    .q   (out0)
   );
 
   Register_32b_RTL out1_reg
   (
-    .clk(clk),
-    .rst(rst),
-    .en(out1_reg_en), 
-    .d(dmem_wdata),  
-    .q(out1)   
+    .clk (clk),
+    .rst (rst),
+    .en  (out1_reg_en),
+    .d   (dmem_wdata),
+    .q   (out1)
   );
 
   Register_32b_RTL out2_reg
   (
-    .clk(clk),
-    .rst(rst),
-    .en(out2_reg_en), 
-    .d(dmem_wdata),  
-    .q(out2)   
+    .clk (clk),
+    .rst (rst),
+    .en  (out2_reg_en),
+    .d   (dmem_wdata),
+    .q   (out2)
   );
 
   Register_32b_RTL out3_reg
   (
-    .clk(clk),
-    .rst(rst),
-    .en(out3_reg_en), 
-    .d(dmem_wdata),  
-    .q(out3)   
+    .clk (clk),
+    .rst (rst),
+    .en  (out3_reg_en),
+    .d   (dmem_wdata),
+    .q   (out3)
   );
 
-  assign mem1_val = dmem_val && sel_mem;
-  assign mem1_type = dmem_type;
-  assign mem1_addr = dmem_addr;
+  assign mem1_val   = dmem_val && sel_mem;
+  assign mem1_type  = dmem_type;
+  assign mem1_addr  = dmem_addr;
   assign mem1_wdata = dmem_wdata;
 
 endmodule

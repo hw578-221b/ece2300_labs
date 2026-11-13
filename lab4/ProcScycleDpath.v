@@ -37,28 +37,28 @@ module ProcScycleDpath
 
   // Control Signals (Control Unit -> Datapath)
 
-  (* keep=1 *) input logic        op2_sel,
-  (* keep=1 *) input logic [1:0]  wb_sel,
-  (* keep=1 *) input logic [1:0]  pc_sel,
-  (* keep=1 *) input logic [1:0]  imm_type,
-  (* keep=1 *) input logic        alu_func,
-  (* keep=1 *) input logic        rf_wen,
-  (* keep=1 *) input logic        pc_en,
+  (* keep=1 *) input logic       op2_sel,
+  (* keep=1 *) input logic [1:0] wb_sel,
+  (* keep=1 *) input logic [1:0] pc_sel,
+  (* keep=1 *) input logic [1:0] imm_type,
+  (* keep=1 *) input logic       alu_func,
+  (* keep=1 *) input logic       rf_wen,
+  (* keep=1 *) input logic       pc_en,
 
   // Status Signals (Datapath -> Control Unit)
 
-  (* keep=1 *) output  logic [31:0] inst,
-  (* keep=1 *) output  logic        eq
+  (* keep=1 *) output logic [31:0] inst,
+  (* keep=1 *) output logic        eq
 );
 
   logic [31:0] pc_next;
   logic [31:0] pc;
   logic [31:0] pc_p4;
 
-  logic [4:0] rs1;
-  logic [4:0] rs2;
+  logic [ 4:0] rs1;
+  logic [ 4:0] rs2;
 
-  logic [4:0] rd;
+  logic [ 4:0] rd;
 
   logic [31:0] rf_wdata;
   logic [31:0] rf_rdata0;
@@ -112,9 +112,9 @@ module ProcScycleDpath
 
   assign inst = imem_rdata;
 
-  assign rs1 = inst[19:15];
-  assign rs2 = inst[24:20];
-  assign rd  = inst[11:7];
+  assign rs1  = inst[19:15];
+  assign rs2  = inst[24:20];
+  assign rd   = inst[11:7];
 
   // Register File
 
@@ -171,7 +171,7 @@ module ProcScycleDpath
     .out (alu_out)
   );
 
-  assign eq = alu_out[0];
+  assign eq        = alu_out[0];
   assign dmem_addr = alu_out;
 
   // mul
@@ -199,7 +199,7 @@ module ProcScycleDpath
     .out (wb_out)
   );
 
-  assign rf_wdata = wb_out;
+  assign rf_wdata    = wb_out;
 
   // Trace Output
 

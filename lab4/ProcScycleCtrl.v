@@ -99,8 +99,6 @@ module ProcScycleCtrl
 
   assign pc_en = ~rst & ~imem_wait & ~dmem_wait;
 
-
-
 endmodule
 
 `endif /* PROC_SCYCLE_CTRL_V */

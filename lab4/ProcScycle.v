@@ -39,9 +39,9 @@ module ProcScycle
   // Control Signals (Control Unit -> Datapath)
 
   logic        op2_sel;
-  logic [1:0]  wb_sel;
-  logic [1:0]  pc_sel;
-  logic [1:0]  imm_type;
+  logic [ 1:0] wb_sel;
+  logic [ 1:0] pc_sel;
+  logic [ 1:0] imm_type;
   logic        alu_func;
   logic        rf_wen;
   logic        pc_en;
@@ -49,7 +49,7 @@ module ProcScycle
   // Status Signals (Datapath -> Control Unit)
 
   logic [31:0] inst;
-  logic eq;
+  logic        eq;
 
   // Insantiate/Connect Datapath and Control Unit
 
