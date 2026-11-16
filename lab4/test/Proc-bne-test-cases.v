@@ -245,7 +245,7 @@ initial begin
   if ((t.n <= 0) || (t.n == 4)) test_case_4_directed_negative();
   if ((t.n <= 0) || (t.n == 5)) test_case_5_directed_backward_loop();
   if ((t.n <= 0) || (t.n == 6)) test_case_6_directed_dependencies();
-  if ((t.n <= 0) || (t.n == 7)) test_case_7_directed_not_taken()
+  if ((t.n <= 0) || (t.n == 7)) test_case_7_directed_not_taken();
 
   t.test_bench_end();
 end
