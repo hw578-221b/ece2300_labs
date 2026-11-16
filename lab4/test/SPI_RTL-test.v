@@ -170,11 +170,13 @@ module Top();
   endtask
 
   //----------------------------------------------------------------------
-  // test_case_2_directed_extrema
+  // test_case_2_directed_period2
   //----------------------------------------------------------------------
+  // This test will catch cases where CS, MOSI are synchronized but SCLK
+  // is not synchronized.
 
-  task test_case_2_directed_extrema();
-    t.test_case_begin( "test_case_2_directed_extrema" );
+  task test_case_2_directed_period2();
+    t.test_case_begin( "test_case_2_directed_period2" );
 
     // First three cycles the outputs are undefined because we
     // cannot reset the synchronizers
@@ -186,7 +188,56 @@ module Top();
     check( 1, 0,   0,   1'b?, 48'h? );
 
     //         msg                half_period
-    check_spi( 48'h0000_0000_0000, 3 );
+    check_spi( 48'h0000_0000_0001, 1 );
+    check_spi( 48'h0000_0000_0002, 1 );
+    check_spi( 48'h0000_0000_0003, 1 );
+
+    t.test_case_end();
+  endtask
+
+  //----------------------------------------------------------------------
+  // test_case_3_directed_period4
+  //----------------------------------------------------------------------
+  // This test will catch cases where CS, SCLK are synchronized but MOSI
+  // is not synchronized.
+
+  task test_case_3_directed_period4();
+    t.test_case_begin( "test_case_3_directed_period4" );
+
+    // First three cycles the outputs are undefined because we
+    // cannot reset the synchronizers
+
+    //     --- spi ---- ---- out ----
+    //     cs sclk mosi val   msg
+    check( 1, 0,   0,   1'b?, 48'h? );
+    check( 1, 0,   0,   1'b?, 48'h? );
+    check( 1, 0,   0,   1'b?, 48'h? );
+
+    //         msg                half_period
+    check_spi( 48'h0000_0000_0001, 2 );
+    check_spi( 48'h0000_0000_0002, 2 );
+    check_spi( 48'h0000_0000_0003, 2 );
+
+    t.test_case_end();
+  endtask
+
+  //----------------------------------------------------------------------
+  // test_case_4_directed_extrema
+  //----------------------------------------------------------------------
+
+  task test_case_4_directed_extrema();
+    t.test_case_begin( "test_case_4_directed_extrema" );
+
+    // First three cycles the outputs are undefined because we
+    // cannot reset the synchronizers
+
+    //     --- spi ---- ---- out ----
+    //     cs sclk mosi val   msg
+    check( 1, 0,   0,   1'b?, 48'h? );
+    check( 1, 0,   0,   1'b?, 48'h? );
+    check( 1, 0,   0,   1'b?, 48'h? );
+
+    //         msg                half_period
     check_spi( 48'hffff_ffff_ffff, 3 );
     check_spi( 48'h5555_5555_5555, 3 );
     check_spi( 48'haaaa_aaaa_aaaa, 3 );
@@ -195,11 +246,11 @@ module Top();
   endtask
 
   //----------------------------------------------------------------------
-  // test_case_3_directed_patterns
+  // test_case_5_directed_patterns
   //----------------------------------------------------------------------
 
-  task test_case_3_directed_patterns();
-    t.test_case_begin( "test_case_3_directed_patterns" );
+  task test_case_5_directed_patterns();
+    t.test_case_begin( "test_case_5_directed_patterns" );
 
     // First three cycles the outputs are undefined because we
     // cannot reset the synchronizers
@@ -221,13 +272,13 @@ module Top();
   endtask
 
   //----------------------------------------------------------------------
-  // test_case_4_period6_random
+  // test_case_6_period6_random
   //----------------------------------------------------------------------
 
   logic [47:0] rand_msg;
 
-  task test_case_4_period6_random();
-    t.test_case_begin( "test_case_4_period6_random" );
+  task test_case_6_period6_random();
+    t.test_case_begin( "test_case_6_period6_random" );
 
     // First three cycles the outputs are undefined because we
     // cannot reset the synchronizers
@@ -254,11 +305,11 @@ module Top();
   endtask
 
   //----------------------------------------------------------------------
-  // test_case_5_period8_random
+  // test_case_7_period8_random
   //----------------------------------------------------------------------
 
-  task test_case_5_period8_random();
-    t.test_case_begin( "test_case_5_period8_random" );
+  task test_case_7_period8_random();
+    t.test_case_begin( "test_case_7_period8_random" );
 
     // First three cycles the outputs are undefined because we
     // cannot reset the synchronizers
@@ -285,11 +336,11 @@ module Top();
   endtask
 
   //----------------------------------------------------------------------
-  // test_case_6_period10_random
+  // test_case_8_period10_random
   //----------------------------------------------------------------------
 
-  task test_case_6_period10_random();
-    t.test_case_begin( "test_case_6_period10_random" );
+  task test_case_8_period10_random();
+    t.test_case_begin( "test_case_8_period10_random" );
 
     // First three cycles the outputs are undefined because we
     // cannot reset the synchronizers
@@ -323,11 +374,13 @@ module Top();
     t.test_bench_begin();
 
     if ((t.n <= 0) || (t.n == 1)) test_case_1_basic();
-    if ((t.n <= 0) || (t.n == 2)) test_case_2_directed_extrema();
-    if ((t.n <= 0) || (t.n == 3)) test_case_3_directed_patterns();
-    if ((t.n <= 0) || (t.n == 4)) test_case_4_period6_random();
-    if ((t.n <= 0) || (t.n == 5)) test_case_5_period8_random();
-    if ((t.n <= 0) || (t.n == 6)) test_case_6_period10_random();
+    if ((t.n <= 0) || (t.n == 2)) test_case_2_directed_period2();
+    if ((t.n <= 0) || (t.n == 3)) test_case_3_directed_period4();
+    if ((t.n <= 0) || (t.n == 4)) test_case_4_directed_extrema();
+    if ((t.n <= 0) || (t.n == 5)) test_case_5_directed_patterns();
+    if ((t.n <= 0) || (t.n == 6)) test_case_6_period6_random();
+    if ((t.n <= 0) || (t.n == 7)) test_case_7_period8_random();
+    if ((t.n <= 0) || (t.n == 8)) test_case_8_period10_random();
 
     t.test_bench_end();
   end

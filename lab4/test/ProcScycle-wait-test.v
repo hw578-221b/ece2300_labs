@@ -128,11 +128,13 @@ module Top();
     input logic [31:0] addr,
     input string str
   );
-    mem.write( addr, tinyrv1.asm( addr, str ) );
-    #8;
-    `ECE2300_CHECK_EQ_HEX( imem_addr, 32'h0 );
-    `ECE2300_CHECK_EQ( trace_val, 1'b0 );
-    #2;
+    if ( !t.failed ) begin
+      mem.write( addr, tinyrv1.asm( addr, str ) );
+      #8;
+      `ECE2300_CHECK_EQ_HEX( imem_addr, 32'h0 );
+      `ECE2300_CHECK_EQ( trace_val, 1'b0 );
+      #2;
+    end
   endtask
 
   //----------------------------------------------------------------------
@@ -146,12 +148,14 @@ module Top();
     input logic [31:0] addr,
     input logic [31:0] data_
   );
-    mem.write( addr, data_ );
-    data_addr_unused = addr;
-    #8;
-    `ECE2300_CHECK_EQ_HEX( imem_addr, 32'h0 );
-    `ECE2300_CHECK_EQ( trace_val, 1'b0 );
-    #2;
+    if ( !t.failed ) begin
+      mem.write( addr, data_ );
+      data_addr_unused = addr;
+      #8;
+      `ECE2300_CHECK_EQ_HEX( imem_addr, 32'h0 );
+      `ECE2300_CHECK_EQ( trace_val, 1'b0 );
+      #2;
+    end
   endtask
 
   //----------------------------------------------------------------------

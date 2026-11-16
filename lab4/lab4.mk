@@ -79,6 +79,8 @@ lab4_tests = \
   $(lab4b_tests) \
 
 lab4_sims = \
+  proc-isa-sim.v \
+  proc-scycle-sim.v \
 
 $(eval $(call check_part,lab4a))
 $(eval $(call check_part,lab4b))
@@ -95,24 +97,25 @@ $(eval $(call check_part,lab4))
 # lab4_tests = \
 #   $(lab4c_tests) \
 #  
-# lab4_sims = \
-#   proc-isa-sim.v \
-#   proc-scycle-sim.v \
-#   accum-xcel-sim.v \
 #  
 # $(eval $(call check_part,lab4c))
+
+#   accum-xcel-sim.v \
 
 #-------------------------------------------------------------------------
 # assembly
 #-------------------------------------------------------------------------
 
-# lab4_asms = \
-#   test1.asm \
-#   test2.asm \
-#   test3.asm \
-#   calculator-step1.asm \
-#   calculator-step2.asm \
-#   calculator-step3.asm \
+lab4_asms = \
+  test1.asm \
+  test2.asm \
+  test3.asm \
+  test4.asm \
+  test5.asm \
+  calculator-step1.asm \
+  calculator-step2.asm \
+  calculator-step3.asm \
+
 #  	accumulate.asm \
 #   door-monitor-step1.asm \
 #   door-monitor-step2.asm \
