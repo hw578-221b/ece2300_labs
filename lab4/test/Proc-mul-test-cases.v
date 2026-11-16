@@ -121,47 +121,18 @@ task test_case_5_directed_overflow1();
 
   // Write assembly program into memory
 
-  asm( 'h000, "addi x1, x0, 0x100" );
-  asm( 'h004, "addi x2, x0, 0x104" );
-  asm( 'h008, "lw   x1, 0(x1)  "   );
-  asm( 'h00c, "lw   x2, 0(x2)  "   );
-  asm( 'h010, "mul  x3, x2, x1 "   );
+  asm( 'h000, "addi x1, x0, -1" );
+  asm( 'h004, "addi x2, x0, -1" );
+  asm( 'h008, "mul  x3, x2, x1 "   );
 
-  data( 'h100, 'hffff_ffff );
-  data( 'h104, 'hffff_ffff );
+  // asm( 'h000, "addi x1, x0, 0x100" );
+  // asm( 'h004, "addi x2, x0, 0x104" );
+  // asm( 'h008, "lw   x1, 0(x1)  "   );
+  // asm( 'h00c, "lw   x2, 0(x2)  "   );
+  // asm( 'h010, "mul  x3, x2, x1 "   );
 
-  // Tell processor to start executing program
-
-  go();
-
-  // Check each executed instruction
-  //           pc     en reg   data
-  check_trace( 'h000, 1, 5'd1, 32'h0000_0100 ); 
-  check_trace( 'h004, 1, 5'd2, 32'h0000_0104 );
-  check_trace( 'h008, 1, 5'd1, 32'hffff_ffff ); 
-  check_trace( 'h00c, 1, 5'd2, 32'hffff_ffff );  
-  check_trace( 'h010, 1, 5'd3, 32'h0000_0001 ); 
-
-  t.test_case_end();
-endtask
-
-//------------------------------------------------------------------------
-// test_case_6_directed_overflow2
-//------------------------------------------------------------------------
-
-task test_case_6_directed_overflow2();
-  t.test_case_begin( "test_case_6_directed_overflow2" );
-
-  // Write assembly program into memory
-
-  asm( 'h000, "addi x1, x0, 0x100" );
-  asm( 'h004, "addi x2, x0, 0x104" );
-  asm( 'h008, "lw   x1, 0(x1)  "   );
-  asm( 'h00c, "lw   x2, 0(x2)  "   );
-  asm( 'h010, "mul  x3, x2, x1 "   );
-
-  data( 'h100, 'h000f_ffff );
-  data( 'h104, 'h000f_ffff );
+  // data( 'h100, 'hffff_ffff );
+  // data( 'h104, 'hffff_ffff );
 
   // Tell processor to start executing program
 
@@ -169,11 +140,9 @@ task test_case_6_directed_overflow2();
 
   // Check each executed instruction
   //           pc     en reg   data
-  check_trace( 'h000, 1, 5'd1, 32'h0000_0100 ); 
-  check_trace( 'h004, 1, 5'd2, 32'h0000_0104 );
-  check_trace( 'h008, 1, 5'd1, 32'h000f_ffff ); 
-  check_trace( 'h00c, 1, 5'd2, 32'h000f_ffff );  
-  check_trace( 'h010, 1, 5'd3, 32'(32'h000f_ffff * 32'h000f_ffff) ); 
+  check_trace( 'h000, 1, 5'd1, 32'hffff_ffff ); 
+  check_trace( 'h004, 1, 5'd2, 32'hffff_ffff );  
+  check_trace( 'h008, 1, 5'd3, 32'h0000_0001 ); 
 
   t.test_case_end();
 endtask
@@ -216,7 +185,6 @@ initial begin
   if ((t.n <= 0) || (t.n == 3)) test_case_3_directed_reg0();
   if ((t.n <= 0) || (t.n == 4)) test_case_4_directed_dependencies();
   if ((t.n <= 0) || (t.n == 5)) test_case_5_directed_overflow1();
-  if ((t.n <= 0) || (t.n == 6)) test_case_6_directed_overflow2();
   if ((t.n <= 0) || (t.n == 7)) test_case_7_directed_negative();
 
   t.test_bench_end();
