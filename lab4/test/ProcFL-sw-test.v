@@ -66,11 +66,11 @@ module Top();
     if ( !t.failed ) begin
       t.num_checks += 1;
 
+      proc.step();
+
       #8;
 
-      while ( !trace_val ) begin
-        #10;
-      end
+      `ECE2300_CHECK_EQ_HEX( trace_val, 1'b1 );
 
       if ( t.n != 0 ) begin
         if ( trace_wen )

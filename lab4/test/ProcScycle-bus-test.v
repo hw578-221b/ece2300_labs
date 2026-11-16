@@ -169,13 +169,15 @@ module Top();
     input logic [31:0] addr,
     input string str
   );
-    hmem_val   = 1'b1;
-    hmem_addr  = addr;
-    hmem_wdata = tinyrv1.asm( addr, str );
-    #8;
-    `ECE2300_CHECK_EQ_HEX( imem_addr, 32'h0 );
-    `ECE2300_CHECK_EQ( trace_val, 1'b0 );
-    #2;
+    if ( !t.failed ) begin
+      hmem_val   = 1'b1;
+      hmem_addr  = addr;
+      hmem_wdata = tinyrv1.asm( addr, str );
+      #8;
+      `ECE2300_CHECK_EQ_HEX( imem_addr, 32'h0 );
+      `ECE2300_CHECK_EQ( trace_val, 1'b0 );
+      #2;
+    end
   endtask
 
   //----------------------------------------------------------------------
@@ -187,13 +189,15 @@ module Top();
     input logic [31:0] addr,
     input logic [31:0] data_
   );
-    hmem_val   = 1'b1;
-    hmem_addr  = addr;
-    hmem_wdata = data_;
-    #8;
-    `ECE2300_CHECK_EQ_HEX( imem_addr, 32'h0 );
-    `ECE2300_CHECK_EQ( trace_val, 1'b0 );
-    #2;
+    if ( !t.failed ) begin
+      hmem_val   = 1'b1;
+      hmem_addr  = addr;
+      hmem_wdata = data_;
+      #8;
+      `ECE2300_CHECK_EQ_HEX( imem_addr, 32'h0 );
+      `ECE2300_CHECK_EQ( trace_val, 1'b0 );
+      #2;
+    end
   endtask
 
   //----------------------------------------------------------------------

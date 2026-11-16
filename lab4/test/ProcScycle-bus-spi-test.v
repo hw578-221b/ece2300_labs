@@ -193,27 +193,29 @@ module Top();
     input logic [31:0] addr,
     input string str
   );
-    logic [47:0] msg;
+    if ( !t.failed ) begin
+      logic [47:0] msg;
 
-    spi_addr_unused = addr[31:16];
-    msg = { addr[15:0], tinyrv1.asm( addr, str ) };
+      spi_addr_unused = addr[31:16];
+      msg = { addr[15:0], tinyrv1.asm( addr, str ) };
 
-    cs = 1'b0;
-    #20;
-
-    for ( int i = 47; i >= 0; i = i - 1 ) begin
-      mosi = msg[i];
+      cs = 1'b0;
       #20;
-      sclk = 1'b1;
+
+      for ( int i = 47; i >= 0; i = i - 1 ) begin
+        mosi = msg[i];
+        #20;
+        sclk = 1'b1;
+        #20;
+        sclk = 1'b0;
+      end
+
+      cs = 1'b1;
       #20;
-      sclk = 1'b0;
+      `ECE2300_CHECK_EQ_HEX( imem_addr, 32'h0 );
+      `ECE2300_CHECK_EQ( trace_val, 1'b0 );
+      #20;
     end
-
-    cs = 1'b1;
-    #20;
-    `ECE2300_CHECK_EQ_HEX( imem_addr, 32'h0 );
-    `ECE2300_CHECK_EQ( trace_val, 1'b0 );
-    #20;
   endtask
 
   //----------------------------------------------------------------------
@@ -225,27 +227,29 @@ module Top();
     input logic [31:0] addr,
     input logic [31:0] data_
   );
-    logic [47:0] msg;
+    if ( !t.failed ) begin
+      logic [47:0] msg;
 
-    spi_addr_unused = addr[31:16];
-    msg = { addr[15:0], data_ };
+      spi_addr_unused = addr[31:16];
+      msg = { addr[15:0], data_ };
 
-    cs = 1'b0;
-    #20;
-
-    for ( int i = 47; i >= 0; i = i - 1 ) begin
-      mosi = msg[i];
+      cs = 1'b0;
       #20;
-      sclk = 1'b1;
+
+      for ( int i = 47; i >= 0; i = i - 1 ) begin
+        mosi = msg[i];
+        #20;
+        sclk = 1'b1;
+        #20;
+        sclk = 1'b0;
+      end
+
+      cs = 1'b1;
       #20;
-      sclk = 1'b0;
+      `ECE2300_CHECK_EQ_HEX( imem_addr, 32'h0 );
+      `ECE2300_CHECK_EQ( trace_val, 1'b0 );
+      #20;
     end
-
-    cs = 1'b1;
-    #20;
-    `ECE2300_CHECK_EQ_HEX( imem_addr, 32'h0 );
-    `ECE2300_CHECK_EQ( trace_val, 1'b0 );
-    #20;
   endtask
 
   //----------------------------------------------------------------------

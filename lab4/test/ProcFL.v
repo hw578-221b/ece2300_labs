@@ -36,23 +36,137 @@ module ProcFL
 );
 
   //----------------------------------------------------------------------
-  // Architectural State
+  // Register File
   //----------------------------------------------------------------------
 
-  logic [31:0] M [2**7];
   logic [31:0] R [32];
-  logic [31:0] pc;
+
+  task automatic rf_wr
+  (
+    input logic  [4:0] waddr,
+    input logic [31:0] wdata
+  );
+    if ( waddr != 0 )
+      R[waddr] = wdata;
+
+    trace_wen   = 1'b1;
+    trace_wreg  = waddr;
+    trace_wdata = wdata;
+  endtask
 
   //----------------------------------------------------------------------
-  // Other Signals
+  // Memory
   //----------------------------------------------------------------------
 
-  logic [31:0] pc_next;
-  logic [31:0] ir;
+  logic [31:0] M [128];
 
-  logic  [4:0] rs1;
-  logic  [4:0] rs2;
-  logic  [4:0] rd;
+  function [31:0] imem_rd
+  (
+    input logic [31:0] raddr
+  );
+
+    if ( raddr[1:0] != 2'b00 ) begin
+      $display( `ECE2300_RED, "FAILED", `ECE2300_RESET,
+                "\n\n Memory Access Error: Instruction mem address %0d is not word aligned!\n", raddr );
+      $finish;
+    end
+
+    if ( raddr >= 32'h220 ) begin
+      $display( `ECE2300_RED, "FAILED", `ECE2300_RESET,
+                "\n\n Memory Access Error: Instruction mem address %0d is out of range!\n", raddr );
+      $finish;
+    end
+
+    if ( raddr >= 32'h100 ) begin
+      $display( `ECE2300_RED, "FAILED", `ECE2300_RESET,
+                "\n\n Memory Access Error: Cannot fetch instruction from address %0d!\n", raddr );
+      $finish;
+    end
+
+    return M[ raddr[8:2] ];
+
+  endfunction
+
+  function void check_dmem_addr
+  (
+    input logic [31:0] raddr,
+    input logic        write_en
+  );
+
+    if ( raddr[1:0] != 2'b00 ) begin
+      $display( `ECE2300_RED, "FAILED", `ECE2300_RESET,
+                "\n\n Memory Access Error: Data mem address %0d is not word aligned!\n", raddr );
+      $finish;
+    end
+
+    if ( raddr >= 32'h220 ) begin
+      $display( `ECE2300_RED, "FAILED", `ECE2300_RESET,
+                "\n\n Memory Access Error: Data mem address %0d is out of range!\n", raddr );
+      $finish;
+    end
+
+    if ( raddr < 32'h100 ) begin
+      $display( `ECE2300_RED, "FAILED", `ECE2300_RESET,
+                "\n\n Memory Access Error: Cannot access address %0d using %s!\n", raddr, write_en ? "SW" : "LW" );
+      $finish;
+    end
+
+    if ( write_en && (raddr >= 32'h200) && (raddr < 32'h210) ) begin
+      $display( `ECE2300_RED, "FAILED", `ECE2300_RESET,
+                "\n\n Memory Access Error: Cannot write to MMIO input at 0x%0h!\n", raddr );
+      $finish;
+    end
+
+    if ( !write_en && (raddr >= 32'h210) && (raddr < 32'h220) ) begin
+      $display( `ECE2300_RED, "FAILED", `ECE2300_RESET,
+                "\n\n Memory Access Error: Cannot read from MMIO output at 0x%0h!\n", raddr );
+      $finish;
+    end
+
+  endfunction
+
+  task dmem_wr
+  (
+    input logic [31:0] waddr,
+    input logic [31:0] wdata
+  );
+
+    check_dmem_addr( waddr, 1'b1 );
+
+    if ( waddr < 32'h200 ) begin
+      M[ waddr[8:2] ] = wdata;
+    end
+    else begin
+      case ( waddr )
+        528 : out0 = wdata;
+        532 : out1 = wdata;
+        536 : out2 = wdata;
+        540 : out3 = wdata;
+        default: ;
+      endcase
+    end
+  endtask
+
+  function [31:0] dmem_rd
+  (
+    input logic [31:0] raddr
+  );
+
+    check_dmem_addr( raddr, 1'b0 );
+
+    if ( raddr < 32'h200 ) begin
+      return M[ raddr[8:2] ];
+    end
+    else begin
+      case ( raddr )
+        512 : return in0;
+        516 : return in1;
+        520 : return in2;
+        524 : return in3;
+        default : return 'x;
+      endcase
+    end
+  endfunction
 
   //----------------------------------------------------------------------
   // Immediates
@@ -65,7 +179,7 @@ module ProcFL
     input [31:0] inst
   );
     inst_unused = inst;
-    return { {21{inst[31]}}, inst[30:25], inst[24:21], inst[20] };
+    return { {20{inst[31]}}, inst[31:20] };
   endfunction
 
   function [31:0] imm_s
@@ -73,7 +187,7 @@ module ProcFL
     input [31:0] inst
   );
     inst_unused = inst;
-    return { {21{inst[31]}}, inst[30:25], inst[11:8], inst[7] };
+    return { {20{inst[31]}}, inst[31:25], inst[11:7] };
   endfunction
 
   function [31:0] imm_b
@@ -81,7 +195,7 @@ module ProcFL
     input [31:0] inst
   );
     inst_unused = inst;
-    return { {20{inst[31]}}, inst[7], inst[30:25], inst[11:8], 1'b0 };
+    return { {19{inst[31]}}, inst[31], inst[7], inst[30:25], inst[11:8], 1'b0 };
   endfunction
 
   function [31:0] imm_j
@@ -89,161 +203,88 @@ module ProcFL
     input [31:0] inst
   );
     inst_unused = inst;
-    return { {12{inst[31]}}, inst[19:12], inst[20], inst[30:25], inst[24:21], 1'b0 };
+    return { {11{inst[31]}}, inst[31], inst[19:12], inst[20], inst[30:21], 1'b0 };
   endfunction
 
   //----------------------------------------------------------------------
-  // Main Always Block
+  // Instruction Semantics
   //----------------------------------------------------------------------
 
-  // verilator lint_off SIDEEFFECT
-  // verilator lint_off BLKSEQ
-  always @( posedge clk ) begin
+  logic [31:0] pc;
 
-    if ( rst ) begin
-      pc          <= 32'h0000_0000;
-      out0        <= '0;
-      out1        <= '0;
-      out2        <= '0;
-      out3        <= '0;
-      trace_val   <= 1'b0;
-      trace_pc    <= 'x;
-      trace_inst  <= 'x;
-      trace_wen   <= 1'b0;
-      trace_wreg  <= 5'bx;
-      trace_wdata <= 'x;
-    end
-    else begin
+  task automatic step();
+    logic [31:0] pc_next;
+    logic [31:0] inst;
+    logic  [4:0] rd;
+    logic  [4:0] rs1;
+    logic  [4:0] rs2;
 
-      // Fetch instruction
+    if ( !rst ) begin
+      inst = imem_rd( pc );
+      rd   = inst[`TINYRV1_INST_RD];
+      rs1  = inst[`TINYRV1_INST_RS1];
+      rs2  = inst[`TINYRV1_INST_RS2];
 
-      ir = M[pc[8:2]];
+      pc_next     = pc + 4;
+      trace_val   = 1'b1;
+      trace_pc    = pc;
+      trace_inst  = inst;
+      trace_wen   = 1'b0;
+      trace_wreg  = 'x;
+      trace_wdata = 'x;
 
-      // Unpack instruction
+      casez ( inst )
 
-      rd  = ir[`TINYRV1_INST_RD];
-      rs1 = ir[`TINYRV1_INST_RS1];
-      rs2 = ir[`TINYRV1_INST_RS2];
+        `TINYRV1_INST_ADDI: rf_wr( rd, R[rs1] + imm_i(inst) );
+        `TINYRV1_INST_ADD:  rf_wr( rd, R[rs1] + R[rs2] );
+        `TINYRV1_INST_MUL:  rf_wr( rd, R[rs1] * R[rs2] );
 
-      // Make sure any reads to R0 gets a zero
-
-      R[ 5'd0 ] = 32'b0;
-
-      // Default is to increment PC by 4
-
-      pc_next = pc + 4;
-
-      // Semantics for each instruction
-
-      trace_wen   <= 1'b0;
-      trace_wreg  <= 5'bx;
-      trace_wdata <= 'x;
-
-      casez ( ir )
-
-        `TINYRV1_INST_ADD:
-          begin
-            R[rd] = R[rs1] + R[rs2];
-            trace_wen  <= 1'b1;
-            trace_wreg <= rd;
-            trace_wdata <= R[rd];
-          end
-
-        `TINYRV1_INST_ADDI:
-          begin
-            R[rd] = R[rs1] + imm_i(ir);
-            trace_wen  <= 1'b1;
-            trace_wreg <= rd;
-            trace_wdata <= R[rd];
-          end
-
-        `TINYRV1_INST_MUL:
-          begin
-            R[rd] = R[rs1] * R[rs2];
-            trace_wen  <= 1'b1;
-            trace_wreg <= rd;
-            trace_wdata <= R[rd];
-          end
-
-        `TINYRV1_INST_LW:
-          begin
-            integer addr;
-            addr = (R[rs1] + imm_i(ir));
-
-            if ( addr < 32'h200 ) begin
-              R[rd] = M[ addr[8:2] ];
-            end
-            else begin
-              case ( addr )
-                32'h200 : R[rd] = in0;
-                32'h204 : R[rd] = in1;
-                32'h208 : R[rd] = in2;
-                32'h20c : R[rd] = in3;
-                default: ;
-              endcase
-            end
-
-            trace_wen  <= 1;
-            trace_wreg <= rd;
-            trace_wdata <= R[rd];
-          end
-
-        `TINYRV1_INST_SW:
-          begin
-            integer addr;
-            addr = R[rs1] + imm_s(ir);
-
-            if ( addr < 32'h200 ) begin
-              M[ addr[8:2] ] =  R[rs2];
-            end
-            else begin
-              case ( addr )
-                32'h210 : out0 <= R[rs2];
-                32'h214 : out1 <= R[rs2];
-                32'h218 : out2 <= R[rs2];
-                32'h21c : out3 <= R[rs2];
-                default: ;
-              endcase
-            end
-          end
+        `TINYRV1_INST_LW:   rf_wr( rd, dmem_rd( R[rs1] + imm_i(inst) ) );
+        `TINYRV1_INST_SW:   dmem_wr( R[rs1] + imm_s(inst), R[rs2] );
 
         `TINYRV1_INST_JAL:
-          begin
-            R[rd] = pc + 4;
-            pc_next = pc + imm_j(ir);
-            trace_wen  <= 1'b1;
-            trace_wreg <= rd;
-            trace_wdata <= R[rd];
-          end
+        begin
+          rf_wr( rd, pc + 4 );
+          pc_next = pc + imm_j(inst);
+        end
 
         `TINYRV1_INST_JR:
-          begin
-            pc_next = R[rs1];
-          end
+          pc_next = R[rs1];
 
         `TINYRV1_INST_BNE:
-          begin
-            if ( R[rs1] != R[rs2] )
-              pc_next = pc + imm_b(ir);
-          end
+        begin
+          if ( R[rs1] != R[rs2] )
+            pc_next = pc + imm_b(inst);
+        end
+
+        default: begin
+          $display( `ECE2300_RED, "FAILED", `ECE2300_RESET,
+                    "\n\n ProcFL Error: Illegal instruction 0x%08h at PC 0x%08h!\n",
+                    inst, pc );
+          $finish;
+        end
 
       endcase
 
-      // Update trace output
-
-      trace_val  <= 1'b1;
-      trace_pc   <= pc;
-      trace_inst <= ir;
-
-      // Update pc
-
-      pc <= pc_next;
-
+      pc = pc_next;
     end
+  endtask
 
+  //----------------------------------------------------------------------
+  // Reset
+  //----------------------------------------------------------------------
+
+  always @( posedge clk ) begin
+    if ( rst ) begin
+      trace_val <= 1'b0;
+      pc        <= '0;
+      R[0]      <= '0;
+      out0      <= '0;
+      out1      <= '0;
+      out2      <= '0;
+      out3      <= '0;
+    end
   end
-  // verilator lint_on BLKSEQ
-  // verilator lint_on SIDEEFFECT
 
 endmodule
 

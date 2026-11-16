@@ -327,6 +327,8 @@ module Top();
   //----------------------------------------------------------------------
   // test_case_3_imem
   //----------------------------------------------------------------------
+  // We need to make sure we write valid instructions so that the imem
+  // reads do not trigger an error in the TestMemory
 
   task test_case_3_imem();
     t.test_case_begin( "test_case_3_imem" );
@@ -335,15 +337,15 @@ module Top();
 
     //     val type addr     wdata          rdata
     hmem ( 0,       'x,      'x                           ); check();
-    hmem ( 1,       32'h010, 32'h0a0a_0a0a                ); check();
-    hmem ( 1,       32'h014, 32'h0b0b_0b0b                ); check();
-    hmem ( 1,       32'h018, 32'h0c0c_0c0c                ); check();
-    hmem ( 1,       32'h01c, 32'h0d0d_0d0d                ); check();
+    hmem ( 1,       32'h010, 32'h0a0a_0013                ); check();
+    hmem ( 1,       32'h014, 32'h0b0b_0013                ); check();
+    hmem ( 1,       32'h018, 32'h0c0c_0013                ); check();
+    hmem ( 1,       32'h01c, 32'h0d0d_0013                ); check();
     hmem ( 0,       'x,      'x                           ); check();
-    imem ( 1,       32'h010,                32'h0a0a_0a0a ); check();
-    imem ( 1,       32'h014,                32'h0b0b_0b0b ); check();
-    imem ( 1,       32'h018,                32'h0c0c_0c0c ); check();
-    imem ( 1,       32'h01c,                32'h0d0d_0d0d ); check();
+    imem ( 1,       32'h010,                32'h0a0a_0013 ); check();
+    imem ( 1,       32'h014,                32'h0b0b_0013 ); check();
+    imem ( 1,       32'h018,                32'h0c0c_0013 ); check();
+    imem ( 1,       32'h01c,                32'h0d0d_0013 ); check();
     imem ( 0,       'x,                     32'h?         ); check();
 
     t.test_case_end();
@@ -490,6 +492,14 @@ module Top();
 
     for ( int i = 0; i < 128; i = i+1 ) begin
       rand_mem[i] = 32'($urandom(t.seed));
+
+      // TestMemory checks instruction fetches in the first 256 bytes.
+      // Fixing the JAL opcode leaves the destination register and jump
+      // offset random while guaranteeing a legal instruction.
+
+      if ( i < 64 )
+        rand_mem[i][6:0] = 7'b1101111;
+
       mem.write( 32'(i << 2), rand_mem[i] );
     end
 
@@ -512,6 +522,12 @@ module Top();
       rand_hmem_val   = !rand_imem_val;
       rand_hmem_addr  = { 23'b0, 7'($urandom(t.seed)), 2'b0 };
       rand_hmem_wdata = 32'($urandom(t.seed));
+
+      // Host writes to instruction space must also leave a legal word
+      // for a later fetch.
+
+      if ( rand_hmem_addr < 256 )
+        rand_hmem_wdata[6:0] = 7'b1101111;
 
       rand_dmem_val   = 1'($urandom(t.seed));
       rand_dmem_addr  = { 24'b1, 6'($urandom(t.seed)), 2'b0 };
