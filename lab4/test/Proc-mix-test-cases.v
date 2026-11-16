@@ -55,57 +55,6 @@ task test_case_1_basic();
   t.test_case_end();
 endtask
 
-
-//========================================================================
-// Proc-mix-test-cases
-//========================================================================
-
-//------------------------------------------------------------------------
-// test_case_1_basic
-//------------------------------------------------------------------------
-
-task test_case_1_basic();
-  t.test_case_begin( "test_case_1_basic" );
-
-  // Write assembly program into memory
-
-  asm( 'd000, "addi x1, x0, 256" );
-  asm( 'd004, "addi x2, x0, 6" );
-  asm( 'd008, "addi x3, x0, 7" );
-  asm( 'd012, "add x4, x2, x3" );
-  asm( 'd016, "mul x5, x2, x3" );
-  asm( 'd020, "sw x5, 0(x1)" );
-  asm( 'd024, "lw x6, 0(x1)" );
-  asm( 'd028, "bne x6, x5, 40" ); // Not taken
-  asm( 'd032, "addi x7, x6, 1" );
-  asm( 'd036, "jal x8, 48" );
-  asm( 'd040, "addi x7, x0, 99" ); // Skipped
-  asm( 'd044, "addi x7, x0, 98" ); // Skipped
-  asm( 'd048, "addi x9, x0, 60" );
-  asm( 'd052, "jr x9" );
-  asm( 'd056, "addi x7, x0, 97" ); // Skipped
-  asm( 'd060, "add x10, x7, x8" );
-
-  go();
-
-  //           pc     en reg    data
-  check_trace( 'd000, 1, 5'd1, 32'd256 );
-  check_trace( 'd004, 1, 5'd2, 32'd6 );
-  check_trace( 'd008, 1, 5'd3, 32'd7 );
-  check_trace( 'd012, 1, 5'd4, 32'd13 );
-  check_trace( 'd016, 1, 5'd5, 32'd42 );
-  check_trace( 'd020, 0, 5'dx, 32'hxxxx_xxxx );
-  check_trace( 'd024, 1, 5'd6, 32'd42 );
-  check_trace( 'd028, 0, 5'dx, 32'hxxxx_xxxx );
-  check_trace( 'd032, 1, 5'd7, 32'd43 );
-  check_trace( 'd036, 1, 5'd8, 32'd40 );
-  check_trace( 'd048, 1, 5'd9, 32'd60 );
-  check_trace( 'd052, 0, 5'dx, 32'hxxxx_xxxx );
-  check_trace( 'd060, 1, 5'd10, 32'd83 );
-
-  t.test_case_end();
-endtask
-
 //------------------------------------------------------------------------
 // test_case_2_directed_memory_loop
 //------------------------------------------------------------------------
@@ -253,7 +202,7 @@ initial begin
   if ((t.n <= 0) || (t.n == 1)) test_case_1_basic();
   if ((t.n <= 0) || (t.n == 2)) test_case_2_directed_memory_loop();
   if ((t.n <= 0) || (t.n == 3)) test_case_3_directed_control_flow();
-  if ((t.n <= 0) || (t.n == 4)) test_case_4_directed_signed_memory();
+  if ((t.n <= 0) || (t.n == 4)) test_case_3_directed_signed_memory();
 
   t.test_bench_end();
 end
