@@ -202,7 +202,7 @@ initial begin
   if ((t.n <= 0) || (t.n == 1)) test_case_1_basic();
   if ((t.n <= 0) || (t.n == 2)) test_case_2_directed_memory_loop();
   if ((t.n <= 0) || (t.n == 3)) test_case_3_directed_control_flow();
-  if ((t.n <= 0) || (t.n == 4)) test_case_3_directed_signed_memory();
+  if ((t.n <= 0) || (t.n == 4)) test_case_4_directed_signed_memory();
 
   t.test_bench_end();
 end
