@@ -74,33 +74,32 @@ lab4b_tests = \
   ProcScycle-bus-mmio-test.v \
   ProcScycle-bus-spi-test.v \
 
+lab4c_srcs = \
+  AccumXcelDpath_RTL.v \
+  AccumXcelCtrl_RTL.v \
+  AccumXcel_RTL.v \
+
+lab4c_tests = \
+  AccumXcel_RTL-test.v \
+
+lab4_tests = \
+  $(lab4c_tests) \
+
 lab4_tests = \
   $(lab4a_tests) \
   $(lab4b_tests) \
+  $(lab4c_tests) \
 
 lab4_sims = \
   proc-isa-sim.v \
   proc-scycle-sim.v \
 
+#   accum-xcel-sim.v \
+
 $(eval $(call check_part,lab4a))
 $(eval $(call check_part,lab4b))
+$(eval $(call check_part,lab4c))
 $(eval $(call check_part,lab4))
-
-# lab4c_srcs = \
-#   AccumXcelDpath.v \
-#   AccumXcelCtrl.v \
-#   AccumXcel.v \
-#  
-# lab4c_tests = \
-#   AccumXcel-test.v \
-#  
-# lab4_tests = \
-#   $(lab4c_tests) \
-#  
-#  
-# $(eval $(call check_part,lab4c))
-
-#   accum-xcel-sim.v \
 
 #-------------------------------------------------------------------------
 # assembly
@@ -115,8 +114,8 @@ lab4_asms = \
   calculator-step1.asm \
   calculator-step2.asm \
   calculator-step3.asm \
+  accumulate.asm \
 
-#  	accumulate.asm \
 #   door-monitor-step1.asm \
 #   door-monitor-step2.asm \
 #   door-monitor-step3.asm \
