@@ -6,27 +6,36 @@
 `define ACCUM_XCEL_CTRL_RTL_V
 
 `include "ece2300/ece2300-misc.v"
-
-//''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''''
-// Include modules needed to implement control unit
-//''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+`include "lab3/DFFR_RTL.v"
 
 module AccumXcelCtrl_RTL
 (
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Add ports as necessary
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-);
+  input  logic        clk,
+  input  logic        rst,
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Implement the control unit
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // You can implement a purely combinational control unit or implement a
-  // finite-state machine. Do not use an always_ff block in this module.
-  // Instead, you must instantiate a DFF_RTL, DFFR_RTL, DFFRE_RTL,
-  // Register_16b_RTL, or Register_32b_RTL if you need sequential logic
-  // for a finite state machine. You should not need to instantiate any
-  // other modules.
+  input  logic        in_val,
+  output logic        in_rdy,
+
+  output logic        mem_val,
+
+  // control signals
+  output logic        start,
+  output logic        reg_en,
+  input  logic        done
+);
+  
+  // note that done is 1 both after reset and when idle
+  assign in_rdy = done;
+
+  assign mem_val = !done && !rst;
+
+  assign start = in_val && in_rdy && !rst;
+
+  // enable register when accepting a request or when accumulation not done
+  // equivalent condition: assign reg_en = start || (!start && !done);
+  assign reg_en = start || !done;
+
+  `ECE2300_UNUSED(clk);
 
 endmodule
 

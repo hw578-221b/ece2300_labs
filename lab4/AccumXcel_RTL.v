@@ -31,20 +31,9 @@ module AccumXcel_RTL
   (* keep=1 *) input  logic [31:0] mem_rdata
 );
 
-  //''' LAB ASSIGNMENT '''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Add any signals as necessary
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-
-  // remove these lines before starting your implementation
-  `ECE2300_UNUSED( clk );
-  `ECE2300_UNUSED( rst );
-  `ECE2300_UNUSED( in_val );
-  `ECE2300_UNUSED( in_size );
-  `ECE2300_FLOATING( in_rdy );
-  `ECE2300_FLOATING( result );
-  `ECE2300_FLOATING( mem_val );
-  `ECE2300_FLOATING( mem_addr );
-  `ECE2300_UNUSED( mem_rdata );
+  logic start; 
+  logic reg_en;
+  logic done;
 
   // Instantiate/Connect Datapath and Control Unit
 
