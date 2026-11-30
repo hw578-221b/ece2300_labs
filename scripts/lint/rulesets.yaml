@@ -118,6 +118,7 @@ rulesets:
     - forbid-special-blocks
     - restrict-port-connections
     - forbid-logic-initialization
+    - restrict-assign-rhs-except-boolean
     - forbid-gate-primitives
     - forbid-nested-ternary
     - forbid-one-bit-literal-ternary
