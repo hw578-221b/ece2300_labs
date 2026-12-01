@@ -24,6 +24,15 @@ wait_posedge:
   #''' LAB ASSIGNMENT ''''''''''''''''''''''''''''''''''''''''''''''''''''
   # Write your accumulate loop, result goes in x4
   #>''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+  addi x5, x0, 256
+  addi x4, x0, 0
+  add x7, x0, x1
+loop:
+  lw x6, 0(x5)
+  add x4, x4, x6
+  addi x5, x5, 4
+  addi x7, x7, -1
+  bne x7, x0, loop
 
   # set breadboard pin low for timing
 
