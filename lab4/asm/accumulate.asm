@@ -21,9 +21,6 @@ wait_posedge:
   addi x3, x0, 1
   sw   x3, 0x21c(x0)
 
-  #''' LAB ASSIGNMENT ''''''''''''''''''''''''''''''''''''''''''''''''''''
-  # Write your accumulate loop, result goes in x4
-  #>''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
   addi x5, x0, 256
   addi x4, x0, 0
   add x7, x0, x1
