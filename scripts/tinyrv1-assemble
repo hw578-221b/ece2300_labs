@@ -25,7 +25,7 @@ for project_dir in Path(__file__).resolve().parents:
 
 import argparse
 
-from scripts.binutils.assembler import assemble
+from scripts.binutils.assembler import assemble, parse_source
 from scripts.binutils.listing import format_listing, format_machine_word
 
 #------------------------------------------------------------------------
@@ -70,6 +70,12 @@ def main():
 
   try:
     text = opts.asm_file.read_text( encoding="utf-8" )
+    statements, _ = parse_source( text, str(opts.asm_file) )
+    if not any( stmt.kind in ("inst", "word") for stmt in statements ):
+      raise ValueError(
+        f"{opts.asm_file}: error: no instructions or data found; "
+        "add an instruction or .word directive to assemble this file"
+      )
     image = assemble( text, str(opts.asm_file) )
 
     if opts.output:
