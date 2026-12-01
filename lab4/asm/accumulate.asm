@@ -8,6 +8,8 @@ start:
 
   addi x1, x0, 1
 wait_posedge:
+  lw   x20, 0x200(x0)
+  sw   x20, 0x210(x0)
   lw   x2, 0x208(x0)
   bne  x2, x1, wait_posedge
 
