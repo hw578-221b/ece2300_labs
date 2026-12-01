@@ -30,8 +30,8 @@ addi x4, x0, 1
 sw x4, 0x21c(x0)
 
 # delay for ~400ms
-delay:
 lw x5, 0x100(x0)
+delay:
 addi x5, x5, -1
 bne x5, x0, delay
 
