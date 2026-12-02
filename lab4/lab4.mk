@@ -95,15 +95,6 @@ lab4_sims = \
   proc-scycle-sim.v \
   accum-xcel-sim.v \
 
-$(eval $(call check_part,lab4a))
-$(eval $(call check_part,lab4b))
-$(eval $(call check_part,lab4c))
-$(eval $(call check_part,lab4))
-
-#-------------------------------------------------------------------------
-# assembly
-#-------------------------------------------------------------------------
-
 lab4_asms = \
   test1.asm \
   test2.asm \
@@ -119,3 +110,26 @@ lab4_asms = \
   door-monitor-step2.asm \
   door-monitor-step3.asm \
   door-monitor-step4.asm \
+  door-monitor-step4-nodelay.asm \
+
+lab4f_ios = \
+  calculator-step1-test.io \
+  calculator-step2-test.io \
+  calculator-step3-test.io \
+  accumulate-test.io \
+  door-monitor-step1-test.io \
+  door-monitor-step2-test.io \
+  door-monitor-step3-test.io \
+  door-monitor-step4-nodelay-test.io \
+
+lab4_ios = \
+  $(lab4f_ios) \
+
+$(eval $(call check_part,lab4a))
+$(eval $(call check_part,lab4b))
+$(eval $(call check_part,lab4c))
+$(eval $(call check_part,lab4f))
+$(eval $(call check_part,lab4))
+
+door-monitor-step4-nodelay.asm : door-monitor-step4.asm
+	sed -E 's/^( *)\.word +[^ ]+ *$$/\1.word 100/' $< > $@

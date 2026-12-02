@@ -53,23 +53,358 @@ module Top();
 
   `ECE2300_UNUSED( trace_val );
 
-  //----------------------------------------------------------------------
-  // Perform the simulation
-  //----------------------------------------------------------------------
-
   logic step;
   logic tui;
   logic tui_tall;
 
-  int c;
   int total_cycles = 0;
   int stat_cycles = 0;
   string vcd_filename;
   string bin_filename;
 
+  logic hex;
+  logic io;
+  string io_filename;
+  int io_file;
+  int io_line = 0;
+  int num_checks = 0;
+  string io_command;
+
   int run_cycles = 0;
-  logic [31:0] value;
-  string cmd;
+  string last_command;
+  logic step_trace;
+  logic step_prompt;
+  int tui_rows;
+
+  // Format data consistently without changing the eight-character fields.
+
+  function automatic string format_value( input logic [31:0] value );
+    if ( hex )
+      return $sformatf( "%08x", value );
+    else
+      return $sformatf( "%8d", $signed(value) );
+  endfunction
+
+  function automatic string format_address( input logic [9:0] address );
+    if ( hex )
+      return $sformatf( "%03x", address );
+    else
+      return $sformatf( "%3d", address );
+  endfunction
+
+  //----------------------------------------------------------------------
+  // check_output
+  //----------------------------------------------------------------------
+
+  task automatic check_output
+  (
+    input string port_name,
+    input logic [31:0] actual,
+    input logic [31:0] expected,
+    input bit not_equal
+  );
+
+    num_checks = num_checks + 1;
+    if ( $isunknown(actual) || $isunknown(expected) ||
+         (not_equal ? actual === expected : actual !== expected) ) begin
+      $display( "" );
+      $display( "ERROR: Value on output port %s is incorrect on cycle %0d",
+                port_name, total_cycles );
+      $display( " - actual value   : %s", format_value(actual) );
+      if ( not_equal )
+        $display( " - must not equal : %s", format_value(expected) );
+      else
+        $display( " - expected value : %s", format_value(expected) );
+      $display( "" );
+      if ( io ) begin
+        $write( `ECE2300_RED, "FAILED", `ECE2300_RESET );
+        $display( " (%3d checks)", num_checks );
+        $display( "" );
+        $fclose( io_file );
+        $finish;
+      end
+      $finish;
+    end
+
+  endtask
+
+  //----------------------------------------------------------------------
+  // process_command
+  //----------------------------------------------------------------------
+
+  task automatic process_command( input string command );
+
+    int count;
+    logic [31:0] value;
+
+    // Skip the next N-1 prompts to execute N instructions before pausing.
+
+    run_cycles = 0;
+
+    if ( $sscanf( command, "/%d", count ) == 1 ) begin
+      if ( count <= 0 ) begin
+        if ( io ) begin
+          $display( "ERROR: %s:%0d: Invalid cycle count %s", io_filename, io_line, command );
+          $finish;
+        end
+        $display( "ERROR: Invalid cycle count %s", command );
+        $finish;
+      end
+      run_cycles = count - 1;
+    end
+    else if ( $sscanf( command, "/in0 = 0x%x", value ) == 1 ) in0 = value;
+    else if ( $sscanf( command, "/in0 = 0b%b", value ) == 1 ) in0 = value;
+    else if ( $sscanf( command, "/in0 = %d",   value ) == 1 ) in0 = value;
+    else if ( $sscanf( command, "/in1 = 0x%x", value ) == 1 ) in1 = value;
+    else if ( $sscanf( command, "/in1 = 0b%b", value ) == 1 ) in1 = value;
+    else if ( $sscanf( command, "/in1 = %d",   value ) == 1 ) in1 = value;
+    else if ( $sscanf( command, "/in2 = 0x%x", value ) == 1 ) in2 = value;
+    else if ( $sscanf( command, "/in2 = 0b%b", value ) == 1 ) in2 = value;
+    else if ( $sscanf( command, "/in2 = %d",   value ) == 1 ) in2 = value;
+    else if ( $sscanf( command, "/in3 = 0x%x", value ) == 1 ) in3 = value;
+    else if ( $sscanf( command, "/in3 = 0b%b", value ) == 1 ) in3 = value;
+    else if ( $sscanf( command, "/in3 = %d",   value ) == 1 ) in3 = value;
+    else if ( $sscanf( command, "/check out0 == 0x%x", value ) == 1 )
+      check_output( "out0", out0, value, 0 );
+    else if ( $sscanf( command, "/check out0 == 0b%b", value ) == 1 )
+      check_output( "out0", out0, value, 0 );
+    else if ( $sscanf( command, "/check out0 == %d", value ) == 1 )
+      check_output( "out0", out0, value, 0 );
+    else if ( $sscanf( command, "/check out1 == 0x%x", value ) == 1 )
+      check_output( "out1", out1, value, 0 );
+    else if ( $sscanf( command, "/check out1 == 0b%b", value ) == 1 )
+      check_output( "out1", out1, value, 0 );
+    else if ( $sscanf( command, "/check out1 == %d", value ) == 1 )
+      check_output( "out1", out1, value, 0 );
+    else if ( $sscanf( command, "/check out2 == 0x%x", value ) == 1 )
+      check_output( "out2", out2, value, 0 );
+    else if ( $sscanf( command, "/check out2 == 0b%b", value ) == 1 )
+      check_output( "out2", out2, value, 0 );
+    else if ( $sscanf( command, "/check out2 == %d", value ) == 1 )
+      check_output( "out2", out2, value, 0 );
+    else if ( $sscanf( command, "/check out3 == 0x%x", value ) == 1 )
+      check_output( "out3", out3, value, 0 );
+    else if ( $sscanf( command, "/check out3 == 0b%b", value ) == 1 )
+      check_output( "out3", out3, value, 0 );
+    else if ( $sscanf( command, "/check out3 == %d", value ) == 1 )
+      check_output( "out3", out3, value, 0 );
+    else if ( $sscanf( command, "/check out0 != 0x%x", value ) == 1 )
+      check_output( "out0", out0, value, 1 );
+    else if ( $sscanf( command, "/check out0 != 0b%b", value ) == 1 )
+      check_output( "out0", out0, value, 1 );
+    else if ( $sscanf( command, "/check out0 != %d", value ) == 1 )
+      check_output( "out0", out0, value, 1 );
+    else if ( $sscanf( command, "/check out1 != 0x%x", value ) == 1 )
+      check_output( "out1", out1, value, 1 );
+    else if ( $sscanf( command, "/check out1 != 0b%b", value ) == 1 )
+      check_output( "out1", out1, value, 1 );
+    else if ( $sscanf( command, "/check out1 != %d", value ) == 1 )
+      check_output( "out1", out1, value, 1 );
+    else if ( $sscanf( command, "/check out2 != 0x%x", value ) == 1 )
+      check_output( "out2", out2, value, 1 );
+    else if ( $sscanf( command, "/check out2 != 0b%b", value ) == 1 )
+      check_output( "out2", out2, value, 1 );
+    else if ( $sscanf( command, "/check out2 != %d", value ) == 1 )
+      check_output( "out2", out2, value, 1 );
+    else if ( $sscanf( command, "/check out3 != 0x%x", value ) == 1 )
+      check_output( "out3", out3, value, 1 );
+    else if ( $sscanf( command, "/check out3 != 0b%b", value ) == 1 )
+      check_output( "out3", out3, value, 1 );
+    else if ( $sscanf( command, "/check out3 != %d", value ) == 1 )
+      check_output( "out3", out3, value, 1 );
+    else begin
+      if ( io ) begin
+        $display( "ERROR: %s:%0d: Invalid command %s", io_filename, io_line, command );
+        $finish;
+      end
+      $display( "ERROR: Invalid command %s", command );
+      $finish;
+    end
+
+  endtask
+
+  //----------------------------------------------------------------------
+  // read_command
+  //----------------------------------------------------------------------
+
+  task automatic read_command();
+
+    int c;
+    string cmd;
+
+    last_command = "";
+    c = $fgetc( 'h8000_0000 );
+    if ( c == "q" )
+      $finish;
+    if ( c == "/" ) begin
+
+      // Read through the newline so commands can contain whitespace.
+
+      last_command = "/";
+      c = $fgetc( 'h8000_0000 );
+      while ( c != 10 && c != -1 ) begin
+        last_command = $sformatf( "%s%c", last_command, c );
+        c = $fgetc( 'h8000_0000 );
+      end
+
+      if ( $sscanf( last_command, "/%s", cmd ) != 1 ) begin
+        $display( "ERROR: Cannot parse interactive command line" );
+        $finish;
+      end
+
+      if ( cmd == "quit" )
+        $finish;
+      else if ( cmd == "run" ) begin
+        step = 0;
+        tui = 0;
+        tui_tall = 0;
+      end
+      else
+        process_command( last_command );
+    end
+
+  endtask
+
+  //----------------------------------------------------------------------
+  // read_io_command
+  //----------------------------------------------------------------------
+
+  task automatic read_io_command();
+
+    int c;
+    int first;
+    int last;
+    string line_text;
+
+    io_command = "";
+    while ( io_command == "" ) begin
+      line_text = "";
+      c = $fgetc( io_file );
+      if ( c == -1 ) begin
+        if ( !$feof( io_file ) ) begin
+          $display( "ERROR: Could not read %s", io_filename );
+          $finish;
+        end
+        $fclose( io_file );
+        $display( "" );
+        $write( `ECE2300_GREEN, "passed", `ECE2300_RESET );
+        $display( " (%3d checks)", num_checks );
+        $display( "" );
+        $finish;
+      end
+      io_line = io_line + 1;
+      while ( c != 10 && c != -1 ) begin
+        line_text = $sformatf( "%s%c", line_text, c );
+        c = $fgetc( io_file );
+      end
+
+      // Strip // comments, then leading/trailing spaces, tabs, and CR.
+
+      last = line_text.len() - 1;
+      for ( int j = 0; j+1 < line_text.len(); j++ ) begin
+        if ( line_text[j] == "/" && line_text[j+1] == "/" && j <= last )
+          last = j - 1;
+      end
+      first = 0;
+      while ( first <= last && (line_text[first] == 32 ||
+               line_text[first] == 9 || line_text[first] == 13) )
+        first = first + 1;
+      while ( last >= first && (line_text[last] == 32 ||
+               line_text[last] == 9 || line_text[last] == 13) )
+        last = last - 1;
+      if ( first <= last )
+        io_command = line_text.substr( first, last );
+    end
+
+  endtask
+
+  //----------------------------------------------------------------------
+  // display_tui
+  //----------------------------------------------------------------------
+
+  task automatic display_tui();
+
+    int last_inst_row;
+    int zero_reg_row;
+    int enter_row;
+    int quit_row;
+
+    last_inst_row = tui_rows - 7;
+    zero_reg_row = tui_rows - 3;
+    enter_row = tui_tall ? 24 : 12;
+    quit_row = tui_tall ? 27 : 14;
+
+    for ( int i = 0; i < tui_rows; i++ ) begin
+
+      // Column 1
+
+      if ( i <= last_inst_row ) begin
+        if ( proc.pc == i*4 )
+          $write( ">" );
+        else
+          $write( " " );
+        $write( "%-s ", tinyrv1.disasm( i*4, proc.M[i] ) );
+      end
+      else if ( i == last_inst_row+1 ) $write( "                        " );
+      else if ( i == last_inst_row+2 ) $write( "    Prog Counter        " );
+      else if ( i == last_inst_row+3 ) $write( "   .------------.       " );
+      else if ( i == last_inst_row+4 ) $write( "   | %10s |       ", format_value(proc.pc) );
+      else if ( i == last_inst_row+5 ) $write( "   '------------'       " );
+
+      // Column 2
+
+      if ( i == 0 )                    $write( "      Registers  " );
+      else if ( i ==  1 )              $write( "    .----------. " );
+      else if ( !tui_tall && i == 2 )  $write( "x31 | %s | ", format_value(proc.R[31]) );
+      else if ( !tui_tall && i == 3 )  $write( "... |   ....   | " );
+      else if ( i <= zero_reg_row-10 ) $write( "x%-0d | %s | ", zero_reg_row-i, format_value(proc.R[zero_reg_row-i]) );
+      else if ( i < zero_reg_row )     $write( " x%-0d | %s | ", zero_reg_row-i, format_value(proc.R[zero_reg_row-i]) );
+      else if ( i == zero_reg_row )    $write( " x0 | %s | ", format_value(0) );
+      else if ( i == zero_reg_row+1 )  $write( "    '----------' " );
+
+      // Column 3
+
+      if ( i == 0 )                    $write("       Memory    ");
+      else if ( i == 1 )               $write("    .----------. ");
+      else if ( i == 2 )               $write("%s | %s | ", format_address(10'(tui_tall ? 512 : 508)), format_value(proc.M[127]) );
+      else if ( i == 3 )               $write("... |   ....   | ");
+      else if ( i < last_inst_row )    $write("%s | %s | ", format_address(10'(256+((last_inst_row-1-i)*4))), format_value(proc.M[(256+((last_inst_row-1-i)*4))>>2]) );
+      else if ( i == last_inst_row )   $write("... |   ....   | ");
+      else if ( i <= zero_reg_row )    $write("%s | %08x | ", format_address(10'((zero_reg_row-i)*4)), proc.M[((zero_reg_row-i)*4)>>2] );
+      else if ( i == zero_reg_row+1 )  $write("    '----------' ");
+
+      // Column 4
+
+      if ( i == 0 )                    $write("         MMIO    ");
+      else if ( i == 1 )               $write("     .----------.");
+      else if ( i == 2 )               $write("out3 | %s |", format_value(out3) );
+      else if ( i == 3 )               $write("out2 | %s |", format_value(out2) );
+      else if ( i == 4 )               $write("out1 | %s |", format_value(out1) );
+      else if ( i == 5 )               $write("out0 | %s |", format_value(out0) );
+      else if ( i == 6 )               $write(" in3 | %s |", format_value(in3) );
+      else if ( i == 7 )               $write(" in2 | %s |", format_value(in2) );
+      else if ( i == 8 )               $write(" in1 | %s |", format_value(in1) );
+      else if ( i == 9 )               $write(" in0 | %s |", format_value(in0) );
+      else if ( i == 10 )              $write("     '----------'");
+      else if ( i == enter_row )       $write("enter to execute");
+      else if ( i == enter_row+1 )     $write("current inst");
+      else if ( i == quit_row )        $write("/quit : quit");
+      else if ( i == quit_row+1 )      $write("/run : run");
+      else if ( i == quit_row+2 )      $write("/N : sim N cycs");
+      else if ( i == quit_row+3 )      $write("/inN=M : set in");
+      else if ( i == quit_row+4 )      $write("/check outN==M");
+      else if ( i == quit_row+5 )      $write("insts = %-d",total_cycles);
+      else if ( i == quit_row+6 )      $write("stats = %-d",stat_cycles);
+
+      $write("\n");
+
+    end
+
+  endtask
+
+  //----------------------------------------------------------------------
+  // main
+  //----------------------------------------------------------------------
 
   initial begin
 
@@ -109,6 +444,8 @@ module Top();
 
     // Process command line arguments
 
+    hex = $test$plusargs( "hex" );
+
     step = 0;
     if ( $test$plusargs( "step" ) )
       step = 1;
@@ -119,6 +456,22 @@ module Top();
       tui_tall = 1;
     else if ( $test$plusargs( "tui" ) )
       tui = 1;
+
+    tui_rows = tui_tall ? 36 : 22;
+
+    io = $value$plusargs( "io=%s", io_filename );
+    if ( io ) begin
+      if ( step || tui || tui_tall ) begin
+        $display( "ERROR: +io cannot be combined with +step, +tui, or +tui-tall" );
+        $finish;
+      end
+      io_file = $fopen( io_filename, "r" );
+      if ( io_file == 0 ) begin
+        $display( "ERROR: Could not open IO file %s", io_filename );
+        $finish;
+      end
+      $display( "" );
+    end
 
     if ( $value$plusargs( "dump-vcd=%s", vcd_filename ) ) begin
       $dumpfile(vcd_filename);
@@ -146,9 +499,13 @@ module Top();
 
     if ( step ) begin
       $display("");
-      $display("Press enter to execute next instruction.");
-      $display("Enter r then press enter to finish the program without stepping.");
-      $display("Enter q then press enter to quit.\n");
+      $display("enter  : execute next instruction.");
+      $display("/quit  : quit the simulation");
+      $display("/run   : run program without stepping");
+      $display("/N     : simulate N cycles");
+      $display("/inN=M : set inN to value M");
+      $display("/check outN==M : check output value");
+      $display("");
       $display("cycle pc         inst                 wreg wdata      ");
       $display("------------------------------------------------------");
     end
@@ -159,145 +516,8 @@ module Top();
 
     for ( int i = 0; i < 10000; i++ ) begin
 
-      if ( tui ) begin
-
-        for ( int i = 0; i < 22; i++ ) begin
-
-          // Column 1
-
-          if ( i <= 15 ) begin
-            if ( proc.pc == i*4 )
-              $write( ">" );
-            else
-              $write( " " );
-            $write( "%-s ", tinyrv1.disasm( i*4, proc.M[i] ) );
-          end
-          else if ( i == 16 ) $write( "                        " );
-          else if ( i == 17 ) $write( "    Prog Counter        " );
-          else if ( i == 18 ) $write( "   .------------.       " );
-          else if ( i == 19 ) $write( "   | %d |       ", proc.pc );
-          else if ( i == 20 ) $write( "   '------------'       " );
-
-          // Column 2
-
-          if ( i == 0 )       $write( "      Registers  " );
-          else if ( i ==  1 ) $write( "    .----------. " );
-          else if ( i ==  2 ) $write( "x31 | %8d | ", proc.R[31] );
-          else if ( i ==  3 ) $write( "... |   ....   | " );
-          else if ( i <=  9 ) $write( "x%-0d | %8d | ", 19-i, proc.R[19-i] );
-          else if ( i <= 18 ) $write( " x%-0d | %8d | ", 19-i, proc.R[19-i] );
-          else if ( i == 19 ) $write( " x0 | %8d | ", 0 );
-          else if ( i == 20 ) $write( "    '----------' " );
-
-          // Column 3
-
-          if ( i == 0 )       $write("       Memory    ");
-          else if ( i == 1 )  $write("    .----------. ");
-          else if ( i == 2 )  $write("508 | %8d | ", proc.M[127] );
-          else if ( i == 3 )  $write("... |   ....   | ");
-          else if ( i <= 14 ) $write("%3d | %8d | ", 10'(256+((14-i)*4)), proc.M[(256+((14-i)*4))>>2] );
-          else if ( i == 15 ) $write("... |   ....   | ");
-          else if ( i <= 19 ) $write("%3d | %x | ", 10'((19-i)*4), proc.M[((19-i)*4)>>2] );
-          else if ( i == 20 ) $write("    '----------' ");
-
-          // Column 4
-
-          if ( i == 0 )       $write("         MMIO    ");
-          else if ( i == 1 )  $write("     .----------.");
-          else if ( i == 2 )  $write("out3 | %8d |", out3 );
-          else if ( i == 3 )  $write("out2 | %8d |", out2 );
-          else if ( i == 4 )  $write("out1 | %8d |", out1 );
-          else if ( i == 5 )  $write("out0 | %8d |", out0 );
-          else if ( i == 6 )  $write(" in3 | %8d |", in3 );
-          else if ( i == 7 )  $write(" in2 | %8d |", in2 );
-          else if ( i == 8 )  $write(" in1 | %8d |", in1 );
-          else if ( i == 9 )  $write(" in0 | %8d |", in0 );
-          else if ( i == 10 ) $write("     '----------'");
-          else if ( i == 12 ) $write("enter to execute");
-          else if ( i == 13 ) $write("current inst");
-          else if ( i == 14 ) $write("/quit : quit");
-          else if ( i == 15 ) $write("/run : run");
-          else if ( i == 16 ) $write("/N : sim N cycs");
-          else if ( i == 17 ) $write("/inN=M : set in");
-          else if ( i == 19 ) $write("insts = %-d",total_cycles);
-          else if ( i == 20 ) $write("stats = %-d",stat_cycles);
-
-          $write("\n");
-
-        end
-
-      end
-
-      if ( tui_tall ) begin
-
-        for ( int i = 0; i < 36; i++ ) begin
-
-          // Column 1
-
-          if ( i <= 29 ) begin
-            if ( proc.pc == i*4 )
-              $write( ">" );
-            else
-              $write( " " );
-            $write( "%-s ", tinyrv1.disasm( i*4, proc.M[i] ) );
-          end
-          else if ( i == 30 ) $write( "                        " );
-          else if ( i == 31 ) $write( "    Prog Counter        " );
-          else if ( i == 32 ) $write( "   .------------.       " );
-          else if ( i == 33 ) $write( "   | %d |       ", proc.pc );
-          else if ( i == 34 ) $write( "   '------------'       " );
-
-          // Column 2
-
-          if ( i == 0 )       $write( "      Registers  " );
-          else if ( i ==  1 ) $write( "    .----------. " );
-          else if ( i <= 23 ) $write( "x%-0d | %8d | ", 33-i, proc.R[33-i] );
-          else if ( i <= 32 ) $write( " x%-0d | %8d | ", 33-i, proc.R[33-i] );
-          else if ( i == 33 ) $write( " x0 | %8d | ", 0 );
-          else if ( i == 34 ) $write( "    '----------' " );
-
-          // Column 3
-
-          if ( i == 0 )       $write("       Memory    ");
-          else if ( i == 1 )  $write("    .----------. ");
-          else if ( i == 2 )  $write("512 | %8d | ", proc.M[127] );
-          else if ( i == 3 )  $write("... |   ....   | ");
-          else if ( i <= 28 ) $write("%3d | %8d | ", 10'(256+((28-i)*4)), proc.M[(256+((28-i)*4))>>2] );
-          else if ( i == 29 ) $write("... |   ....   | ");
-          else if ( i <= 33 ) $write("%3d | %x | ", 10'((33-i)*4), proc.M[((33-i)*4)>>2] );
-          else if ( i == 34 ) $write("    '----------' ");
-
-          // Column 4
-
-          if ( i == 0 )       $write("         MMIO    ");
-          else if ( i == 1 )  $write("     .----------.");
-          else if ( i == 2 )  $write("out3 | %8d |", out3 );
-          else if ( i == 3 )  $write("out2 | %8d |", out2 );
-          else if ( i == 4 )  $write("out1 | %8d |", out1 );
-          else if ( i == 5 )  $write("out0 | %8d |", out0 );
-          else if ( i == 6 )  $write(" in3 | %8d |", in3 );
-          else if ( i == 7 )  $write(" in2 | %8d |", in2 );
-          else if ( i == 8 )  $write(" in1 | %8d |", in1 );
-          else if ( i == 9 )  $write(" in0 | %8d |", in0 );
-          else if ( i == 10 ) $write("     '----------'");
-          else if ( i == 24 ) $write("enter to execute");
-          else if ( i == 25 ) $write("current inst");
-          else if ( i == 27 ) $write("/quit : quit");
-          else if ( i == 28 ) $write("/run : run");
-          else if ( i == 29 ) $write("/N : sim N cycs");
-          else if ( i == 30 ) $write("/inN=M : set in");
-          else if ( i == 32 ) $write("insts = %-d",total_cycles);
-          else if ( i == 33 ) $write("stats = %-d",stat_cycles);
-
-          $write("\n");
-
-        end
-
-      end
-
-      // $fscanf( 'h8000_0000, "%s", cmd );
-      // if ( cmd == "q" )
-      //   $finish;
+      if ( tui || tui_tall )
+        display_tui();
 
       if ( tui || tui_tall ) begin
 
@@ -308,60 +528,17 @@ module Top();
         if ( run_cycles > 0 ) begin
           run_cycles = run_cycles - 1;
 
-          if ( tui ) begin
-            for ( int i = 0; i < 22; i++ )
-              $write("\x1b[A");
-          end
-          else begin
-            for ( int i = 0; i < 36; i++ )
-              $write("\x1b[A");
-          end
+          for ( int i = 0; i < tui_rows; i++ )
+            $write("\x1b[A");
 
           $write("\x1b[1G");
 
         end
         else begin
-          c = $fgetc( 'h8000_0000 );
-          if ( c == "q" )
-             $finish;
-          if ( c == "/" ) begin
+          read_command();
 
-            if ( $fscanf( 'h8000_0000, "%s", cmd ) == -1 ) begin
-              $display("ERROR with parsing tui command line");
-              $finish;
-            end
-
-            if ( cmd == "quit" )
-              $finish;
-            else if ( cmd == "run" ) begin
-              tui = 0;
-              tui_tall = 0;
-            end
-            else if ( $sscanf( cmd, "%d",       value ) == 1 ) run_cycles = value - 1;
-            else if ( $sscanf( cmd, "in0=0x%x", value ) == 1 ) in0 = value;
-            else if ( $sscanf( cmd, "in0=0b%b", value ) == 1 ) in0 = value;
-            else if ( $sscanf( cmd, "in0=%d",   value ) == 1 ) in0 = value;
-            else if ( $sscanf( cmd, "in1=0x%x", value ) == 1 ) in1 = value;
-            else if ( $sscanf( cmd, "in1=0b%b", value ) == 1 ) in1 = value;
-            else if ( $sscanf( cmd, "in1=%d",   value ) == 1 ) in1 = value;
-            else if ( $sscanf( cmd, "in2=0x%x", value ) == 1 ) in2 = value;
-            else if ( $sscanf( cmd, "in2=0b%b", value ) == 1 ) in2 = value;
-            else if ( $sscanf( cmd, "in2=%d",   value ) == 1 ) in2 = value;
-            else if ( $sscanf( cmd, "in3=0x%x", value ) == 1 ) in3 = value;
-            else if ( $sscanf( cmd, "in3=0b%b", value ) == 1 ) in3 = value;
-            else if ( $sscanf( cmd, "in3=%d",   value ) == 1 ) in3 = value;
-
-            // consume newline
-            c = $fgetc( 'h8000_0000 );
-          end
-
-          if ( tui ) begin
-            for ( int i = 0; i < 23; i++ )
-              $write("\x1b[A");
-            $write("\x1b[1G");
-          end
-          else if ( tui_tall )begin
-            for ( int i = 0; i < 37; i++ )
+          if ( tui || tui_tall ) begin
+            for ( int i = 0; i < tui_rows+1; i++ )
               $write("\x1b[A");
             $write("\x1b[1G");
           end
@@ -369,23 +546,55 @@ module Top();
         end
       end
 
+      // Prompt before execution, just like the TUI. Remember whether to
+      // print this instruction even if /run disables subsequent stepping.
+
+      step_trace = step;
+      step_prompt = 0;
+      if ( step ) begin
+        if ( run_cycles > 0 )
+          run_cycles = run_cycles - 1;
+        else begin
+          $write( "%4d: %10s %-s                ", total_cycles, format_value(proc.pc),
+                  tinyrv1.disasm(proc.pc,proc.M[proc.pc>>2]) );
+          $fflush();
+          read_command();
+          step_prompt = 1;
+        end
+      end
+
+      if ( io ) begin
+        if ( run_cycles > 0 )
+          run_cycles = run_cycles - 1;
+        else begin
+          read_io_command();
+          $display( "%4d: %s", total_cycles, io_command );
+          process_command( io_command );
+        end
+      end
+
       proc.step();
       #`CYCLE_TIME;
 
-      if ( step ) begin
-        $write( "%4d: 0x%x %-s ", total_cycles, trace_pc,
+      if ( step_trace ) begin
+
+        // Enter moved the cursor to the next line. Replace the pending
+        // instruction with its completed trace, preserving the command.
+
+        if ( step_prompt )
+          $write("\x1b[A\x1b[1G\x1b[2K");
+
+        $write( "%4d: %10s %-s ", total_cycles, format_value(trace_pc),
                 tinyrv1.disasm(trace_pc,trace_inst) );
 
         if ( trace_wen )
-          $write( "%d 0x%x  ", trace_wreg, trace_wdata );
+          $write( "%d %10s  ", trace_wreg, format_value(trace_wdata) );
         else
           $write( "               " );
 
-        c = $fgetc( 'h8000_0000 );
-        if ( c == "q" )
-          $finish;
-        if ( c == "r" )
-          step = 0;
+        if ( step_prompt )
+          $write( "%s", last_command );
+        $write("\n");
       end
 
       total_cycles = total_cycles + 1;
@@ -394,19 +603,31 @@ module Top();
 
     end
 
+    // Allow EOF at exactly the cycle limit, but never silently pass an
+    // unfinished script.
+
+    if ( io ) begin
+      if ( run_cycles == 0 )
+        read_io_command();
+      $display( "ERROR: %s:%0d: Cycle limit reached before IO playback completed",
+                io_filename, io_line );
+      $fclose( io_file );
+      $finish;
+    end
+
     // Finish
 
     $display( "" );
-    $display( "in0  = %d (%x)", in0, in0 );
-    $display( "in1  = %d (%x)", in1, in1 );
-    $display( "in2  = %d (%x)", in2, in2 );
-    $display( "in3  = %d (%x)", in3, in3 );
+    $display( "in0  = %s", format_value(in0) );
+    $display( "in1  = %s", format_value(in1) );
+    $display( "in2  = %s", format_value(in2) );
+    $display( "in3  = %s", format_value(in3) );
 
     $display( "" );
-    $display( "out0 = %d (%x)", out0, out0 );
-    $display( "out1 = %d (%x)", out1, out1 );
-    $display( "out2 = %d (%x)", out2, out2 );
-    $display( "out3 = %d (%x)", out3, out3 );
+    $display( "out0 = %s", format_value(out0) );
+    $display( "out1 = %s", format_value(out1) );
+    $display( "out2 = %s", format_value(out2) );
+    $display( "out3 = %s", format_value(out3) );
 
     $display( "" );
     $display( "total_inst  = %-0d", total_cycles );
