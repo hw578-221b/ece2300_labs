@@ -11,6 +11,6 @@ loop:
 
   add  x4, x1, x2
 
-  sw   x2, 536(x0)
+  sw   x4, 536(x0)
 
   jal  x0, loop
