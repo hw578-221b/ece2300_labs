@@ -1,10 +1,10 @@
 
-ECE 2300 Lab Repository
+ECE 2300 Labs Repository
 ==========================================================================
 
 This is the code repository for your group ECE 2300 lab assignment. You
 will use this repository to develop your code, run continuous integration
-tests, and submit the remaining labs with your partner.
+tests, and submit the remaining labs with your partner(s).
 
 ### GitHub Actions Continuous Integration
 
@@ -31,7 +31,7 @@ yet.
 [![Lab 4A](https://github.com/cornell-ece2300/group21/actions/workflows/lab4a-run-tests.yml/badge.svg)](https://github.com/cornell-ece2300/group21/actions/workflows/lab4a-run-tests.yml?query=branch%3Amain++)
 [![Lab 4B](https://github.com/cornell-ece2300/group21/actions/workflows/lab4b-run-tests.yml/badge.svg)](https://github.com/cornell-ece2300/group21/actions/workflows/lab4b-run-tests.yml?query=branch%3Amain++)
 [![Lab 4C](https://github.com/cornell-ece2300/group21/actions/workflows/lab4c-run-tests.yml/badge.svg)](https://github.com/cornell-ece2300/group21/actions/workflows/lab4c-run-tests.yml?query=branch%3Amain++)
-[![Lab 4E](https://github.com/cornell-ece2300/group21/actions/workflows/lab4e-run-tests.yml/badge.svg)](https://github.com/cornell-ece2300/group21/actions/workflows/lab4e-run-tests.yml?query=branch%3Amain++)
+[![Lab 4F](https://github.com/cornell-ece2300/group21/actions/workflows/lab4f-run-tests.yml/badge.svg)](https://github.com/cornell-ece2300/group21/actions/workflows/lab4f-run-tests.yml?query=branch%3Amain++)
 
 ### GitHub and Academic Integrity Violations
 
