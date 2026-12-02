@@ -41,6 +41,7 @@ include $(top_dir)/sprojs.mk
 VMKDEPS          := $(scripts_dir)/mk-verilog-deps
 WARN2ERR         := $(scripts_dir)/warnings2errors
 SUMMARIZE_TESTS  := $(scripts_dir)/summarize-tests
+SUMMARIZE_IOS    := $(scripts_dir)/summarize-ios
 ECE2300_FORMAT   := $(scripts_dir)/ece2300-format
 
 VERILATOR_FLAGS  := --quiet --timing -Wall \
@@ -63,13 +64,18 @@ define check_part
 
 # tests
 
-$(1)_test_logs = $$(patsubst %.v, %.log, $$($(1)_tests))
+$(1)_test_logs      = $$(patsubst %.v, %.log, $$($(1)_tests))
+$(1)_io_isa_logs    = $$(patsubst %-test.io, %-isa-test.log, $$($(1)_ios))
+$(1)_io_scycle_logs = $$(patsubst %-test.io, %-scycle-test.log, $$($(1)_ios))
+$(1)_io_logs        = $$($(1)_io_isa_logs) $$($(1)_io_scycle_logs)
 
-check-$(subst _,-,$(1)) : $$($(1)_test_logs)
-	$(scripts_dir)/summarize-tests $$($(1)_test_logs)
+check-$(subst _,-,$(1)) : $$($(1)_test_logs) $$($(1)_io_logs)
+	@$(SUMMARIZE_TESTS) $(SUMMARIZE_TESTS_FLAGS) $$($(1)_test_logs)
+	@$(SUMMARIZE_IOS) $(SUMMARIZE_TESTS_FLAGS) $$($(1)_io_logs)
 
-check-$(subst _,-,$(1))-verbose : $$($(1)_test_logs)
-	$(scripts_dir)/summarize-tests --verbose $(SUMMARIZE_TESTS_FLAGS) $$($(1)_test_logs)
+check-$(subst _,-,$(1))-verbose : $$($(1)_test_logs) $$($(1)_io_logs)
+	@$(SUMMARIZE_TESTS) --verbose $(SUMMARIZE_TESTS_FLAGS) $$($(1)_test_logs)
+	@$(SUMMARIZE_IOS) $(SUMMARIZE_TESTS_FLAGS) $$($(1)_io_logs)
 
 .PHONY : check-$(subst _,-,$(1))
 
@@ -93,6 +99,7 @@ srcs  := $(foreach s,$(subprojects),$($(s)_srcs))
 tests := $(foreach s,$(subprojects),$($(s)_tests))
 sims  := $(foreach s,$(subprojects),$($(s)_sims))
 asms  := $(foreach s,$(subprojects),$($(s)_asms))
+ios   := $(foreach s,$(subprojects),$($(s)_ios))
 
 VPATH := $(foreach s,$(subprojects),$(top_dir)/$(s))
 VPATH += $(foreach s,$(subprojects),$(top_dir)/$(s)/test)
@@ -117,14 +124,6 @@ $(test_exes) : % : %.v $(ECE2300_LINT_RULESETS)
 
 $(test_logs) : %.log : %
 	./$< > $@
-
-check : $(test_logs)
-	$(SUMMARIZE_TESTS) $(SUMMARIZE_TESTS_FLAGS) $(test_logs)
-
-check-verbose : $(test_logs)
-	$(SUMMARIZE_TESTS) --verbose $(test_logs)
-
-.PHONY: check
 
 deps += $(test_deps)
 exes += $(test_exes)
@@ -153,10 +152,33 @@ junk += $(sim_deps) $(sim_exes)
 # Asms
 #-------------------------------------------------------------------------
 
-asm_bins := $(patsubst %.asm, %.bin, $(asms))
+asm_bins       := $(patsubst %.asm, %.bin, $(asms))
+io_isa_logs    := $(patsubst %-test.io, %-isa-test.log, $(ios))
+io_scycle_logs := $(patsubst %-test.io, %-scycle-test.log, $(ios))
+io_logs        := $(io_isa_logs) $(io_scycle_logs)
 
 $(asm_bins) : %.bin : %.asm
 	$(TINYRV1_ASSEMBLE) -o $@ $<
+
+$(io_isa_logs) : %-isa-test.log : %-test.io %.bin proc-isa-sim
+	./proc-isa-sim +bin=$*.bin +io=$< > $@
+
+$(io_scycle_logs) : %-scycle-test.log : %-test.io %.bin proc-scycle-sim
+	./proc-scycle-sim +bin=$*.bin +io=$< > $@
+
+#-------------------------------------------------------------------------
+# Check
+#-------------------------------------------------------------------------
+
+check : $(test_logs) $(io_logs)
+	@$(SUMMARIZE_TESTS) $(SUMMARIZE_TESTS_FLAGS) $(test_logs)
+	@$(SUMMARIZE_IOS) $(SUMMARIZE_TESTS_FLAGS) $(io_logs)
+
+check-verbose : $(test_logs) $(io_logs)
+	@$(SUMMARIZE_TESTS) --verbose $(SUMMARIZE_TESTS_FLAGS) $(test_logs)
+	@$(SUMMARIZE_IOS) $(SUMMARIZE_TESTS_FLAGS) $(io_logs)
+
+.PHONY: check
 
 #-------------------------------------------------------------------------
 # Autoformat

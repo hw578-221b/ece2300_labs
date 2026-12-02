@@ -37,7 +37,7 @@ def parse_cmdline():
   p.add_argument( "-v", "--verbose",     action="store_true" )
   p.add_argument( "-h", "--help",        action="store_true" )
   p.add_argument( "-e", "--exit-status", action="store_true" )
-  p.add_argument( "logfiles", nargs="+" )
+  p.add_argument( "logfiles", nargs="*" )
   opts = p.parse_args()
   if opts.help: p.error()
   return opts
@@ -141,18 +141,19 @@ def main():
 
   # Need to use a special zero-width space so that GitHub actions
   # does not get rid of this blank line
-  print("\u200B")
-
-  if not opts.verbose:
-    print("You can zoom in to see why a given test bench is failing by directly")
-    print("running that test bench. For example, if the test bench named FooBar-test")
-    print("is failing you can zoom in like this:")
-    print("")
-    print(" % ./FooBar-test")
-
-    # Need to use a special zero-width space so that GitHub actions
-    # does not get rid of this blank line
+  if opts.logfiles:
     print("\u200B")
+
+ #  if not opts.verbose:
+ #    print("You can zoom in to see why a given test bench is failing by directly")
+ #    print("running that test bench. For example, if the test bench named FooBar-test")
+ #    print("is failing you can zoom in like this:")
+ #    print("")
+ #    print(" % ./FooBar-test")
+ #
+ #    # Need to use a special zero-width space so that GitHub actions
+ #    # does not get rid of this blank line
+ #    print("\u200B")
 
   # Exit with a non-zero exit status on any failures so GitHub actions
 
